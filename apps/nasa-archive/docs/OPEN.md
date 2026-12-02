@@ -300,21 +300,25 @@ back to"), in the owner's own words.
 
 ## The runtime
 
-[runtime/](../runtime/) is osier's runtime with NASA's archive mirrored in
-at `start`, and Model-Context-Provider pointed at the box by its pin.
-Begun 2026-12-02; what it doesn't do yet, or waits on a decision:
+[runtime/](../runtime/) is an osier house: NASA's base, Riggs and the
+questions in base.json's `house`, run by osier's own runtime by its pin
+(osier.pin.json), with Model-Context-Provider pointed at the box by
+osier's. Until 2026-12-02 it was osier's runtime copied whole; that copy
+became osier's, made general, so the Squirrel runs on it too. Begun
+2026-12-02; what it doesn't do yet, or waits on a decision:
 
 - **Who the registrar is.** The policy and the registry are signed by one
   `share` identity. Whether that is the archive's keeper, a club, or the
   members together (osier has one registrar; a group of equals would want
   more than one signature) is the owner's question, and the board's
   members list would be the same list.
-- **The pin is on a branch.** willow.pin.json pins Willow's commit
-  51a5d710, on the branch where web-pages `--data`, place-names, nicknames
-  and the people add-on's credits were built; none is on Willow's main
-  yet. When they merge, `python willow_pin.py follow` moves the pin there.
-  The provider runs on its own pin, Willow d8e3bca; the kernel is the same
-  file at both, so both work one record.
+- **The pins are on branches.** osier.pin.json pins osier on its
+  branch `ccr-b728b23d-dirqty`, where the house was built, and that osier
+  pins Willow 40edf73a, on a Willow branch where web-pages `--data`,
+  place-names, nicknames, the people add-on's credits and memoir's own
+  pace were built; none is on either main yet. When they merge, osier's
+  `willow_pin.py follow` moves its pin, and this pin moves by hand after
+  `house_check.py` passes.
 - **One folder, never several.** `start` lays the box over its pile alone;
   the story and the code read where they are (`--from`) wait on Willow's
   `folder` reading a box with sources (Willow issue #383).
@@ -326,14 +330,13 @@ Begun 2026-12-02; what it doesn't do yet, or waits on a decision:
 - **Dated by day, not by month.** first-mention and timeline find the
   Pharaohs 59 times, "undated": the records give a rally's month, and those
   add-ons read only whole days (box/README.md, Gaps).
-- **osier's, as osier tells it.** scene.py plays the registry's story for
-  a made-up firm, Calder & Pike; NASA's own scene (a keeper, members, a
-  memory sent and a key revoked) isn't written. osier's business examples
-  and forge_check are left there.
+- **osier's, as osier tells it.** osier's scene.py plays the registry's
+  story for a made-up firm, Calder & Pike; NASA's own scene (a keeper,
+  members, a memory sent and a key revoked) isn't written.
 - **Riggs interviews, in the runtime, not in Willow.** `interview` is
   memoir with Riggs drafting one follow-up after each answer, kept in the
   narrator's list only by the member's `keep`. Three things are open.
-  First, the drafting is the runtime's own, calling the model add-ons'
+  First, the drafting is osier's runtime's own, calling the model add-ons'
   functions (local-model's `models`, openai-compatible's `ask_model`,
   in-process's `answer`) by their files at the pin; it would belong in
   Willow as a card (a memoir `--ask-with` or a follow-up add-on) if Willow

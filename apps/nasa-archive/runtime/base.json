@@ -1,5 +1,5 @@
 {
- "about": "What every member's NASA box runs, and what a member may add by their own seal. A policy is made from this file by the registrar (python addons.py policy), every add-on pinned by its files' SHA-256 and the whole signed; each runs on the member's own machine, nothing listening, nothing to install beyond Python. The allowed list is what a member may bring their own memories in with; nothing here hands passages to an assistant or reaches past the machine.",
+ "about": "What every member's NASA box runs, and what a member may add by their own seal. A policy is made from this file by the registrar (osier's addons.py policy --base base.json), every add-on pinned by its files' SHA-256 and the whole signed; each runs on the member's own machine, nothing listening, nothing to install beyond Python. The allowed list is what a member may bring their own memories in with; nothing here hands passages to an assistant or reaches past the machine. The house is NASA's own: the archive mirrored in at start, Riggs's voice, and the questions for a narrator.",
  "base": {
   "backup": "The box and its record in one zip, every byte and the chain checked, never beside the key: a member's archive survives their machine.",
   "batch-ask": "Its scan narrows which passages the kernel's own rank looks at, from the kept index: the same answer in a tenth of the time; ask loads it.",
@@ -63,5 +63,58 @@
   "subtitles": "Transcripts (.vtt, .srt) cited by timestamp: an oral history recorded and transcribed.",
   "warc": "WARC web archives, read without unpacking: a club's old site, as the Wayback Machine or Webrecorder kept it.",
   "x-archive": "An X archive: a member's posts and messages as dated lines."
+ },
+ "house": {
+  "mirror": {
+   "into": "nasa-archive",
+   "needs": [
+    "data",
+    "web"
+   ],
+   "steps": [
+    [
+     "gather",
+     "--from",
+     "{archive}/data",
+     "--to",
+     "{work}/json/archive",
+     "--keep",
+     ".json",
+     "--skip",
+     "photos.json"
+    ],
+    [
+     "gather",
+     "--from",
+     "{archive}/web/data",
+     "--to",
+     "{work}/json/site",
+     "--keep",
+     ".json",
+     "--skip",
+     "search_index.json"
+    ],
+    [
+     "json-paths",
+     "mirror",
+     "--from",
+     "{work}/json",
+     "--to",
+     "{to}"
+    ],
+    [
+     "web-pages",
+     "mirror",
+     "--from",
+     "{archive}/web",
+     "--to",
+     "{to}/site/web",
+     "--data"
+    ]
+   ]
+  },
+  "voice": "personas/riggs.md",
+  "interviewer": "You are interviewing a member of the scootering scene for the archive's oral history. Ask one short follow-up question about what they just said, in your own voice: one line, ending with a question mark. Ask only about what they said or what the archive's lines below hold; never tell them a fact, and say nothing but the question.",
+  "questions": "questions.txt"
  }
 }
