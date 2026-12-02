@@ -90,6 +90,40 @@ correct, through its own corrections (claim, seal), not by a quiet edit.
   member's seal beside yours) and grant (a member allowed to ask part of
   your box).
 
+## Beyond North America
+
+Nothing in the rebuild is North American but the name and where the data
+came from. Anyone can share with anyone: Willow's share carries a sealed
+package from one person's key to another's, with no server between, so a
+member in Europe and one in Utah trade answers as two in Utah do. What
+still leans North American, and what crossing the ocean raises:
+
+- **A region is two capitals.** place-names reads "Jemez Mountains, NM",
+  which fits a US state or a Canadian province, not "Sintra, Lisboa" or a
+  British county. Its other shapes ("held in", "moved to", a `city:`
+  field) don't care where the place is.
+- **The people add-on's verbs are English.** "disse" and "ligou" seat no
+  one, so a narrator telling it in Portuguese fills no roster. Willow has
+  words lists in 13 languages, Portuguese among them, and a translate
+  add-on; the verbs aren't in them.
+- **Dates are safe.** The kernel never guesses 03/04/2005's order, so a
+  European day-first date is left undecided, not read as April.
+- **The source was American.** scoot.net's galleries are the archive's
+  first half; a European scene's would come from its own clubs' pages and
+  its members' memories.
+- **Asking across the water.** A member who wants to ask hundreds of
+  people for their part needs two things not built: grant (a Willow idea:
+  someone allowed to ask part of your box, for a path and a time) and a
+  question that travels. memoir asks only the person at their own box; a
+  question sent to someone, answered and sealed by them, would ride share
+  the other way.
+- **Erasure.** Under the GDPR a person in the EU may have their personal
+  data erased. Willow's record only ever adds: a `none` grant stops an
+  export, but the grant before it stays on the record, and a package
+  already sent can't be called back. Nothing in Willow's docs says how the
+  two meet. That is the owner's question before members in Europe keep
+  each other's stories.
+
 ## SPEC's open questions, as they stand
 
 1. **Peer-to-peer technology** (WebRTC, libp2p, Hyperswarm): open. Willow's
