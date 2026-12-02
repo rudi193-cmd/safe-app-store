@@ -114,3 +114,34 @@ a source, then:
 `named` (with it), or `none` (taken back). The newest sealed grant over a
 folder stands; the old one stays on the record. Export prints only what a
 standing grant lets out and names every file it refused.
+
+## Sharing between members
+
+The Pharaohs' history isn't in one database; it's in a lot of people's
+memories. So nothing here gathers it into one. Each member keeps their own
+box and their own key. What passes between them is a sealed answer, never a
+folder, and two who remember it differently both stay on the record.
+
+| Need | Piece | State |
+|---|---|---|
+| tell it | memoir: a question at a time, the answers in your own folder | built for NASA |
+| claim it | the kernel's propose and seal, with your key; claim-check shows which of your files hold a claim's parts, and which parts no file names | built |
+| share it | share: sealed answers sent to a member's key, checkable by them and by whoever they forward it to, without the folder | built |
+| correct it | share `--replaces`: a correction follows the path the first answer took, a hop at a time; the first seal stays on everyone's record | built |
+| answer someone | a proposal of your own that cites the answer they sent, sealed by you, and sent back | built (propose, share) |
+| disagree | kept-clash: the answers members sent you, side by side, one thing given two dates or one word two meanings, each with who sealed it; neither is picked | built |
+| say who may show it | consent-register: each narrator's grant over their own folder | built for NASA |
+| two members vouch for one fact | witness: a second person's seal beside yours | idea |
+| let a member ask part of your box | grant: their key, a path and a time, passed on only narrower, never your seal key | idea |
+
+Between two members:
+
+    share.py id      --to ME.id                                    # once each
+    share.py send    --box MYBOX --id ME.id --answer proposal:<sha256> --for THEIR_KEY --to founding.pkg
+    share.py receive --box THEIRBOX --id THEM.id --package founding.pkg
+    kept_clash.py    RECEIVED/                                     # every package kept, side by side
+
+The founding day is the worked case: December 23, 24 or 25, 1993, at the
+Hill Street Coffee House. If one member's sealed memory says the 23rd and
+another's the 24th, kept-clash sets them side by side, each with whose seal
+it carries, and no one overwrites anyone.
