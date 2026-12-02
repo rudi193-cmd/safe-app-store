@@ -360,6 +360,81 @@ Begun 2026-12-02; what it doesn't do yet, or waits on a decision:
 - **Not here:** browse (the box in a web browser, which listens on this
   machine), by the owner's word.
 
+## Keeping it for the future
+
+The owner's ask (2026-12-02): stepping back, as a community project, for
+archiving and the future, what is missing in a very basic sense. Little of
+it is software. It is what lets an archive outlive the people who started
+it. Each is a question for the owner, and most for the members as well.
+
+- **Who keeps it after the keeper.** Today the archive hangs on one
+  person: one GitHub account, one registrar's key, one domain, one person
+  who knows how it fits together. Nothing says what happens when they
+  stop. The basics:
+  - a second steward, holding their own keys and access;
+  - a short written handover: where everything is, what it costs, who to
+    call;
+  - an institution that agrees to keep a copy, such as the Internet
+    Archive, a university library's special collections, or a scooter or
+    motorcycle museum.
+
+  Community archives seldom end for want of software; they end when the
+  keeper does. Who the second steward is, and which institution to ask,
+  is open.
+- **Whose it is, and on what terms.** Three separate gaps:
+  - *The photos.* The 380,000-odd are the scoot.net photographers'. No
+    rights statement is given for them, and there is no way to ask for one
+    to be taken down or credited rightly. rightsstatements.org's "In
+    Copyright – Rights-holder(s) Unlocatable or Unidentifiable" is the
+    usual statement for such a gathering.
+  - *The licence.* LICENSE and NOTICE.md put the copyright in one person's
+    name. That holds for the code and the keeper's own writing, but not
+    for the community's material, which isn't one person's to license.
+    What the archive's own content is licensed under, and by whom, is
+    open.
+  - *The stories.* consent-register keeps that a narrator agreed, not to
+    what. Libraries use a one-page deed of gift: who may hear it, whether
+    it waits (until a date, or after their death), and what their family
+    may ask of it later. A plain one for NASA's narrators isn't written.
+- **A copy that needs none of this software.** Fifty years from now
+  Python, Willow and this runtime may all be gone. The archive itself
+  should be plain files with a plain readme anyone can open, kept in at
+  least three places, one not run by the keeper. BagIt is the library
+  standard for such a package. Willow's fixity can check the copies, but
+  nothing makes a package that stands without the software yet.
+- **The same few facts for every item.** Each photo, flyer, patch and
+  story wants who, what, when, where, where it came from, and its rights:
+  - dates allowed to be uncertain ("about 1998");
+  - one list of names, so a rider's scene name is the same person across
+    rallies, with a mark for those who have died (Names Given Not Chosen,
+    Grief Makes Space);
+  - one plain record form a stranger can read (Dublin Core is the usual
+    one).
+
+  The rally records have some of this already. Photos, patches and
+  stories have no common form yet.
+- **A way to hand things in.** Members have shoeboxes of photos, flyers,
+  zines, VHS tapes, patches and shirts. Nothing says how to scan them,
+  who records who gave what, when and on what terms, or where the
+  originals go after. A one-page "how to give something to the archive"
+  and an intake record would do. Whether the archive takes originals at
+  all, or only copies, is open.
+- **Who decides.** A community archive meets disputes: rival clubs, an old
+  feud, someone who wants a photo gone, a family who wants a memorial
+  changed. Corrections Not Erasure is a start, but nothing says who makes
+  the call, how a disagreement is settled, or what is public and what is
+  for members only. A short charter, agreed by the members, is open.
+- **Collecting now, not only the past.** The scene is alive: rallies every
+  year, and the people who remember the eighties and nineties are in their
+  sixties now. High Rollers 2026 (above) was one window. What's missing is
+  the habit: someone at each rally with a recorder and the memoir
+  questions, and younger riders brought in to carry it on.
+- **A way in for people who don't use a terminal.** Everything in the
+  runtime runs from a command line, which is a wall for most of the
+  members it is for. The `today` front door and big print (above) and
+  SPEC's question 2 (below) touch it; it stays the largest practical gap
+  between what is built and who it is for.
+
 ## SPEC's open questions, as they stand
 
 1. **Peer-to-peer technology** (WebRTC, libp2p, Hyperswarm): open. Willow's
