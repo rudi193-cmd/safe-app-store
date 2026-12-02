@@ -19,13 +19,12 @@ software.
 
 - **The export carries the bones, not the stories.** `export gedcom`
   writes each person's name, birth, death and burial, and who is whose
-  parent. It leaves behind everything else the Squirrel keeps: the stash
-  (the fragments, with their confidence), the sources attached to each
-  person, the events, the media, and the journal itself. "Your tree was
-  always yours; that's just the receipt" (front-door.md) is true of the
-  tree, not of what was found about it. GEDCOM has places for them
-  (`SOUR`, `NOTE`, `OBJE`, `EVEN`); whether they go out, and how the
-  confidence grades are carried, is open.
+  parent. Since 2026-12-02 `export all` carries the rest beside it, as
+  plain files: every family table as JSON Lines (the stash with its
+  confidence, sources, events, media) and the journal
+  ([export_all.py](../export_all.py)). Whether the GEDCOM itself carries
+  them too (`SOUR`, `NOTE`, `OBJE`, `EVEN`), so other genealogy software
+  sees them, and how the confidence grades go there, is still open.
 - **Which record says so.** A source is attached to a person, never to a
   fact: nothing says the birth year came from the census and the place
   from a gravestone. Genealogy's standard is a citation per fact, so a
@@ -90,11 +89,12 @@ software.
   a copy elsewhere. Willow already has the keeping: backup (a checked
   zip), restore-drill (proof it restores), three-two-one (three verified
   copies, two kinds of storage, one away from home), fixity and
-  format-rot. They keep a Willow box, and the Squirrel's tree is a
-  SQLite file no box reads. The gap is the bridge, not the keeping:
-  the tree, stash and journal as files a box reads (the journal is
-  markdown already; Willow's family-tree reads GEDCOM), or a box laid
-  over `~/.squirrel`.
+  format-rot. They keep a Willow box, and the Squirrel's tree was a
+  SQLite file no box reads. The bridge is built (2026-12-02): `export all`
+  writes the tree, stash and journal as files, and
+  [runtime/](../runtime/README.md) mirrors them into a keeper's box on
+  osier, where those add-ons are its base. What is open is when: nothing
+  exports on its own, so the box is as fresh as the last export.
 - **The key that never leaves the house.** The vault's key is made
   locally and never copied, by design (sap/core/vault.py). That is right
   against an agent carrying it out, and it means that when the machine

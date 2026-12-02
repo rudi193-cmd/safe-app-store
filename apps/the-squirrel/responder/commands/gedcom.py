@@ -17,6 +17,22 @@ def cmd_export_gedcom(conn, args: list) -> str:
     count = export(conn, out_path)
     return result_block("export gedcom", f"✓ {count} persons exported\n`{out_path}`")
 
+def cmd_export_all(conn, args: list) -> str:
+    # Everything the tree keeps leaves here, not only the bones: gated as an
+    # export inside export_all, so Jeles is denied it as with gedcom.
+    from export_all import export_all
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    export_dir = Path(os.environ.get("SQUIRREL_EXPORT_DIR", Path.home() / "Desktop"))
+    out = export_dir / f"squirrel_export_{stamp}"
+    journal = Path(os.environ.get("SQUIRREL_JOURNAL", "Squirrel.md"))
+    try:
+        said = export_all(conn, out, journal)
+    except FileExistsError as e:
+        return result_block("export all", str(e))
+    lines = "\n".join(f"- {n} {what}" for what, n in said.items())
+    return result_block("export all", f"✓ exported\n{lines}\n`{out}`")
+
+
 def cmd_import_gedcom(conn, args: list) -> str:
     if not args:
         return result_block("import gedcom", "Usage: `@squirrel: import gedcom /path/to/file.ged`")

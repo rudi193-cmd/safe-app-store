@@ -1,5 +1,15 @@
 # Changelog — The Squirrel
 
+## Unreleased
+
+- **`export all`** (2026-12-02): everything the Squirrel keeps, as plain
+  files: the GEDCOM, every family table as JSON Lines (the stash with its
+  confidence, sources, events, media), and the journal. Gated as an export,
+  never written over. `@squirrel: export all`, or `python export_all.py`.
+- **A runtime on osier** (2026-12-02): `runtime/`, the Squirrel as an osier
+  house: the export mirrored into a keeper's Willow box, Jeles's voice, an
+  elder's questions. No runtime code of its own; osier by its pin.
+
 ## 2.1.0 — 2026-07-16 · the front-facing release
 
 The flagship bar, cleared: zero Willow, zero Postgres, zero network.

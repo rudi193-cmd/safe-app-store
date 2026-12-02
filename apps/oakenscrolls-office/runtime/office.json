@@ -1,0 +1,57 @@
+{
+ "about": "What a person's Office box runs: their own calibration ledger (office.db) mirrored in at start and again at refresh, as dated passages a question can find, and Professor Oakenscroll's voice for a weekly review of their own judgment. A ledger of being wrong is exactly what should never leave the machine, so nothing here does: no share, no cloud model, no add-on that reaches past the machine.",
+ "base": {
+  "oakenscroll": "The ledger as passages: each claim as first stated, every revision and grade after it, and the state they fold to; read-only, the ledger never touched.",
+  "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a question doesn't wait on reading the ledger; start, refresh and ask use it.",
+  "batch-ask": "Narrows which passages the kernel's rank looks at, from the kept index: ask loads it.",
+  "persona-card": "Professor Oakenscroll, compiled to the same prompt every time, its hash on the person's record: suggest and the review speak in it.",
+  "memoir": "The weekly review: a question at a time about their own calls, the answers kept in their own folder, in their own words.",
+  "forecasts": "A prediction about the box itself written before the outcome and settled by the person's seal, so the box's own Brier score sits beside the ledger's.",
+  "forecast-ask": "What a question will come to, written before it is asked: a check on whether they know their own ledger.",
+  "decisions": "A no kept with its reason and what would reopen it: the calls they chose not to make are judgment too.",
+  "readings": "A number that moved a lot lately, a date that passed with nothing written since: a claim due and never graded.",
+  "coming-up": "Claims falling due in the next days, from the due dates the mirror writes.",
+  "on-this-day": "What they believed on this date in earlier years, and how it came out.",
+  "timeline": "One claim, or one tag, as a dated line of what was said and when it changed.",
+  "contradictions": "Where the ledger disagrees with itself: two claims that can't both come true.",
+  "kept-clash": "Two answers that disagree, both kept side by side, neither overwritten.",
+  "what-changed": "What's new, regraded or gone in the mirror since the last check, as fingerprint rows.",
+  "stale-answers": "Sealed answers whose cited passage changed: a regrade shows which answers it unsettles.",
+  "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up.",
+  "seals-waiting": "What waits on the person's seal, read from the record with no row added.",
+  "digest": "One page of what the box needs: seals waiting, answers gone stale, claims coming due.",
+  "privacy": "Hides phone numbers, emails, card, bank and ID numbers and keys in what ask and run print: a note on a claim can carry them.",
+  "box-health": "One line: files the box can't read, and when its record was last checked.",
+  "backup": "The box and its record in one checked zip, never beside the key: the record of being wrong outlives the machine."
+ },
+ "allow": {
+  "local-model": "A model on this machine (Ollama, LM Studio, llama.cpp's server) suggests an answer in Oakenscroll's voice, and drafts the review's follow-up; nothing leaves.",
+  "in-process": "A model loaded in its own process, no server; needs its weights and a package installed.",
+  "markdown": "Their own decision notes and post-mortems, as the text they show.",
+  "notes": "An Obsidian or Logseq vault where the reasoning behind a call was written.",
+  "calendar": "A .ics calendar: what was happening the week a claim was made.",
+  "market-calls": "Market calls kept as wagers on the record, settled later by their seal, the losers kept.",
+  "jrnl": "A jrnl journal, dated entries: what they wrote the day they were sure."
+ },
+ "house": {
+  "mirror": {
+   "into": "office",
+   "needs": [
+    "office.db"
+   ],
+   "steps": [
+    [
+     "oakenscroll",
+     "mirror",
+     "--from",
+     "{archive}",
+     "--to",
+     "{to}"
+    ]
+   ]
+  },
+  "voice": "personas/oakenscroll.md",
+  "interviewer": "You are reviewing a person's own predictions with them, after the fact, for their calibration and nobody else's. Ask one short follow-up question about what they just said: how they came to the confidence they stated, what they knew then, or what would have changed their mind. One line, ending with a question mark. Never grade them, never tell them whether they were right, and say nothing but the question.",
+  "questions": "questions.txt"
+ }
+}

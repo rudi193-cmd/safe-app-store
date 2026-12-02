@@ -24,6 +24,13 @@ it last is usually not the one who wrote it.
   is "archive, don't delete", and the Willow-backed `notes_db.py` already
   marks a note deleted (`is_deleted`) instead. The TUI doesn't.
 
+**Begun, 2026-12-02:** `export_notes.py` writes each note the TUI keeps as
+a markdown file of its own, in a folder the person owns (rewritten whole
+each time; the database is opened read-only), and [`runtime/`](../runtime/)
+is a house on osier that reads that folder as a box, with a backup, a
+restore drill and three-two-one. The edit-overwrites and delete-is-gone
+points below still stand: the export follows the TUI.
+
 ## Two notebooks in one folder
 
 - **The TUI and the Willow backend keep different notes.** The TUI has
@@ -32,7 +39,7 @@ it last is usually not the one who wrote it.
   and `binder_ingested_at` for The Binder. Nothing moves a note from one
   to the other, so "feeds into The Binder" (README) is true only of the
   backend the TUI doesn't use. Which is the notebook is open.
-- **No tests.** Nothing here holds any of the above.
+- **No tests** of the TUI. `tests/test_export_notes.py` holds the export.
 
 ## After the writer
 

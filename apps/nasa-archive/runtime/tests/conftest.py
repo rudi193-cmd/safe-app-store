@@ -1,9 +1,11 @@
 """A small archive in NASA's shape, made up here (no real member in it), and
-a member's install laid from it, for the tests that need one."""
+a member's install laid from it by osier's runtime, for the tests that need
+one. OSIER names osier's git (house_check sets it)."""
 
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -13,7 +15,8 @@ from pathlib import Path
 import pytest
 
 HERE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(HERE))
+OSIER = Path(os.environ.get("OSIER", HERE.parents[3] / "osier"))
+sys.path.insert(0, str(OSIER))
 import addons  # noqa: E402
 
 NOTE = {"name": "Larkfield Ramble", "year": 2019,
@@ -51,23 +54,17 @@ def member(tmp_path):
     share = addons.WILLOW / "adapters" / "stdlib" / "share" / "share.py"
     key = run(share, "id", "--to", tmp_path / "keeper").stdout.split()[0]
     pol = tmp_path / "policy.json"
-    got = run(HERE / "addons.py", "policy", "--to", pol, "--id", tmp_path / "keeper",
-              "--org", "NASA")  # fmt: skip
+    got = run(OSIER / "addons.py", "policy", "--to", pol, "--id", tmp_path / "keeper",
+              "--org", "NASA", "--base", HERE / "base.json")  # fmt: skip
     assert got.returncode == 0, got.stderr
     archive = make_archive(tmp_path / "nasa")
     box = tmp_path / "boxes" / "sam"
     box.parent.mkdir()
-    got = run(HERE / "runtime.py", "start", "--box", box, "--key", tmp_path / "sam.key",
+    got = run(OSIER / "runtime.py", "start", "--box", box, "--key", tmp_path / "sam.key",
               "--archive", archive, "--policy", pol, "--registrar", key)  # fmt: skip
     assert got.returncode == 0, got.stderr
     return {"tmp": tmp_path, "box": box, "pol": pol, "key": key, "archive": archive,
             "out": got.stdout}  # fmt: skip
-
-
-@pytest.fixture
-def box(member):
-    """bench's test asks this box, as the provider's asks its own."""
-    return member["box"]
 
 
 @pytest.fixture

@@ -3,13 +3,20 @@
 The North America Scootering Archive as Willow boxes: one for each member,
 laid from the archive with the add-ons NASA was rebuilt from
 ([../box/README.md](../box/README.md)), and run on the member's own
-machine, with no model and no server. It is
-[osier](https://github.com/rudi193-cmd/osier)'s runtime, Willow for a
-group of people, with NASA's archive mirrored in, and
+machine, with no model and no server. It runs on
+[osier](https://github.com/rudi193-cmd/osier), Willow for a group of
+people, by its pin ([osier.pin.json](osier.pin.json)), with
 [Model-Context-Provider](https://github.com/rudi193-cmd/Model-Context-Provider)
-pointed at the box for an assistant and a seal page. Early, and not yet
-released: what isn't done is under "The runtime" in
-[../docs/OPEN.md](../docs/OPEN.md). Every file is in [FILES.md](FILES.md).
+pointed at the box for an assistant and a seal page. **There is no runtime
+code here**, only what is NASA's own: [base.json](base.json) (the base, what
+a member may add, and the house: how the archive is mirrored in, Riggs's
+voice, the interviewer's job, the questions), [personas/riggs.md](personas/riggs.md),
+[questions.txt](questions.txt) and the tests. This folder was osier's
+runtime copied whole until 2026-12-02; that runtime became osier's, made
+general, and the Squirrel's ([../../the-squirrel/runtime](../../the-squirrel/runtime))
+is the same shape. Early, and not yet released: what isn't done is under
+"The runtime" in [../docs/OPEN.md](../docs/OPEN.md). Every file is in
+[FILES.md](FILES.md).
 
 ## The lines
 
@@ -26,13 +33,14 @@ released: what isn't done is under "The runtime" in
 
 ## The policy and the registry
 
-osier's, unchanged. A registrar (the archive's keeper, or whoever the
+osier's. A registrar (the archive's keeper, or whoever the
 members choose) makes a `share` identity, never a seal key, and signs two
 things with it:
 
-- **the policy** (`addons.py policy`): the base every member's box runs
-  and what a member may add by their own seal, from [base.json](base.json),
-  every add-on pinned by its files' SHA-256 at the Willow this runs;
+- **the policy** (`addons.py policy --base base.json`): the base every
+  member's box runs and what a member may add by their own seal, every
+  add-on pinned by its files' SHA-256 at the Willow osier runs, and NASA's
+  house with them, signed;
 - **the registry** (`registry.py`): each member's name bound to their
   `share` key, a name never moved quietly, a key revoked with its reason.
 
@@ -45,22 +53,22 @@ a passage to an assistant.
 
 ## Running it
 
-    export WILLOW=~/github/Willow        # Willow's git; the pin says which commit runs
-    python willow_pin.py check
+    export WILLOW=~/github/Willow OSIER=~/github/osier    # the gits; the pins say which commits run
+    python $OSIER/house_check.py .
 
     # the registrar, once
     python $WILLOW/adapters/stdlib/share/share.py id --to keeper-id
-    python addons.py policy --to policy.json --id keeper-id --org NASA
-    python registry.py open --to registry.jsonl --id keeper-id --org NASA
+    python $OSIER/addons.py policy --to policy.json --id keeper-id --org NASA --base base.json
+    python $OSIER/registry.py open --to registry.jsonl --id keeper-id --org NASA
 
     # each member
-    python runtime.py start --box ~/nasa/box --key ~/nasa-key/nasa.key --archive .. \
+    python $OSIER/runtime.py start --box ~/nasa/box --key ~/nasa-key/nasa.key --archive .. \
         --policy policy.json --registrar KEEPERKEY --registry registry.jsonl
-    python runtime.py ask   --box ~/nasa/box who organized the Pharaohs 30th
-    python runtime.py run   --box ~/nasa/box people
-    python runtime.py bring --box ~/nasa/box --reader chats --as phone --from ~/exports/whatsapp
-    python runtime.py receive --box ~/nasa/box --package answer.pkg
-    python runtime.py backup --box ~/nasa/box --to /media/usb
+    python $OSIER/runtime.py ask   --box ~/nasa/box who organized the Pharaohs 30th
+    python $OSIER/runtime.py run   --box ~/nasa/box people
+    python $OSIER/runtime.py bring --box ~/nasa/box --reader chats --as phone --from ~/exports/whatsapp
+    python $OSIER/runtime.py receive --box ~/nasa/box --package answer.pkg
+    python $OSIER/runtime.py backup --box ~/nasa/box --to /media/usb
 
 `start` mirrors the archive (the rally records and the site's data, one
 record a passage, and the rally notes the site's pages hold only in their
@@ -70,14 +78,15 @@ kernel writes the seal key; nothing here reads it), makes the member's
 register, copies a first-day words list, and builds the index. `bring`
 takes in a member's own files by a reader the policy holds, or one they
 added by their seal. `receive` checks an answer another member sealed and
-sent, and says by the registry who signed it. [runtime.py](runtime.py)'s
+sent, and says by the registry who signed it. osier's runtime.py's
 docstring has the rest.
 
 **Fast.** `ask` answers from the kept index in one program (osier's):
 0.07 s a question on the archive's 1,176 files, where the kernel reading
 the folder takes 0.8. Willow's scripts run with their compiled code kept
-(the provider's `LAUNCH`). `python bench.py run --box BOX "question"`
-times it, and `bench.py compare` says whether a change made it faster.
+(the provider's `LAUNCH`). `python $OSIER/bench.py run --box BOX
+"question"` times it, and `bench.py compare` says whether a change made it
+faster.
 
 **What `ask` says beside each answer.** Each passage carries `lacks`, the
 question's words it doesn't hold: "amerivespa 2004 moab" serves Moab's
@@ -86,7 +95,7 @@ privacy's scrub; a map's point is a location to it, and is withheld too.
 
 ## Riggs, local first and the cloud second
 
-    python runtime.py suggest --box ~/nasa/box what broke on the way to Moab
+    python $OSIER/runtime.py suggest --box ~/nasa/box what broke on the way to Moab
 
 The old app's Riggs comes over as a Willow persona card,
 [personas/riggs.md](personas/riggs.md): the public Riggs's voice and the
@@ -102,7 +111,7 @@ model in that voice, in the old app's order, local first:
    --model NAME`), and only when the registrar let it in, with the reason
    signed into the policy, and the member added it by their seal:
 
-       python addons.py policy --to policy.json --id keeper-id --org NASA \
+       python $OSIER/addons.py policy --to policy.json --id keeper-id --org NASA \
            --allow openai-compatible --let let.json   # {"let": {"openai-compatible": "why"}}
 
 Each is given only what the kernel's bite served, answers only from it,
@@ -112,9 +121,9 @@ archive: a member does, by sealing.
 
 ## Riggs interviews
 
-    python runtime.py interview ask    --box ~/nasa/box --to ~/stories/sam
-    python runtime.py interview answer --box ~/nasa/box --to ~/stories/sam --text "..."
-    python runtime.py interview keep   --box ~/nasa/box --to ~/stories/sam
+    python $OSIER/runtime.py interview ask    --box ~/nasa/box --to ~/stories/sam
+    python $OSIER/runtime.py interview answer --box ~/nasa/box --to ~/stories/sam --text "..."
+    python $OSIER/runtime.py interview keep   --box ~/nasa/box --to ~/stories/sam
 
 Willow's `memoir` does the asking: one narrator, their own folder, a
 question at a time from [questions.txt](questions.txt) (copied into their
@@ -136,10 +145,10 @@ member's keep.
 
 ## The provider
 
-    PROVIDER=~/github/Model-Context-Provider python runtime.py provider --box ~/nasa/box
+    PROVIDER=~/github/Model-Context-Provider python $OSIER/runtime.py provider --box ~/nasa/box
 
-Model-Context-Provider is used as it is, at the commit
-[provider.pin.json](provider.pin.json) names, never copied. `provider`
+Model-Context-Provider is used as it is, at the commit osier's
+provider.pin.json names, never copied. `provider`
 runs its set-up check on the member's box, which says what to paste to let
 an assistant (Claude Code, Cursor) ask the box over MCP, and prints the
 line that starts the seal page, where the member's own click carries out
@@ -147,7 +156,7 @@ the kernel's seal. It starts nothing itself.
 
 ## The check
 
-    WILLOW=~/github/Willow python check.py
+    WILLOW=~/github/Willow python $OSIER/house_check.py .
 
-The pin, `ruff check`, `ruff format --check`, and the tests, on this
-machine.
+osier at its pin, Willow at osier's, base.json made into a local policy,
+ruff (osier's rules), and these tests, on this machine.
