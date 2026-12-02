@@ -164,6 +164,31 @@ still leans North American, and what crossing the ocean raises:
   two meet. That is the owner's question before members in Europe keep
   each other's stories.
 
+## The runtime
+
+[runtime/](../runtime/) lays a member's box from the archive and answers
+from it (`start`, `ask`, `run`), on the pattern of osier's and
+Model-Context-Provider's. Begun 2026-12-02; what it doesn't do yet:
+
+- **The pin is on a branch.** willow.pin.json pins Willow's commit
+  51a5d710, on the branch where web-pages `--data`, place-names, nicknames
+  and the people add-on's credits were built; none is on Willow's main
+  yet. When they merge, `python willow_pin.py follow` moves the pin there.
+- **The base isn't signed.** osier's base is signed by a registrar the
+  organisation trusts; NASA has none, and who it would be (the archive's
+  keeper, a club, the members together) is the owner's question.
+- **One folder, never several.** `start` lays the box over its pile alone;
+  the story and the code read where they are (`--from`) wait on Willow's
+  `folder` reading a box with sources (Willow issue #383).
+- **No index kept, no members, no board.** Every `ask` reads the box
+  again (osier keeps an index: index-cache and batch-ask, not pinned here).
+  `bring` (a member's own files, their photos and letters), `receive`
+  (an answer another member sealed), and the board above are not built.
+- **Not every piece the rebuild uses is pinned.** coming-up, timeline,
+  first-mention, fixity, box-health and digest run in nasa-stack.md, not
+  in the runtime; each comes in by `repin --add`, with its reason in
+  base.json.
+
 ## SPEC's open questions, as they stand
 
 1. **Peer-to-peer technology** (WebRTC, libp2p, Hyperswarm): open. Willow's
