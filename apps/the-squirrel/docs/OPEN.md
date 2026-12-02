@@ -86,9 +86,15 @@ software.
 ## After the keeper
 
 - **Deleting the folder is a complete exit, and so is losing it.** The
-  whole archive is `~/.squirrel` on one machine. There is no backup verb
-  and no restore drill (Willow has both), and nothing says to keep a copy
-  elsewhere.
+  whole archive is `~/.squirrel` on one machine, and nothing says to keep
+  a copy elsewhere. Willow already has the keeping: backup (a checked
+  zip), restore-drill (proof it restores), three-two-one (three verified
+  copies, two kinds of storage, one away from home), fixity and
+  format-rot. They keep a Willow box, and the Squirrel's tree is a
+  SQLite file no box reads. The gap is the bridge, not the keeping:
+  the tree, stash and journal as files a box reads (the journal is
+  markdown already; Willow's family-tree reads GEDCOM), or a box laid
+  over `~/.squirrel`.
 - **The key that never leaves the house.** The vault's key is made
   locally and never copied, by design (sap/core/vault.py). That is right
   against an agent carrying it out, and it means that when the machine
@@ -99,7 +105,10 @@ software.
   there that an heir would need) is open.
 - **Who gets the tree.** A family archive is inherited. Nothing names an
   heir, or leaves them a page saying what this is, where it is, how to
-  open it, and what to do with it. Willow's handover is the piece.
+  open it, and what to do with it. No Willow add-on does this either:
+  `handover` is where a project stands, for the next worker, not a
+  letter to an heir. It is the one piece of the keeping the house hasn't
+  built.
 - **A copy that needs none of this software.** Fifty years on, Python and
   the Squirrel may be gone. A GEDCOM file survives (genealogy software has
   read it for forty years); the stories, photos and journal don't, until

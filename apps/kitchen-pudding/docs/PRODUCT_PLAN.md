@@ -242,6 +242,8 @@ correction, absence as a value, steps as a flat list) aren't repeated.
   relative can keep and that needs no software.
 - **After the cook.** One JSON file per recipe under one person's vault,
   with no backup and no way to hand the box to a child or share it with a
-  sibling. The pivot's groups and sync (above) are about strangers
+  sibling. Willow has the keeping (backup, restore-drill, three-two-one)
+  and the sharing (share, kept-clash), for a box; the recipes are already
+  JSON files, which a box reads by json-paths, so the bridge is short. The pivot's groups and sync (above) are about strangers
   verifying a recipe; a family keeping one is the same problem at its
   smallest, and could be the first group.

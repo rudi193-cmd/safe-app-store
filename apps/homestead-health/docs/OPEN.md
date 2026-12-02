@@ -44,7 +44,10 @@ most when the person who kept it isn't there to say.
 
 - **No backup or restore in the module, and no heir.** Everything is held
   through `homestead.keep` on one machine. Whether the engine backs it up
-  wasn't checked here; nothing in this module names who opens the record
+  wasn't checked here. Willow has the keeping (backup, restore-drill,
+  three-two-one: three verified copies, one away from home), for a Willow
+  box; whether the engine's store and Willow's keeping meet, or the engine
+  has its own, is the question. Nothing in this module names who opens the record
   when the keeper can't (a spouse, an adult child, a health proxy), or
   hands them a page saying where it is and how to open it.
 - **The emergency card is the one artifact meant to leave**, and the only

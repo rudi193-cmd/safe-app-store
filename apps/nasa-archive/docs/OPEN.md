@@ -400,8 +400,13 @@ it. Each is a question for the owner, and most for the members as well.
   Python, Willow and this runtime may all be gone. The archive itself
   should be plain files with a plain readme anyone can open, kept in at
   least three places, one not run by the keeper. BagIt is the library
-  standard for such a package. Willow's fixity can check the copies, but
-  nothing makes a package that stands without the software yet.
+  standard for such a package. The runtime's base now holds Willow's
+  keeping (2026-12-02): backup, restore-drill, three-two-one (three
+  verified copies on two kinds of storage, one away), fixity, format-rot
+  (formats that may stop opening), ro-crate (a package an institution or
+  Zenodo can take in) and print (the paper copy). What none of them makes
+  is plain files that stand without Willow; ro-crate is the nearest, its
+  files plain and described, read by any RO-Crate tool.
 - **The same few facts for every item.** Each photo, flyer, patch and
   story wants who, what, when, where, where it came from, and its rights:
   - dates allowed to be uncertain ("about 1998");

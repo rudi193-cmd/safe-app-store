@@ -37,7 +37,11 @@ it last is usually not the one who wrote it.
 ## After the writer
 
 - **No backup, and no heir.** One file on one machine. Nothing says to
-  keep a copy elsewhere, and nothing names who should have the notebook,
+  keep a copy elsewhere. Willow has the keeping (backup, restore-drill,
+  three-two-one, fixity), for a box; notes kept as markdown files in a
+  folder (above) would be a box's pile as they stand, and kept by all of
+  it with nothing written here. No add-on names an heir, and nothing here
+  names who should have the notebook,
   or which notes are private (`lattice_cells.is_sensitive` exists in the
   backend; the TUI has no mark). A notebook is often handed on whole, or
   burned whole; the app can't do either on purpose.
