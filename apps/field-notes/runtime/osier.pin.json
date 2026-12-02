@@ -1,6 +1,6 @@
 {
  "_what": "The osier this house runs on: its commit, held to its git by osier's house_check.py, and which file here is the base. Moved by hand, on purpose, after house_check passes on that commit.",
  "osier": "https://github.com/rudi193-cmd/osier",
- "commit": "2ae708ec1793d0f48fcc1662c55f4bb9d5a2d69b",
+ "commit": "92ba8311bc50ea2ae94546eabefcac0bf25508a5",
  "base": "notebook.json"
 }
