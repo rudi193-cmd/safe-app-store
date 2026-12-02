@@ -50,7 +50,7 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
 | browse and share | browse, static-search | not yet run |
 | claims, stories, corrections | propose and seal (the kernel), digest | digest runs; nothing waiting yet |
 | oral history | memoir (built for this; willow branch `ccr-bcec81f5-m1l1no`) | asks [oral-history.txt](oral-history.txt) a question at a time; a follow-up quotes the narrator and shows the rallies that hold what they said |
-| consent for a story | consent-register | planned idea only |
+| consent for a story | consent-register (built for this; willow branch `ccr-bcec81f5-m1l1no`) | a narrator's grant over their folder, sealed by the archive's keeper; export lets out only what it covers |
 | search by meaning | meaning | planned idea only |
 
 ## Gaps
@@ -66,9 +66,8 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
   line per rally would fix it.
 - **json-paths can't skip a file**, so the images are kept out by gathering
   first, which copies the JSON (9.9 MB) into a pile.
-- **Consent and meaning search are ideas, not add-ons.** consent-register
-  is the next: memoir keeps a narrator's words in their folder, and nothing
-  yet says whether they may be published, or under their name.
+- **Meaning search is an idea, not an add-on.** A narrator's "beehives"
+  doesn't find the archive's "hives" without a line in the words list.
 
 ## Oral history
 
@@ -89,3 +88,19 @@ Name the narrator's folder as a source of the NASA box and their stories
 are asked with the rallies. A prompt shows only when the archive holds half
 of a sentence's words; nasa-words.txt is where a narrator's words meet the
 archive's.
+
+## Consent
+
+A narrator's stories leave their folder only by a grant they gave, sealed by
+whoever holds the archive's key. Lay the box with the narrators' folders as
+a source, then:
+
+    consent_register.py grant  --box BOXES/nasa --narrator "Ada Okafor" --files narrators/ada \
+        --may named --held-by "NASA archive" --until 2031-12-31
+    kernel.py seal --box BOXES/nasa proposal:<sha256>           # the keeper, with their key
+    consent_register.py export --box BOXES/nasa --files narrators --as named
+
+`--may` is `keep` (kept, never shown), `publish` (shown without their name),
+`named` (with it), or `none` (taken back). The newest sealed grant over a
+folder stands; the old one stays on the record. Export prints only what a
+standing grant lets out and names every file it refused.
