@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE))
 import willow_pin  # noqa: E402
 
 NOTE = {"name": "Larkfield Ramble", "year": 2019,
-        "notes": "Held in Larkfield, organized by Wren Halloway."}  # fmt: skip
+        "notes": "Held in Larkfield, organized by Wren Halloway. Write to wren@example.com"}  # fmt: skip
 PAGE = (
     "<html><body><h1>Rallies</h1><script>window._RALLY_DATA = "
     + json.dumps([NOTE])
@@ -74,13 +74,37 @@ def test_start_mirrors_the_records_and_the_notes_not_the_photos(box, archive):
     assert doc["base"] == sorted(json.loads((HERE / "base.json").read_text())["base"])
 
 
-def test_ask_answers_from_the_box(box):
+def test_ask_answers_from_the_kept_index_as_the_kernel_does(box):
+    at = box.with_name("nasa.runtime") / "index"
+    assert (at / "index.json").is_file() and at.stat().st_mode & 0o777 == 0o700
+    assert not (box / "index").exists(), "beside the box, never in it"
     got = runtime("ask", "--box", str(box), "who organized Larkfield")
     assert got.returncode == 0, got.stderr
     doc = json.loads(got.stdout)
-    assert any("Wren Halloway" in s["text"] for s in doc["served"])
+    kernel = subprocess.run([sys.executable, str(willow_pin.default_root() / "kernel.py"),
+                             "bite", "--box", str(box), "who organized Larkfield"],
+                            capture_output=True, text=True)  # fmt: skip
+    want = json.loads(kernel.stdout)
+    assert [s["id"] for s in doc["served"]] == [s["id"] for s in want["served"]]
+    assert doc["bite_key"] == want["bite_key"]
     got = runtime("ask", "--box", str(box), "zeppelin tournament")
     assert got.returncode == 42
+
+
+def test_ask_says_what_each_passage_lacks_and_withholds_an_email(box):
+    doc = json.loads(
+        runtime("ask", "--box", str(box), "Larkfield ferry Halloway").stdout
+    )
+    note = next(s for s in doc["served"] if "Wren Halloway" in s["text"])
+    assert note["lacks"] == ["ferry"]
+    assert "wren@example.com" not in note["text"] and doc["withheld"], doc["withheld"]
+
+
+def test_the_index_follows_the_pile(box):
+    pile = box.with_name("nasa-files")
+    (pile / "brought-in.md").write_text("The Larkfield Ramble moved to Rivermouth.\n")
+    doc = json.loads(runtime("ask", "--box", str(box), "Larkfield Rivermouth").stdout)
+    assert doc["served"][0]["where"] == "brought-in.md:1"
 
 
 def test_run_runs_a_base_add_on_on_the_box_with_your_paths(box, archive):
@@ -90,14 +114,24 @@ def test_run_runs_a_base_add_on_on_the_box_with_your_paths(box, archive):
     got = runtime("run", "--box", str(box), "place-names", "--at",
                   "web/data/geo.json", cwd=archive)  # fmt: skip
     assert got.returncode == 0, got.stderr
-    assert "at 44.1000, -71.2000" in got.stdout
+    assert "Harmon Ridge" in got.stdout and "(1 point)" in got.stdout
+    # a point is a location to privacy, the map's or a member's home: withheld
+    assert "44.1000" not in got.stdout and "1 location" in got.stderr
 
 
-def test_run_refuses_what_isnt_the_base_or_isnt_run_on_a_box(box):
+def test_run_puts_the_box_after_the_card_s_verb(box, tmp_path):
+    got = runtime(
+        "run", "--box", str(box), "tip-pin", "pin", "--to", str(tmp_path / "tip")
+    )
+    assert got.returncode == 0, got.stderr
+    assert (tmp_path / "tip").is_file()
+
+
+def test_run_refuses_what_isnt_the_base_or_a_box_of_the_member_s(box):
     for args, why in [
-        (["digest"], "isn't in the base"),
-        (["memoir"], "doesn't run on a box"),
-        (["people", "--box", "/x"], "run decides it"),
+        (["browse"], "isn't in the base"),
+        (["people", "--box", "/x"], "the install's own"),
+        (["people", "--box=/x"], "the install's own"),
     ]:
         got = runtime("run", "--box", str(box), *args)
         assert got.returncode == 2 and why in got.stderr, args

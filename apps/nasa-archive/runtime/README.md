@@ -32,9 +32,25 @@ under "The runtime" in [../docs/OPEN.md](../docs/OPEN.md). Every file is in
 record a passage, and the rally notes the site's pages hold only in their
 script) into a pile beside the box, then lays the box with the kernel's own
 `init`. The kernel writes the seal key; nothing here reads it. Keep the key
-outside every box. `ask` is the kernel's answer, unchanged. `run` runs an
-add-on from the base on the box. [runtime.py](runtime.py)'s docstring has
-the rest.
+outside every box. [runtime.py](runtime.py)'s docstring has the rest.
+
+**Fast, from osier and the provider.** `start` builds an index of the box,
+kept beside it (index-cache), and `ask` answers from it in one program, as
+osier's runtime does: the kernel's own passages and record row, in 0.1 s on
+the archive's 1,176 files where the kernel reading the folder takes 0.8.
+Willow's scripts run with their compiled code kept (the provider's
+`LAUNCH`), so the kernel isn't compiled again on every run.
+
+**What `ask` says beside each answer.** Each passage carries `lacks`, the
+question's words it doesn't hold: "amerivespa 2004 moab" serves Moab's
+2004 rally, lacking "amerivespa". What `ask` and `run` print goes through
+privacy's scrub, emails, phone numbers, ID numbers and keys withheld and
+counted; a map's point is a location to it, and is withheld too.
+
+**The baseline**, beside the archive's own add-ons: backup and
+restore-drill, tip-pin, box-health, fixity and what-changed, digest and
+seals-waiting, why-not and stale-answers, timeline, first-mention,
+coming-up and on-this-day, each run by `run`.
 
 ## The base
 
@@ -42,7 +58,9 @@ the rest.
 reason, and [willow.pin.json](willow.pin.json) pins it: Willow's commit and
 every file of what runs, by SHA-256. `willow_pin.py` refuses a Willow whose
 files differ; `python willow_pin.py repin --add NAME` is the one way to add
-one. The base is not yet signed: there is no registrar yet.
+one. The base is not yet signed: there is no registrar yet. The index,
+`lacks`, privacy's scrub and `run`'s reading of a card are osier's runtime's,
+unchanged, as `LAUNCH` is the provider's.
 
 ## The check
 

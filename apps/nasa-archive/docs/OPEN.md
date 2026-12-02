@@ -180,14 +180,22 @@ Model-Context-Provider's. Begun 2026-12-02; what it doesn't do yet:
 - **One folder, never several.** `start` lays the box over its pile alone;
   the story and the code read where they are (`--from`) wait on Willow's
   `folder` reading a box with sources (Willow issue #383).
-- **No index kept, no members, no board.** Every `ask` reads the box
-  again (osier keeps an index: index-cache and batch-ask, not pinned here).
-  `bring` (a member's own files, their photos and letters), `receive`
-  (an answer another member sealed), and the board above are not built.
-- **Not every piece the rebuild uses is pinned.** coming-up, timeline,
-  first-mention, fixity, box-health and digest run in nasa-stack.md, not
-  in the runtime; each comes in by `repin --add`, with its reason in
-  base.json.
+- **No members, no board.** `bring` (a member's own files, their photos
+  and letters, through parallel-read), `receive` (an answer another member
+  sealed, checked against a list of members' keys), and the board above
+  are not built. osier has both; NASA's would want the members' list the
+  board needs.
+- **The map's points are withheld.** privacy's scrub reads a point as a
+  location, the map's or a member's home alike, so `run place-names --at`
+  says where a place is as "withheld: location". Whether the archive's
+  public rally points should pass, and how a member's own files' wouldn't,
+  is the owner's question; run by its card, place-names shows them.
+- **Dated by day, not by month.** first-mention and timeline find the
+  Pharaohs 59 times, "undated": the records give a rally's month, and those
+  add-ons read only whole days (box/README.md, Gaps).
+- **Not pinned:** browse (the box in a web browser, which listens on this
+  machine) and bench (the provider's timing, to hold a change to its
+  speed); each is a question before it comes in.
 
 ## SPEC's open questions, as they stand
 
