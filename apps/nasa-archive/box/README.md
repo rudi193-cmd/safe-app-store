@@ -15,11 +15,13 @@ to its photos), `downloader/resolved_urls.json` and `phase2_progress.json`
 | nasa | the rally JSON as passages (below) as its pile, story and code read in place, [nasa-words.txt](nasa-words.txt) | the rebuild: NASA asked through willow's add-ons |
 | nasa-pile | the same passages as its pile, nothing else | the add-ons that walk one folder (see Gaps) |
 
-The rally JSON is turned into passages, one record each, by two willow add-ons:
+The rally JSON is turned into passages, one record each, by willow add-ons;
+the pages' own words and the data they keep in their scripts by web-pages:
 
     gather.py --from NASA/data     --to WORK/json/archive --keep .json --skip photos.json
     gather.py --from NASA/web/data --to WORK/json/site    --keep .json --skip search_index.json
     json_paths.py mirror --from WORK/json --to WORK/mirror
+    web_pages.py  mirror --from NASA/web  --to WORK/mirror/site/web --data
 
     kernel.py init --box BOXES/nasa --pile WORK/mirror \
       --from story=@box/story.txt --from code=@box/code.txt --words WORDS --key KEY
@@ -41,6 +43,7 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
 | NASA did | Willow piece | On NASA |
 |---|---|---|
 | rally records | gather, json-paths | works: 1,164 files, one rally a passage |
+| the hand-written rally notes | web-pages `--data` (built for this; willow branch `ccr-bcec81f5-m1l1no`) | the notes live only in `window._RALLY_DATA` in `web/rally.html` and `web/rallies.html`, which no box could see; now one rally a passage: "Just the Tiph Ogden" serves the Pharaohs 30th Anniversary, organized by Fat Bastard and Just the Tiph |
 | where each rally was | places (GeoJSON); `web/data/geo.json` is a plain array, so json-paths | read as records; no map drawn |
 | the calendar | coming-up, calendar-out, calendar | runs; empty: the only entry is a placeholder |
 | a rally's history | fuzzy-dates (reads month dates as of willow branch `ccr-bcec81f5-m1l1no`), timeline, first-mention | fuzzy-dates dates every rally to its month, 1997-05 to 2014-05; timeline and first-mention still go by whole days: see Gaps |
@@ -65,6 +68,10 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
   Amerivespa by `enriched_at` (2026-03-15, when a model enriched the
   record), the only whole day in its passage: the record's provenance sits
   beside the rally's facts, and json-paths can't leave a key out.
+- **The two rally pages carry the same data**, so `--data` writes it twice
+  (`rally.html` and `rallies.html`, byte for byte); a bite serves the first.
+  duplicates names the pair. The notes' sources are being found, to stand
+  beside them.
 - **json-paths can't skip a file**, so the images are kept out by gathering
   first, which copies the JSON (9.9 MB) into a pile.
 - **Meaning is reached through the words list.** A narrator's "beehives"
