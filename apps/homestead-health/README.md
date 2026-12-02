@@ -116,4 +116,7 @@ pytest -q          # bare, from a cold checkout. No out-of-band install step.
 before the export/log story (bite 5) is built and audited — the engine's own
 rule, and this module handles exactly the material the rung model calls `L4`.
 
+What it doesn't do yet, as a household's record kept for the future, read
+against the canonical repo, is in [docs/OPEN.md](docs/OPEN.md).
+
 Apache-2.0, matching the engine.

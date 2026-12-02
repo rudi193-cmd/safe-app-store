@@ -1,0 +1,153 @@
+# NASA's runtime
+
+The North America Scootering Archive as Willow boxes: one for each member,
+laid from the archive with the add-ons NASA was rebuilt from
+([../box/README.md](../box/README.md)), and run on the member's own
+machine, with no model and no server. It is
+[osier](https://github.com/rudi193-cmd/osier)'s runtime, Willow for a
+group of people, with NASA's archive mirrored in, and
+[Model-Context-Provider](https://github.com/rudi193-cmd/Model-Context-Provider)
+pointed at the box for an assistant and a seal page. Early, and not yet
+released: what isn't done is under "The runtime" in
+[../docs/OPEN.md](../docs/OPEN.md). Every file is in [FILES.md](FILES.md).
+
+## The lines
+
+1. **One willow per member.** There is no shared box. Each member keeps
+   their own: the archive's files, what they bring in, their record and
+   their key, on their own machine.
+2. **Between members, only sealed answers travel,** by Willow's `share`:
+   signed, checkable by whoever holds them, never the box. Two memories
+   that disagree are both kept, side by side (`kept-clash`).
+3. **Whose key is whose is said by someone the members trust, and checked,
+   never assumed** (the registry). And a story is shown only by its
+   narrator's grant (`consent-register`): the archive's own files say none
+   of it.
+
+## The policy and the registry
+
+osier's, unchanged. A registrar (the archive's keeper, or whoever the
+members choose) makes a `share` identity, never a seal key, and signs two
+things with it:
+
+- **the policy** (`addons.py policy`): the base every member's box runs
+  and what a member may add by their own seal, from [base.json](base.json),
+  every add-on pinned by its files' SHA-256 at the Willow this runs;
+- **the registry** (`registry.py`): each member's name bound to their
+  `share` key, a name never moved quietly, a key revoked with its reason.
+
+The base is the archive's own add-ons and a baseline (backup, tip-pin,
+box-health, fixity, digest, why-not and the rest). The allowed list is how
+a member brings their own memories in: mail, chats, texts, Facebook's and
+Instagram's exports, photos' metadata, scans, transcripts of an oral
+history, a ride's GPX. Nothing in either reaches past the machine or hands
+a passage to an assistant.
+
+## Running it
+
+    export WILLOW=~/github/Willow        # Willow's git; the pin says which commit runs
+    python willow_pin.py check
+
+    # the registrar, once
+    python $WILLOW/adapters/stdlib/share/share.py id --to keeper-id
+    python addons.py policy --to policy.json --id keeper-id --org NASA
+    python registry.py open --to registry.jsonl --id keeper-id --org NASA
+
+    # each member
+    python runtime.py start --box ~/nasa/box --key ~/nasa-key/nasa.key --archive .. \
+        --policy policy.json --registrar KEEPERKEY --registry registry.jsonl
+    python runtime.py ask   --box ~/nasa/box who organized the Pharaohs 30th
+    python runtime.py run   --box ~/nasa/box people
+    python runtime.py bring --box ~/nasa/box --reader chats --as phone --from ~/exports/whatsapp
+    python runtime.py receive --box ~/nasa/box --package answer.pkg
+    python runtime.py backup --box ~/nasa/box --to /media/usb
+
+`start` mirrors the archive (the rally records and the site's data, one
+record a passage, and the rally notes the site's pages hold only in their
+script) into the pile, lays the box with the kernel's own `init` (the
+kernel writes the seal key; nothing here reads it), makes the member's
+`share` identity beside the box and prints its key for the registrar to
+register, copies a first-day words list, and builds the index. `bring`
+takes in a member's own files by a reader the policy holds, or one they
+added by their seal. `receive` checks an answer another member sealed and
+sent, and says by the registry who signed it. [runtime.py](runtime.py)'s
+docstring has the rest.
+
+**Fast.** `ask` answers from the kept index in one program (osier's):
+0.07 s a question on the archive's 1,176 files, where the kernel reading
+the folder takes 0.8. Willow's scripts run with their compiled code kept
+(the provider's `LAUNCH`). `python bench.py run --box BOX "question"`
+times it, and `bench.py compare` says whether a change made it faster.
+
+**What `ask` says beside each answer.** Each passage carries `lacks`, the
+question's words it doesn't hold: "amerivespa 2004 moab" serves Moab's
+2004 rally, lacking "amerivespa". What `ask` and `run` print goes through
+privacy's scrub; a map's point is a location to it, and is withheld too.
+
+## Riggs, local first and the cloud second
+
+    python runtime.py suggest --box ~/nasa/box what broke on the way to Moab
+
+The old app's Riggs comes over as a Willow persona card,
+[personas/riggs.md](personas/riggs.md): the public Riggs's voice and the
+five principles (Names Given Not Chosen, Someone Always Stops, Grief Makes
+Space, Corrections Not Erasure, Recognition Not Instruction), compiled by
+`persona-card` with its hash on the member's record. `suggest` asks a
+model in that voice, in the old app's order, local first:
+
+1. a model loaded in this process (`--weights`, a file the policy pins);
+2. a model server on the member's machine (Ollama, LM Studio, llama.cpp's
+   server), found on its own port;
+3. the cloud, only when the member names it for the question (`--cloud URL
+   --model NAME`), and only when the registrar let it in, with the reason
+   signed into the policy, and the member added it by their seal:
+
+       python addons.py policy --to policy.json --id keeper-id --org NASA \
+           --allow openai-compatible --let let.json   # {"let": {"openai-compatible": "why"}}
+
+Each is given only what the kernel's bite served, answers only from it,
+and cites it; a reply that cites nothing is proposed to no one, and one
+that does waits for the member's seal. Riggs never answers for the
+archive: a member does, by sealing.
+
+## Riggs interviews
+
+    python runtime.py interview ask    --box ~/nasa/box --to ~/stories/sam
+    python runtime.py interview answer --box ~/nasa/box --to ~/stories/sam --text "..."
+    python runtime.py interview keep   --box ~/nasa/box --to ~/stories/sam
+
+Willow's `memoir` does the asking: one narrator, their own folder, a
+question at a time from [questions.txt](questions.txt) (copied into their
+folder the first time, theirs after), each answer kept as a file in their
+own words. Under a follow-up, their earlier answer is quoted and the
+archive's lines near it are shown, a prompt for the memory. The pace is
+theirs: a question a week, or a line in their list sets it (`every: 1`
+a question a day, `every: 0` whenever they ask), and it stays set.
+
+After each answer Riggs drafts one follow-up to what they said, by the
+same tiers as `suggest` (this process, a server on this machine, the cloud
+only when named, and then their words go with it). He is shown the
+question, the answer and at most three of the archive's passages near it,
+as `ask` serves them, and told to ask, never to tell. His question waits;
+`keep` puts it in their list under the question answered, marked as his
+(`keep --text` in the member's own words), and memoir asks it next. `drop`
+lets it go. Nothing Riggs says goes in a list, or a box, but by the
+member's keep.
+
+## The provider
+
+    PROVIDER=~/github/Model-Context-Provider python runtime.py provider --box ~/nasa/box
+
+Model-Context-Provider is used as it is, at the commit
+[provider.pin.json](provider.pin.json) names, never copied. `provider`
+runs its set-up check on the member's box, which says what to paste to let
+an assistant (Claude Code, Cursor) ask the box over MCP, and prints the
+line that starts the seal page, where the member's own click carries out
+the kernel's seal. It starts nothing itself.
+
+## The check
+
+    WILLOW=~/github/Willow python check.py
+
+The pin, `ruff check`, `ruff format --check`, and the tests, on this
+machine.

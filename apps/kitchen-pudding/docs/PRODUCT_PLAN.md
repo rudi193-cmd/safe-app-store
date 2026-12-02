@@ -217,3 +217,33 @@ Gaps this surfaces that P0's single-user design didn't have to face:
 Answer the three open questions above — a scoped design conversation, not
 code. Once decided, P1 starts with: the Group model, a submitter field on
 corrections, and the sync architecture choice, in that order.
+
+## Keeping it for the future (open, 2026-12-02)
+
+The same step back as NASA's and the Squirrel's
+(`apps/nasa-archive/docs/OPEN.md`, `apps/the-squirrel/docs/OPEN.md`): what
+a family's recipes need to outlast the cook, in a very basic sense. Each is
+a question for the owner, and none is built. The gaps above (a `who` on a
+correction, absence as a value, steps as a flat list) aren't repeated.
+
+- **Whose recipe it is.** Provenance here is about the quantities
+  (`measured`, `fitted`, `assumed`), not about where the recipe came from.
+  A recipe has an id, a title, ingredients, steps and tags: no "Grandma's,
+  from her church's 1962 cookbook", no date, no story. For a family's
+  recipes that is most of what is kept. Whose it is, and how a recipe that
+  came down three hands says so, is open.
+- **The card itself.** The README's own example is "handwritten card,
+  unreadable qty". The card is the heirloom: the handwriting, the stains,
+  the note in the margin. There is nowhere to keep a scan or photo of it,
+  so the recipe survives and the card doesn't.
+- **A cookbook a relative can keep.** `export.py` writes one recipe as
+  text or JSON. Nothing gathers a family's recipes into one printable book
+  (each with whose it was and the card beside it), which is the copy every
+  relative can keep and that needs no software.
+- **After the cook.** One JSON file per recipe under one person's vault,
+  with no backup and no way to hand the box to a child or share it with a
+  sibling. Willow has the keeping (backup, restore-drill, three-two-one)
+  and the sharing (share, kept-clash), for a box; the recipes are already
+  JSON files, which a box reads by json-paths, so the bridge is short. The pivot's groups and sync (above) are about strangers
+  verifying a recipe; a family keeping one is the same problem at its
+  smallest, and could be the first group.
