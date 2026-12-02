@@ -20,6 +20,10 @@ json-paths), the story and the code read where they are.
 # Want: "If you were there, you're in here somewhere." Everyone the files name, and where.
 - people -- --box {box}
 
+## where it was
+# Want: "From coasts to cornfields to everywhere scooters could get to." Every place the files name, and every line each is on.
+- place-names -- --box {box}
+
 ## correct the record
 # Want: "Fix dates, names, places that got mixed up." What says the same thing twice, and what disagrees.
 - duplicates -- --box {box}
