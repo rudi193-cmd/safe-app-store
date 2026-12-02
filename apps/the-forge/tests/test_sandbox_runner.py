@@ -61,6 +61,14 @@ def _bwrap_here() -> bool:
 # rather than looking like an incidental keyword argument.
 DEV_NO_ISOLATION = dict(require_isolation=False)
 
+# The interpreter a sandboxed command runs. The sandbox binds /usr read-only
+# (mount_policy._BASE_RO_BINDS) and nothing of the test runner's own Python
+# install: on a GitHub runner sys.executable is under /opt/hostedtoolcache,
+# which a bwrap build cannot see (exit 127). The OS's python3 lives in /usr;
+# the commands use only the standard library. A host without one falls back
+# to sys.executable, as before.
+SANDBOX_PYTHON = "/usr/bin/python3" if shutil.which("python3", path="/usr/bin") else sys.executable
+
 _PLAN_PAYLOAD = {
     "app_name": "widget",
     "entries": [{"kind": "file_write", "dest_path": "src/app.py", "content": "x = 1\n"}],
@@ -72,7 +80,7 @@ def _emit(payload: object, *, app_name: str = "widget", command_extra: str = "")
     v1 build-task contract, exercised end to end."""
     literal = json.dumps(json.dumps(payload))  # a python string literal of the JSON text
     script = f"import sys; sys.stdout.write({literal})"
-    cmd = f"{shlex.quote(sys.executable)} -c {shlex.quote(script)}"
+    cmd = f"{shlex.quote(SANDBOX_PYTHON)} -c {shlex.quote(script)}"
     if command_extra:
         cmd = f"{cmd}; {command_extra}"
     return BuildTask(builder_id="alice", app_name=app_name, command=cmd, timeout_s=60)
@@ -258,7 +266,7 @@ def test_a_command_that_prints_undecodable_bytes_raises_sandbox_error():
     UnicodeDecodeError from someone else's stream."""
     task = BuildTask(
         builder_id="alice", app_name="widget",
-        command=f"{sys.executable} -c \"import sys; sys.stdout.buffer.write(b'\\xff\\xfe\\x00bad')\"",
+        command=f"{SANDBOX_PYTHON} -c \"import sys; sys.stdout.buffer.write(b'\\xff\\xfe\\x00bad')\"",
         timeout_s=30,
     )
     with pytest.raises(SandboxError):
