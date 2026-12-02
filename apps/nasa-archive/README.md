@@ -124,6 +124,8 @@ The site is being built in phases:
 
 Right now we're between Phase 1 and Phase 2. The mapper has run. The data structure is built. The images are next.
 
+What's open, what's wrong in the records, and what waits on a decision: [docs/OPEN.md](docs/OPEN.md).
+
 ---
 
 ## Who's Building This

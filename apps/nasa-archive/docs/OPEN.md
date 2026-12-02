@@ -1,0 +1,105 @@
+# Open
+
+What NASA, the North America Scootering Archive, doesn't do yet, what is
+wrong in it now, and what waits on a decision. Each is a question for the
+owner before it is built. Gathered 2026-12-02 from the store's issues,
+[README.md](../README.md), [SPEC.md](../SPEC.md), and the rebuild from
+Willow pieces mapped in [box/README.md](../box/README.md), whose Gaps
+section keeps the rebuild's own and isn't copied here.
+
+## The app as the store sees it
+
+- **The manifest describes another app** (issue #118, 2026-07-29, still
+  true). `safe-app-manifest.json` says "Explore and download NASA open
+  datasets — imagery, mission telemetry, earth science". NASA is a
+  backronym; the app is a scooter-rally archive.
+- **It can't launch** (issue #78, 2026-07-23). The manifest's entry point
+  is `pipeline.main:app`, and there is no `pipeline/main.py` and no
+  `app.py`, so `make run app=nasa-archive` fails. The catalog no longer
+  claims `stable`: it and the store's keeping record say `stalled`. What
+  the entry point should be, now that NASA is being rebuilt from Willow
+  pieces, is the decision.
+- **Three projects in one folder.** SPEC.md says so itself: the rally and
+  photo archive, a ScooterBBS revival, and a landing page over both. And
+  two frontends with no stated relation: an Astro site in `site/` and
+  hand-written pages in `web/`. Which stays, and whether ScooterBBS gets a
+  repo of its own (SPEC question 3), is open.
+
+## The archive itself
+
+- **The photos aren't kept yet.** README.md puts it between Phase 1 (the
+  scoot.net mapper, run) and Phase 2 (every image downloaded and hosted).
+  Until Phase 2, scoot.net going down loses them.
+- **Two counts of the photos.** `docs/SPONSORS.md` says 388,815;
+  `data/index.json` says 382,946 mapped. Which is the count, or what the
+  5,869 are, isn't said.
+- **The scraped rallies stop in 2014.** Only the hand-written notes go
+  later (the Pharaohs' 25th, 30th and 35th). The index's High Rollers
+  Weekend stops at 2012, and SPEC.md's "Immediate Priority" (a High Rollers 2026 entry, its
+  photos from Facebook, its oral histories while they were warm) wasn't
+  done. Whether the window is still open is the owner's to say.
+- **The calendar holds only a placeholder**: "Example: Amerivespa 2026",
+  region National, "replace with real entries via GitHub Issues". Its
+  `region: National` is why place-names lists a place called National.
+- **The patch gallery** (Phase 7): the index counts 391 patches; none is
+  scanned (SPEC.md); 41 or more are photographed.
+
+## What the records say wrong
+
+Found by the rebuild's add-ons on 2026-12-02; each is the archive's to
+correct, through its own corrections (claim, seal), not by a quiet edit.
+
+- **Cities a model guessed.** Rally records enriched on 2026-03-15 give
+  `city: Bella`, `city: Dam` and `city: Grange`, read off a rally's name
+  (bellatreffen, damscooterride, asragrange). No point in the map names
+  them.
+- **The map's points.** In `web/data/geo.json`, "Garden City - Shaken Not
+  Stirred" (2012, Garden City, New York) carries Garden City, Utah's point,
+  so New York spans 3,100 km; Brooklyn, Sleepy Hollow and Saranac Lake sit
+  on Manhattan's point, a geocoder's fallback.
+- **Provenance beside the facts.** A rally record's `enriched_at` is the
+  only whole day in it, so day-reading add-ons date Amerivespa 2004 to
+  2026-03-15. The rally's own month is read (fuzzy-dates); its day isn't
+  known.
+- **One rally, two ages.** contradictions found 15 years against 16 for
+  the same rally.
+- **The same data twice.** `web/rally.html` and `web/rallies.html` carry
+  the same `window._RALLY_DATA`, byte for byte, hand-written notes and all.
+
+## People and their stories
+
+- **The hand-written history has no source beside it.** The Pharaohs notes
+  (Ogden 2023, organized by Fat Bastard and Just the Tiph; the 35th,
+  proposed by Dudley for Paliza; Camp Scoot, organized by Sweetpea) exist
+  only in the pages' script data. The owner is gathering the sources; a
+  February 2026 database of patches and people was never found in git.
+- **Memories differ, and none is overwritten.** The Pharaohs' founding day
+  (December 23, 24 or 25, 1993) is one member's memory against another's. Willow's share and kept-clash hold both, side
+  by side (box/README.md, Sharing between members). This answers SPEC
+  question 6, "when two people tell different versions of the same rally";
+  what members share by default is still open.
+- **No narrator yet.** memoir asks, consent-register keeps each narrator's
+  grant; no one has sat down to it. Other people's stories in the owner's
+  notes (who died and how, who left the club and why) wait on their own
+  narrators, or their families, and a grant.
+- **Nicknames and names.** People and scene names ("Dudley", William
+  "Dudley") aren't tied together yet; doing it only where a file writes
+  them together, and only with the person's yes to publish it, is the
+  next piece.
+- **Two Willow ideas the members would need**, not built: witness (a second
+  member's seal beside yours) and grant (a member allowed to ask part of
+  your box).
+
+## SPEC's open questions, as they stand
+
+1. **Peer-to-peer technology** (WebRTC, libp2p, Hyperswarm): open. Willow's
+   share moves sealed packages by any carrier; which carrier is the open
+   part.
+2. **How a non-technical person runs their own node**: open.
+3. **ScooterBBS, same repo or split**: open (above).
+4. **The domain**: open.
+5. **High Rollers 2026**: open (above).
+6. **The sync model**: conflict answered by share and kept-clash (above);
+   what is shared by default, open.
+7. **Identity without accounts**: resolved in SPEC.md (an email and
+   password kept on the person's machine).
