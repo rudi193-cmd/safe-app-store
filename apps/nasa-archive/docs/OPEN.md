@@ -164,6 +164,95 @@ still leans North American, and what crossing the ocean raises:
   two meet. That is the owner's question before members in Europe keep
   each other's stories.
 
+## What hasn't come over from the old app
+
+Asked of the rebuild's own box (the story and the code, read where they
+are) on 2026-12-02: what the app in this folder does, a feature at a time,
+against what the runtime and box/README.md's map do now. What came over:
+the rally records, the hand-written notes, people, places and the map's
+points, the calendar, corrections kept side by side (kept-clash,
+contradictions), a question a week (memoir), a narrator's grant
+(consent-register), and sealed answers between members (share).
+
+**The heart of it, not yet over:**
+
+- **Riggs, the voice of the archive** (`personas.py`, `web/js/riggs.js`,
+  `local_oral_chat.py`, `supabase/functions/oral-chat`): a persona who
+  talks with a visitor about a rally, asks one follow-up at a time, and
+  carries five principles: Names Given Not Chosen, Someone Always Stops,
+  Grief Makes Space, Corrections Not Erasure, Recognition Not Instruction.
+  memoir asks with no model; Willow's persona-card (a persona compiled to
+  the same prompt bytes, its hash on the record) and in-process (a model on
+  the member's machine, suggesting for their seal) are the pieces Riggs
+  would come over in. The principles are the rebuild's whether or not a
+  model speaks them.
+- **The oral history's shape** (`supabase/migrations/…_oral_history.sql`):
+  not stories alone but what they hold, typed: bikes (make, model, year,
+  the bike's own nickname, its story), bikes changing hands, rescues on
+  the road (who stopped for whom, where, what broke), namings (the name a
+  person was given, by whom, at which rally, and how), a club welcoming a
+  person and who vouched, memorials (a rally dedicated to someone), club
+  membership over the years, who was at which rally. And every fact with
+  its source (public record, or oral history the narrator consented to)
+  and a confidence. Willow keeps a story as text, a passage a line; none
+  of these is a thing it knows. They are the archive's richest questions
+  ("who rode that bike before me", "who stopped for whom on the way to
+  Moab"), and each is a person's private story until its narrator grants it.
+- **How sure a claim is** (`SAFE_OS_NASA_FULL.md`, Step 4): confirmed (two
+  independent sources), probable (one reliable), community reported (a
+  memory or a forum post), disputed, machine read (OCR, unchecked). Willow
+  has sealed or not, and two memories kept side by side; the five tiers
+  aren't mapped onto it.
+
+**The photos:**
+
+- **Downloading and keeping them** (`downloader/download.py`, Phase 2):
+  each scoot.net image resolved, its EXIF read, a thumbnail and the full
+  image kept. Nothing in the rebuild fetches them; Willow's photos reader
+  (Pillow) reads what a member already has.
+- **Looking at them**: the rally pages' galleries and the photo viewer
+  (`photo-view.html`, `web/photo.html`). The box holds passages, not
+  pictures, and nothing shows one.
+- **Claiming one** ("tag yourself or someone you recognise", correct a
+  name or a date: `contribute.astro`): a claim is the kernel's propose and
+  seal, but nothing ties it to a photo.
+
+**The rest of the old site:**
+
+- **"The rallies you've been to"** (`user_rally_attendance`, the profile
+  page): a member's own list. Not built; it would be the member's own
+  sealed answer, kept in their box.
+- **The patch gallery** (`patches.astro`, `web/patches.html`): nothing; no
+  patch is scanned yet (above).
+- **The clubs page** (`web/clubs.html`, `clubs.json`): the clubs are
+  passages, and the people add-on drops a club credited beside a person;
+  there is no clubs roster.
+- **A drawn map** (`map.astro`, Leaflet): place-names says where each
+  place is; nothing draws it. Leaflet's tiles come from the network.
+- **The archive's own search page** (`archives/index.astro`, which asked a
+  Willow server): the runtime's `ask`, on the member's own machine. A page
+  of sealed answers anyone can search (static-search, Pagefind) isn't
+  pinned.
+- **Contributing through GitHub Issues** (`scraper/build_calendar.py`: a
+  calendar entry, a story, a patch, filed as an issue and built into the
+  data): not come over; a member's propose and seal, and share, are the
+  rebuild's way, and an issue is a public post.
+- **Accounts** (Supabase login, profile, user memory): replaced by design,
+  one willow per member and a share identity, no account anywhere.
+
+**Left behind on purpose**, each against the rebuild's lines:
+
+- **Guessing**: `enrich_rallies.py` (a model wrote rallies' notable facts
+  and cities, where Bella, Dam and Grange came from), `geocode_rallies.py`
+  (a geocoder's points, the map's errors above).
+- **A model reading the world for you**: `pipeline/pretraining.py`
+  (podcasts transcribed, web pages and obituaries scraped, entities pulled
+  out by a fleet model into the graph). An obituary is a family's; the
+  graph takes it only by a narrator's grant.
+- **The servers**: Astro and Cloudflare (wrangler, R2), Supabase,
+  `archive_db`'s Postgres. Each member's box is the archive now; the board
+  is the one shared server still wanted (above).
+
 ## For the members, and the fun of it
 
 The owner's wish (2026-12-02): the members are in their fifties and
