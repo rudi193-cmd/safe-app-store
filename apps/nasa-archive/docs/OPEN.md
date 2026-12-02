@@ -90,6 +90,39 @@ correct, through its own corrections (claim, seal), not by a quiet edit.
   member's seal beside yours) and grant (a member allowed to ask part of
   your box).
 
+## The board
+
+The owner's idea (2026-12-02): bring the forum back, and maybe call the
+whole place the scootering bbs, for the scene's past and its future,
+from everywhere. NASA's archive would sit behind it as its first
+collection. Already here: SPEC.md's ScooterBBS revival (threads,
+signatures, post counts), `scraper/bbs_scraper.py` (scooterbbs.com's old
+posts, from the Wayback Machine), and `web/bbs.html`'s terminal look. Not
+built: the board itself.
+
+- **One small shared server that decides little.** It keeps posts and
+  serves them. Each post is signed by its author's key (Willow's share),
+  so the server can't forge or change one, and any member can keep a whole
+  copy and bring the board back from it, as FidoNet's boards passed mail.
+- **Only people post.** Two senses. Members only: a list of the keys that
+  may post, signed and chained with its revocations, as osier's registry
+  keeps. And people, not programs: a post sealed by its author's own key,
+  by their own hand, which Willow's law already reserves to a person (code
+  never seals). That keeps agents and scripts off the board; that a key's
+  holder is a person is still the members' word.
+- **A member brought in by a member.** A new key on the list by another
+  member's vouching, as the scene already brings people in: Willow's
+  witness idea (a second seal beside the first), not built.
+- **The old board first.** scooterbbs.com's posts, from the Wayback
+  scrape, as threads to read, each credited to where it came from.
+- **The owner's questions:** whether anyone may read, or only members; who
+  runs the server and keeps the list; how a post comes down when the
+  record only adds (a signed notice that it was taken down, and Europe's
+  erasure, below); and whether "the scootering bbs" names the board or the
+  whole place. The name wants checking against *Scootering*, a long-running
+  British scooter magazine; and a rename moves the app's id, which is its
+  folder's name here (issue #118's fix goes with it).
+
 ## Beyond North America
 
 Nothing in the rebuild is North American but the name and where the data
