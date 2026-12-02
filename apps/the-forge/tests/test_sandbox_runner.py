@@ -25,10 +25,10 @@ skipping the distinction.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import shlex
 import shutil
 import sys
+from pathlib import Path
 
 import pytest
 
