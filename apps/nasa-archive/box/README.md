@@ -45,7 +45,7 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
 | the calendar | coming-up, calendar-out, calendar | runs; empty: the only entry is a placeholder |
 | a rally's history | fuzzy-dates (reads month dates as of willow branch `ccr-bcec81f5-m1l1no`), timeline, first-mention | fuzzy-dates dates every rally to its month, 1997-05 to 2014-05; timeline and first-mention still go by whole days: see Gaps |
 | correct the record | duplicates, contradictions, kept-clash | duplicates found `bbs_scraper.py` twice (root and `scraper/`), and repeated notable_facts; contradictions found one (15 years vs 16) |
-| who was there | people | misreads: names Willow, Keep, Scotch; the rally files name clubs, not people |
+| who was there | people (refined for this; willow branch `ccr-bcec81f5-m1l1no`) | no one from the archive alone: its rallies name clubs, and its code and a rally's name no longer pass for people; a narrator's "I met Lupe" seats Lupe |
 | before it disappears | before-copy, wayback, warc, web-pages; fixity, backup, restore-drill | fixity hashed 1,164 files; the scrape side not yet run |
 | browse and share | browse, static-search | not yet run |
 | claims, stories, corrections | propose and seal (the kernel), digest | digest runs; nothing waiting yet |
