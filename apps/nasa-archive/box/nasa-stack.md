@@ -12,6 +12,7 @@ json-paths), the story and the code read where they are.
 
 ## a rally's history, oldest first
 # Want: "Every rally photo... nearly two decades of going places together." One rally, every line, dated.
+- fuzzy-dates -- --box {box}
 - timeline -- --box {box} --to {box}-amerivespa.md "amerivespa"
 - first-mention -- --box {box} "amerivespa"
 

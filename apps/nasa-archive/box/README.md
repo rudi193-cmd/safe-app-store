@@ -43,7 +43,7 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
 | rally records | gather, json-paths | works: 1,164 files, one rally a passage |
 | where each rally was | places (GeoJSON); `web/data/geo.json` is a plain array, so json-paths | read as records; no map drawn |
 | the calendar | coming-up, calendar-out, calendar | runs; empty: the only entry is a placeholder |
-| a rally's history | timeline, first-mention | runs, misdated: see Gaps |
+| a rally's history | fuzzy-dates (reads month dates as of willow branch `ccr-bcec81f5-m1l1no`), timeline, first-mention | fuzzy-dates dates every rally to its month, 1997-05 to 2014-05; timeline and first-mention still go by whole days: see Gaps |
 | correct the record | duplicates, contradictions, kept-clash | duplicates found `bbs_scraper.py` twice (root and `scraper/`), and repeated notable_facts; contradictions found one (15 years vs 16) |
 | who was there | people | misreads: names Willow, Keep, Scotch; the rally files name clubs, not people |
 | before it disappears | before-copy, wayback, warc, web-pages; fixity, backup, restore-drill | fixity hashed 1,164 files; the scrape side not yet run |
@@ -59,11 +59,12 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
   places.** coming-up, timeline, fixity, box-health and digest stop with a
   traceback from `kernel.folder` (CONST-VI-9) instead of refusing. Hence
   `nasa-pile`. A fix belongs in willow.
-- **A rally's date isn't read as a date.** `date_rally: 2003-05` and `year:
-  2003` carry no day, so timeline dates Amerivespa by `enriched_at`
-  (2026-03-15, when a model enriched it) and first-mention calls 123
-  mentions undated. Month-precision dates (fuzzy-dates' EDTF) or a full date
-  line per rally would fix it.
+- **A rally's month is read; its day is not, and isn't known.**
+  fuzzy-dates reads `date_rally: 2003-05` as EDTF `2003-05`. timeline and
+  first-mention go by the kernel's whole days, so they still date
+  Amerivespa by `enriched_at` (2026-03-15, when a model enriched the
+  record), the only whole day in its passage: the record's provenance sits
+  beside the rally's facts, and json-paths can't leave a key out.
 - **json-paths can't skip a file**, so the images are kept out by gathering
   first, which copies the JSON (9.9 MB) into a pile.
 - **Meaning is reached through the words list.** A narrator's "beehives"
