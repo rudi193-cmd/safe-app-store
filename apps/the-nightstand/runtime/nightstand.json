@@ -1,0 +1,19 @@
+{
+ "about": "What a person's nightstand box runs: Willow's own nightstand, on the box's record, with the same three rules as the app (at most one thing in hand, the bite not the thing, nothing deleted). There is no archive to mirror and no voice: the box is the nightstand, worked with runtime.py run nightstand. What is added is what the app lacks: a checked backup, and the person's own notes and journal readable beside it.",
+ "base": {
+  "nightstand": "The nightstand itself: down at night, one bite in the morning, every move a row on the record and nothing ever deleted.",
+  "index-cache": "Keeps the box's index beside it and rebuilds only what moved, for the notes and journal brought in; start and ask use it.",
+  "batch-ask": "Narrows which passages the kernel's rank looks at, from the kept index: ask loads it.",
+  "box-health": "One line: files the box can't read, and when its record was last checked.",
+  "seals-waiting": "What waits on the person's seal, read from the record with no row added.",
+  "backup": "The box and its record in one checked zip, never beside the key: what you carried, kept.",
+  "restore-drill": "A backup restored into scratch and checked there, so you know it restores before the day it's needed."
+ },
+ "allow": {
+  "markdown": "The person's own notes, as the text they show: what a heavy thing was about.",
+  "jrnl": "A jrnl journal, dated entries: what the night was like when it was set down.",
+  "notes": "An Obsidian or Logseq vault, links and tags kept.",
+  "calendar": "A .ics calendar: what the week held when the load got heavy."
+ },
+ "house": {}
+}
