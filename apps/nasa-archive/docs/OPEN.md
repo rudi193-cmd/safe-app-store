@@ -82,10 +82,17 @@ correct, through its own corrections (claim, seal), not by a quiet edit.
   grant; no one has sat down to it. Other people's stories in the owner's
   notes (who died and how, who left the club and why) wait on their own
   narrators, or their families, and a grant.
-- **Nicknames and names.** People and scene names ("Dudley", William
-  "Dudley") aren't tied together yet; doing it only where a file writes
-  them together, and only with the person's yes to publish it, is the
-  next piece.
+- **Nicknames and names.** Willow's nicknames add-on reads the scene's
+  way now (2026-12-02): a nickname in quotes beside a name, only where a
+  file writes the two together. What it writes is a words list, kept
+  outside the box and readable only by its keeper, so a search for the
+  nickname finds the name; nothing is published by it. Showing a nickname
+  beside a person's own name is a publication, and goes out only by that
+  person's grant (consent-register); no example here names a real member.
+  The archive's files alone tie no nickname to a name. Still open: a
+  nickname of several words can't be a words-list line, which holds one
+  word a side, so it is named, not kept; and the people add-on doesn't yet
+  seat a person by a quoted nickname.
 - **Two Willow ideas the members would need**, not built: witness (a second
   member's seal beside yours) and grant (a member allowed to ask part of
   your box).

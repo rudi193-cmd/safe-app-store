@@ -55,7 +55,7 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
 | claims, stories, corrections | propose and seal (the kernel), digest | digest runs; nothing waiting yet |
 | oral history | memoir (built for this; willow branch `ccr-bcec81f5-m1l1no`) | asks [oral-history.txt](oral-history.txt) a question at a time; a follow-up quotes the narrator and shows the rallies that hold what they said |
 | consent for a story | consent-register (built for this; willow branch `ccr-bcec81f5-m1l1no`) | a narrator's grant over their folder, sealed by the archive's keeper; export lets out only what it covers |
-| search by meaning | the words list, with synonyms (WordNet, an embedder to order it), stems, typos, abbreviations and nicknames to fill it; latent for the code | covered; not yet run on NASA (synonyms needs WordNet's files on the machine) |
+| search by meaning | the words list, with synonyms (WordNet, an embedder to order it), stems, typos, abbreviations and nicknames to fill it; latent for the code | covered; nicknames reads a quoted nickname beside a name as of willow branch `ccr-bcec81f5-m1l1no`, and no longer reads the rally "Mummy Mayhem" as someone's mum; the archive's own files tie no nickname to a name. Synonyms needs WordNet's files on the machine |
 
 ## Gaps
 
