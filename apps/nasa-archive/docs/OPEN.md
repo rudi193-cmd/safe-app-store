@@ -164,6 +164,51 @@ still leans North American, and what crossing the ocean raises:
   two meet. That is the owner's question before members in Europe keep
   each other's stories.
 
+## For the members, and the fun of it
+
+The owner's wish (2026-12-02): the members are in their fifties and
+sixties, and Willow's add-ons have fun in them they would all enjoy. Each
+below was tried on the archive that day, through the runtime's box.
+
+**Works now:**
+
+- **The day's word** (daily-word): a five-letter word game drawn from the
+  archive's own words. Everyone asking the same archive gets the same word
+  each day, so the whole club plays one puzzle and compares at the rally.
+- **Big print** (print `--large`): any answer as a big, high-contrast
+  page with its sources, to print. "Who organized the Pharaohs 30th" comes
+  out as a clean page.
+- **A question a week** (memoir): one question about the member's life,
+  answered in their own words and kept in their own files. Needs the
+  scene's own questions (below).
+- **Crazy Eights** (play-crazy-eights): a card game, every card on the
+  record.
+
+**Fun, and not right on NASA's data yet:**
+
+- **This month in rally history.** on-this-day finds nothing: the rally
+  records give a month, not a day, the same gap first-mention and timeline
+  have. A month mode (what rallied this month, back to 1997, read by
+  fuzzy-dates) is a Willow change, and likely the favourite.
+- **The quiz** (play-quiz) draws its blank from the site's own words ("The
+  record of a ___ before it disappears") again and again, not the rally
+  notes. It wants to quiz from the rallies.
+- **Rally dates in a phone's calendar** (calendar-out) works, and the
+  calendar holds only a placeholder (above).
+- **Names and faces** (flashcards) fill only once members seal answers.
+- **Asking out loud** (wake-gate) needs onnxruntime, numpy and
+  faster-whisper installed, and a wake-word model: not for a first day.
+
+**Missing: a front door.** Everything is a command line with flags. One
+plain command (`today`) printing one page: this month in rally history,
+the day's word, this week's question, what friends sent; big print as an
+option on everything.
+
+**The owner's questions:** which first (the proposal: this month in rally
+history, then the front door, then the quiz from the rallies); and the
+scene's questions for memoir ("your first scooter", "the rally you'd go
+back to"), in the owner's own words.
+
 ## The runtime
 
 [runtime/](../runtime/) is osier's runtime with NASA's archive mirrored in
