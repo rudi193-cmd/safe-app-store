@@ -51,7 +51,7 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
 | claims, stories, corrections | propose and seal (the kernel), digest | digest runs; nothing waiting yet |
 | oral history | memoir (built for this; willow branch `ccr-bcec81f5-m1l1no`) | asks [oral-history.txt](oral-history.txt) a question at a time; a follow-up quotes the narrator and shows the rallies that hold what they said |
 | consent for a story | consent-register (built for this; willow branch `ccr-bcec81f5-m1l1no`) | a narrator's grant over their folder, sealed by the archive's keeper; export lets out only what it covers |
-| search by meaning | meaning | planned idea only |
+| search by meaning | the words list, with synonyms (WordNet, an embedder to order it), stems, typos, abbreviations and nicknames to fill it; latent for the code | covered; not yet run on NASA (synonyms needs WordNet's files on the machine) |
 
 ## Gaps
 
@@ -66,8 +66,10 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
   line per rally would fix it.
 - **json-paths can't skip a file**, so the images are kept out by gathering
   first, which copies the JSON (9.9 MB) into a pile.
-- **Meaning search is an idea, not an add-on.** A narrator's "beehives"
-  doesn't find the archive's "hives" without a line in the words list.
+- **Meaning is reached through the words list.** A narrator's "beehives"
+  finds the archive's "hives" once nasa-words.txt has the line; synonyms
+  proposes such lines from WordNet for every word of a question no file
+  holds, to read before keeping.
 
 ## Oral history
 
@@ -87,7 +89,7 @@ week (`--every 0` for a sitting), and keeps each answer as a dated file:
 Name the narrator's folder as a source of the NASA box and their stories
 are asked with the rallies. A prompt shows only when the archive holds half
 of a sentence's words; nasa-words.txt is where a narrator's words meet the
-archive's.
+archive's, and synonyms writes its lines.
 
 ## Consent
 
