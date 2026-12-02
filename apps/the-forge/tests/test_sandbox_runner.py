@@ -25,6 +25,7 @@ skipping the distinction.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import shlex
 import shutil
 import sys
@@ -284,12 +285,22 @@ def test_a_build_emitting_a_plan_for_another_app_is_refused():
 
 
 def test_workdir_is_honoured():
+    """The command starts in its workdir. Under bwrap a workdir is only
+    there to start in if the policy binds it, as run_scoped_build's does
+    (mount_policy binds the app's own folder): unbound, bwrap starts in
+    $HOME instead. So the policy here binds the OS and the workdir, the
+    shape a scoped build has."""
     import tempfile
 
+    from the_forge.mount_policy import _BASE_RO_BINDS
+
     with tempfile.TemporaryDirectory() as d:
+        cfg = Path(d) / "kart-sandbox.json"
+        cfg.write_text(json.dumps({"bind_read_only": _BASE_RO_BINDS, "bind_read_write": [d],
+                                   "bind_try": [], "worktree_scan_roots": []}))  # fmt: skip
         task = BuildTask(builder_id="alice", app_name="widget", command="pwd",
                          workdir=d, timeout_s=30)
-        run = run_in_sandbox(task, **DEV_NO_ISOLATION)
+        run = run_in_sandbox(task, sandbox_config=cfg, **DEV_NO_ISOLATION)
         assert run.stdout.strip().endswith(d.rsplit("/", 1)[-1])
 
 
@@ -411,7 +422,12 @@ def test_sandbox_config_is_scoped_to_the_call(tmp_path):
     import os
 
     cfg = tmp_path / "kart-sandbox.json"
-    cfg.write_text(json.dumps({"env_prefixes": ["FORGE_PROBE_"], "bind_try": []}))
+    # A $KART_SANDBOX_CONFIG replaces Kart's default policy whole, so it
+    # binds the OS (mount_policy's read-only base) or no shell can start.
+    from the_forge.mount_policy import _BASE_RO_BINDS
+
+    cfg.write_text(json.dumps({"env_prefixes": ["FORGE_PROBE_"], "bind_read_only": _BASE_RO_BINDS,
+                               "bind_try": []}))  # fmt: skip
     os.environ["FORGE_PROBE_VALUE"] = "reached-the-sandbox"
     try:
         task = BuildTask(builder_id="alice", app_name="widget",
