@@ -247,3 +247,12 @@ correction, absence as a value, steps as a flat list) aren't repeated.
   JSON files, which a box reads by json-paths, so the bridge is short. The pivot's groups and sync (above) are about strangers
   verifying a recipe; a family keeping one is the same problem at its
   smallest, and could be the first group.
+
+**Begun, 2026-12-02:** [`runtime/`](../runtime/) is a house on osier that
+takes up "after the cook" and the card: the recipes mirrored into a keeper's
+box as they are kept (json-paths, no export), a checked backup, a restore
+drill and three-two-one, `print` for a relative's copy, `share` and
+`kept-clash` between relatives, `photos` and `ocr` allowed for the card,
+and an interview that asks the cook what their hands know. "Whose recipe it
+is" is still open, and a correction is still found by its ingredient's
+place, not its name (runtime/README.md, Not yet).
