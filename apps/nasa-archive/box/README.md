@@ -49,7 +49,7 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
 | before it disappears | before-copy, wayback, warc, web-pages; fixity, backup, restore-drill | fixity hashed 1,164 files; the scrape side not yet run |
 | browse and share | browse, static-search | not yet run |
 | claims, stories, corrections | propose and seal (the kernel), digest | digest runs; nothing waiting yet |
-| oral history | memoir, hermes | planned ideas only |
+| oral history | memoir (built for this; willow branch `ccr-bcec81f5-m1l1no`) | asks [oral-history.txt](oral-history.txt) a question at a time; a follow-up quotes the narrator and shows the rallies that hold what they said |
 | consent for a story | consent-register | planned idea only |
 | search by meaning | meaning | planned idea only |
 
@@ -66,5 +66,26 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
   line per rally would fix it.
 - **json-paths can't skip a file**, so the images are kept out by gathering
   first, which copies the JSON (9.9 MB) into a pile.
-- **Oral history, consent and meaning search are ideas, not add-ons.** They
-  are the heart of what NASA wanted to add, and the first things to build.
+- **Consent and meaning search are ideas, not add-ons.** consent-register
+  is the next: memoir keeps a narrator's words in their folder, and nothing
+  yet says whether they may be published, or under their name.
+
+## Oral history
+
+One narrator, one folder of their own. memoir asks NASA's questions, one a
+week (`--every 0` for a sitting), and keeps each answer as a dated file:
+
+    memoir.py ask    --to NARRATOR --questions oral-history.txt --box BOXES/nasa-pile
+    memoir.py answer --to NARRATOR --questions oral-history.txt --text "Amerivespa 2004 in Washington. We rode down from Philly in the rain."
+    memoir.py ask    --to NARRATOR --questions oral-history.txt --box BOXES/nasa-pile --every 0
+
+    memoir: populated, question 2 of 12: What do you remember about the ride there?
+    ## you said
+      2026-12-02-what-rally-was-your-first-one.md               Amerivespa 2004 in Washington. We rode down from Philly in the rain.
+    ## in the box
+      archive/data/rallies/2004-06-amerivespa/meta.json.txt:21  Held in the nation's capital, Washington D.C.
+
+Name the narrator's folder as a source of the NASA box and their stories
+are asked with the rallies. A prompt shows only when the archive holds half
+of a sentence's words; nasa-words.txt is where a narrator's words meet the
+archive's.
