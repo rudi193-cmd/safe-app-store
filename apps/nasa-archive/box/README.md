@@ -26,6 +26,7 @@ the pages' own words and the data they keep in their scripts by web-pages:
     kernel.py init --box BOXES/nasa --pile WORK/mirror \
       --from story=@box/story.txt --from code=@box/code.txt --words WORDS --key KEY
     kernel.py init --box BOXES/nasa-pile --pile WORK/mirror --words WORDS --key KEY
+    ln -s NASA/web/data/geo.json BOXES/nasa-pile-geo.json    # the map's points, linked, for place-names --at
 
 The words list must be owner-only (`install -m600 nasa-words.txt WORDS`).
 One key approves answers in every box; keep it outside all of them.
@@ -44,7 +45,7 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
 |---|---|---|
 | rally records | gather, json-paths | works: 1,164 files, one rally a passage |
 | the hand-written rally notes | web-pages `--data` (built for this; willow branch `ccr-bcec81f5-m1l1no`) | the notes live only in `window._RALLY_DATA` in `web/rally.html` and `web/rallies.html`, which no box could see; now one rally a passage: "Just the Tiph Ogden" serves the Pharaohs 30th Anniversary, organized by Fat Bastard and Just the Tiph |
-| where each rally was | place-names (built for this; willow branch `ccr-bcec81f5-m1l1no`); places (GeoJSON); `web/data/geo.json` is a plain array, so json-paths | place-names lists 176 places from the archive's own files: Moab first (203 lines), Tucson, Ogden, Paliza, the Jemez Mountains; also Bella, Dam and Grange, `city:` values a model guessed from rally names, to correct; no map drawn |
+| where each rally was | place-names (built for this; willow branch `ccr-bcec81f5-m1l1no`), with `--at` the map's own geo.json; places (GeoJSON) | 176 places from the archive's own files, Moab first (203 lines). With `--at`, 98 get a point (Moab at 38.5735, -109.5482, from 11 rallies) and 23 are regions. Regions show where the map is wrong: New York spans 3,100 km because "Garden City - Shaken Not Stirred" (New York) carries Garden City, Utah's point, and Brooklyn, Sleepy Hollow and Saranac Lake sit on Manhattan's. Ogden and Paliza have no point: geo.json names neither. Bella, Dam and Grange, `city:` values a model guessed from rally names, have none either. No map drawn |
 | the calendar | coming-up, calendar-out, calendar | runs; empty: the only entry is a placeholder |
 | a rally's history | fuzzy-dates (reads month dates as of willow branch `ccr-bcec81f5-m1l1no`), timeline, first-mention | fuzzy-dates dates every rally to its month, 1997-05 to 2014-05; timeline and first-mention still go by whole days: see Gaps |
 | correct the record | duplicates, contradictions, kept-clash | duplicates found `bbs_scraper.py` twice (root and `scraper/`), and repeated notable_facts; contradictions found one (15 years vs 16) |
