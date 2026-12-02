@@ -1,0 +1,99 @@
+{
+ "about": "What every keeper's Squirrel box runs, and what a keeper may add by their own seal. A policy is made from this file by the family's registrar (osier's addons.py policy --base squirrel.json), every add-on pinned by its files' SHA-256 and the whole signed; each runs on the keeper's own machine, nothing listening, nothing to install beyond Python. The house is the Squirrel's own: the tree, stash and journal mirrored in from its export, Jeles's voice, and the questions for an elder. Nothing here hands passages to an assistant or reaches past the machine.",
+ "base": {
+  "backup": "The box and its record in one zip, every byte and the chain checked, never beside the key: the family's archive survives the keeper's machine.",
+  "batch-ask": "Its scan narrows which passages the kernel's own rank looks at, from the kept index: the same answer in a tenth of the time; ask loads it.",
+  "box-health": "One line: files the box can't read, and when its record was last checked.",
+  "clauses": "Long prose, a story or a letter, one sentence a passage, so an answer lands on its sentence.",
+  "coming-up": "Birthdays, anniversaries and memorials dated in the next days, from the keeper's own files.",
+  "consent-register": "Each narrator's grant over their own stories, so nothing goes out but what they allowed.",
+  "contradictions": "Where the records disagree with each other: one birth, two years.",
+  "digest": "One page of what the box needs from its keeper: claims waiting for a seal, approvals gone stale, dates coming up.",
+  "duplicates": "What the family's files say twice, so a correction is made once.",
+  "family-tree": "The tree's GEDCOM as one paragraph a person, each naming the record it came from: who was born where and when.",
+  "first-mention": "When the family's files first mention a person or a place, and the line that does.",
+  "fixity": "The family's files hashed again now and then, the hashes on the record, so a file changed with no edit of the keeper's is caught.",
+  "format-rot": "Files in formats that may stop opening flagged while they can still be converted: old scans and documents read in fifty years.",
+  "fuzzy-dates": "Dates kept with their doubt (about 1880, before 1902), never made into a day nobody wrote.",
+  "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a question doesn't wait on reading the tree; start and ask use it.",
+  "json-paths": "Each row of the stash, sources, events and media as dotted lines, a passage a record, so a question finds the fragment, not the file.",
+  "kept-clash": "Two relatives' answers that disagree, both kept side by side, neither overwritten.",
+  "markdown": "The keeper's journal as the text it shows: what was found, and when.",
+  "memoir": "Asks an elder a question at a time and keeps their answers in their own folder: the oral history.",
+  "nicknames": "A nickname in quotes beside a name, as a words list kept outside the box: a search for one finds the other, nothing published.",
+  "on-this-day": "What happened on this date in earlier years: who was born, married or buried.",
+  "parallel-read": "Runs a reader over many folders at once, one worker a core, the same bytes as one at a time; bring uses it.",
+  "people": "Everyone the family's files name, and every line each is on.",
+  "persona-card": "Jeles, the librarian, written as a card and compiled to the same prompt every time, its hash on the keeper's record: suggest and interview speak in it.",
+  "place-names": "Every place the family's files name, and every line each is on: where the family came from.",
+  "print": "A person's page with its sources, --large for big type: the copy every relative can keep without any software.",
+  "privacy": "Hides phone numbers, emails, card, bank and ID numbers and keys in what ask and run print, and says what it hid: a living cousin's details stay in the box.",
+  "restore-drill": "A backup restored into scratch and checked there, so the keeper knows it restores before the day they need it.",
+  "ro-crate": "The box as an RO-Crate research object a library or a genealogical society can take in: a copy kept by an institution, not only by the family.",
+  "seals-waiting": "What waits on the keeper's seal, read from the record with no row added.",
+  "share": "A sealed answer sent from one relative to another, checkable by both: how a branch travels to a cousin, never the box.",
+  "stale-answers": "Sealed answers whose cited record changed or went: a correction to the tree shows which answers it unsettles.",
+  "starter-words": "A first-day words list, so a question in one word finds a record that uses another; start copies it beside the box.",
+  "three-two-one": "How many verified copies of the box exist and where, held to three copies on two kinds of storage, one away from home: the tree outlives a house fire.",
+  "timeline": "One person, or one branch, as a dated timeline, every line cited.",
+  "tip-pin": "Where the record ends, written where Willow can't reach, so rows cut off the end are caught; a chain alone catches an edit, not a cut.",
+  "what-changed": "What's new, edited or gone in the box's files since the last check, as fingerprint rows.",
+  "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up to fill the gap."
+ },
+ "allow": {
+  "calendar": "A relative's .ics calendar and .vcf contacts as dated lines: the birthdays and addresses.",
+  "chats": "WhatsApp and Telegram exports, a dated line a message: the family group chat.",
+  "in-process": "A model on the keeper's machine suggests an answer from the passages served, which waits for their seal like any other; needs its weights and a package installed.",
+  "local-model": "A model on the keeper's own machine (Ollama, LM Studio, llama.cpp's server) suggests an answer in Jeles's voice, for their seal; nothing leaves the machine. suggest asks it first.",
+  "mail": "A relative's .eml and .mbox exports, sender, date and subject kept: the letters, as they're written now.",
+  "meta-archive": "Facebook and Instagram's Download Your Information files: the posts and comments where the family's news went.",
+  "notes": "Obsidian and Logseq vaults, links and tags kept: a cousin's research notes.",
+  "ocr": "Text out of scans: letters, certificates and the family Bible's pages; needs Tesseract installed, so it is the keeper's to install.",
+  "office": "Word, LibreOffice and spreadsheet files: a relative's own family history, typed up.",
+  "pdf": "Text out of PDFs: certificates, obituaries and a society's newsletters; needs pypdf installed.",
+  "photos": "Photos' dates, places and captions from their own metadata; needs Pillow installed, so it is the keeper's to install.",
+  "places": "KML and GeoJSON files, a place a passage: where the family lived, on a map.",
+  "sent-log": "Which passages went to an online model, and where: what a keeper's cloud suggestions sent.",
+  "sms": "Text messages exported from a phone, a dated line each.",
+  "subtitles": "Subtitles and transcripts of a recorded interview, a line each with its time."
+ },
+ "house": {
+  "mirror": {
+   "into": "squirrel",
+   "needs": [
+    "tree",
+    "tables",
+    "journal"
+   ],
+   "steps": [
+    [
+     "family-tree",
+     "mirror",
+     "--from",
+     "{archive}/tree",
+     "--to",
+     "{to}/tree"
+    ],
+    [
+     "json-paths",
+     "mirror",
+     "--from",
+     "{archive}/tables",
+     "--to",
+     "{to}/tables"
+    ],
+    [
+     "markdown",
+     "mirror",
+     "--from",
+     "{archive}/journal",
+     "--to",
+     "{to}/journal"
+    ]
+   ]
+  },
+  "voice": "personas/jeles.md",
+  "interviewer": "You are interviewing a member of the family for its own history. Ask one short follow-up question about what they just said, in your own voice: one line, ending with a question mark. Ask only about what they said or what the family's records below hold; never tell them a fact, never ask about a living person they haven't named, and say nothing but the question.",
+  "questions": "questions.txt"
+ }
+}

@@ -1,0 +1,77 @@
+"""The Squirrel as an osier house: its export mirrored into a keeper's box,
+the tree a person a passage, the stash and the journal beside it, and
+Jeles's voice and the family's questions signed into the policy."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from conftest import OSIER, RUNTIME, ask, run  # noqa: E402
+
+
+def test_the_house_is_signed_in_with_jeles_and_the_questions(keeper):
+    house = json.loads(keeper["pol"].read_text())["house"]
+    assert house["mirror"]["into"] == "squirrel"
+    assert house["voice"]["text"] == (RUNTIME / "personas" / "jeles.md").read_text()
+    assert house["questions"]["text"] == (RUNTIME / "questions.txt").read_text()
+    assert "never ask about a living person" in house["interviewer"]
+
+
+def test_start_mirrors_the_tree_the_stash_and_the_journal(keeper):
+    mirror = keeper["box"].with_name("keeper-files") / "squirrel"
+    tree = (mirror / "tree" / "tree.ged.txt").read_text()
+    assert "Hazel Acorn (@I1@): born 1902 in Cedar Grove" in tree
+    assert "father Alder Acorn (@I2@); mother Fern Nutkin (@I3@)" in tree
+    persons = (mirror / "tables" / "persons.jsonl.txt").read_text()
+    # json-paths leaves out keys most records share (Willow's rule), so a row
+    # is its values: the tree's paragraph is where "born" and "father" are said
+    assert "Hazel Acorn\n1902\nCedar Grove" in persons
+    assert "biscuit tin" in (mirror / "tables" / "fragments.jsonl.txt").read_text()
+    assert "kept bees" in (mirror / "journal" / "Squirrel.md.txt").read_text()
+    assert "all holding" in keeper["out"]
+
+
+def test_ask_answers_from_the_tree_the_stash_and_the_journal(keeper):
+    doc = ask(keeper, "Hazel Acorn father mother")
+    assert any("father Alder Acorn" in s["text"] for s in doc["served"]), doc
+    doc = ask(keeper, "Hazel bees schoolhouse")
+    assert any("kept bees" in s["text"] for s in doc["served"])
+    doc = ask(keeper, "biscuit tin letters")
+    assert any("biscuit tin" in s["text"] for s in doc["served"]), "the stash"
+
+
+def test_a_family_with_no_journal_yet_still_starts(keeper, tmp_path):
+    from conftest import export
+
+    archive = export(tmp_path / "new")
+    assert not any((archive / "journal").iterdir())
+    got = run(OSIER / "runtime.py", "start", "--box", tmp_path / "b", "--key", tmp_path / "k",
+              "--archive", archive, "--policy", keeper["pol"],
+              "--registrar", keeper["key"])  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    assert "the mirror: markdown found nothing" in got.stdout
+
+
+def test_what_isnt_the_squirrel_s_export_is_refused(keeper, tmp_path):
+    got = run(OSIER / "runtime.py", "start", "--box", tmp_path / "b", "--key", tmp_path / "k",
+              "--archive", tmp_path, "--policy", keeper["pol"],
+              "--registrar", keeper["key"])  # fmt: skip
+    assert got.returncode == 2 and "isn't The Acorns's archive: no tree" in got.stderr
+
+
+def test_the_questions_are_memoir_s_and_every_reason_is_a_sentence():
+    text = (RUNTIME / "questions.txt").read_text()
+    asked = [ln for ln in text.splitlines() if ln and not ln.startswith("#")]
+    assert len(asked) == len(set(asked)) and all(ln[-1] in "?." for ln in asked)
+    doc = json.loads((RUNTIME / "squirrel.json").read_text())
+    for part in ("base", "allow"):
+        assert all(r.strip().endswith(".") for r in doc[part].values())
+    assert not set(doc["base"]) & set(doc["allow"])
+    assert re.match(
+        r"^[0-9a-f]{40}$",
+        json.loads((RUNTIME / "osier.pin.json").read_text())["commit"],
+    )
