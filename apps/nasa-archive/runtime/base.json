@@ -1,5 +1,5 @@
 {
- "about": "What every member's NASA box runs, each on the member's own machine, nothing listening, nothing to install beyond Python. Not yet signed: there is no registrar yet (docs/OPEN.md). An add-on comes in here only with its reason, and only by repinning (python willow_pin.py repin --add NAME).",
+ "about": "What every member's NASA box runs, and what a member may add by their own seal. A policy is made from this file by the registrar (python addons.py policy), every add-on pinned by its files' SHA-256 and the whole signed; each runs on the member's own machine, nothing listening, nothing to install beyond Python. The allowed list is what a member may bring their own memories in with; nothing here hands passages to an assistant or reaches past the machine.",
  "base": {
   "backup": "The box and its record in one zip, every byte and the chain checked, never beside the key: a member's archive survives their machine.",
   "batch-ask": "Its scan narrows which passages the kernel's own rank looks at, from the kept index: the same answer in a tenth of the time; ask loads it.",
@@ -20,6 +20,7 @@
   "memoir": "Asks a narrator a question at a time and keeps their answers in their own folder: the oral history.",
   "nicknames": "A nickname in quotes beside a name, as a words list kept outside the box: a search for one finds the other, nothing published.",
   "on-this-day": "What happened on this date in earlier years: the rallies of this weekend, back to 1997.",
+  "parallel-read": "Runs a reader over many folders at once, one worker a core, the same bytes as one at a time; bring uses it.",
   "people": "Everyone the archive names, credited or speaking, and every line each is on.",
   "place-names": "Every place the archive names, and with --at the map's points: where each rally was, and where the map is wrong.",
   "privacy": "Hides phone numbers, emails, card, bank and ID numbers and keys in what ask and run print, and says what it hid: the archive was scraped from public pages, and a member's own files come in beside it.",
@@ -27,10 +28,33 @@
   "seals-waiting": "What waits on the member's seal, read from the record with no row added.",
   "share": "A sealed answer sent from one member to another, checkable by both: how memories travel, never the box.",
   "stale-answers": "Sealed answers whose cited passage changed or went: a correction to the archive shows which answers it unsettles.",
+  "starter-words": "A first-day words list, so a question in one word finds a record that uses another; start copies it beside the box.",
   "timeline": "One rally, or one club, as a dated timeline, every line cited.",
   "tip-pin": "Where the record ends, written where Willow can't reach, so rows cut off the end are caught; a chain alone catches an edit, not a cut.",
   "web-pages": "Reads the site's pages, and with --data the hand-written rally notes kept only in their script data.",
   "what-changed": "What's new, edited or gone in the box's files since the last check, as fingerprint rows.",
   "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up to fill the gap."
+ },
+ "allow": {
+  "mail": "A member's .eml and .mbox exports, sender, date and subject kept: the rally invitations and the arguments after.",
+  "chats": "WhatsApp and Telegram exports, a dated line a message: where the scene talks now.",
+  "sms": "Phone texts, from an Android backup or an iPhone's copy: who was riding in, and when.",
+  "meta-archive": "Facebook and Instagram's Download Your Information files: the posts, comments and messages where most rallies since 2010 were announced.",
+  "discord": "Discord's data package, a member's messages by server and channel.",
+  "x-archive": "An X archive: a member's posts and messages as dated lines.",
+  "mastodon": "A Mastodon or Pixelfed archive's posts as dated lines.",
+  "reddit": "Reddit's data export: a member's posts and comments as dated lines.",
+  "office": "Word, LibreOffice and spreadsheet files: flyers, ride lists, club rosters.",
+  "markdown": "Markdown files as the text they show: a member's own write-ups.",
+  "notes": "Obsidian and Logseq vaults, links and tags kept.",
+  "calendar": "A member's .ics calendar and .vcf contacts as dated lines: which weekends were rallies.",
+  "places": "KML and GeoJSON files, a place a passage: a ride's route, a rally's map.",
+  "strava": "Strava exports and GPX files: each ride as a dated line with its distance.",
+  "subtitles": "Transcripts (.vtt, .srt) cited by timestamp: an oral history recorded and transcribed.",
+  "warc": "WARC web archives, read without unpacking: a club's old site, as the Wayback Machine or Webrecorder kept it.",
+  "photos": "Photos' dates, places and captions from their own metadata; needs Pillow installed, so it is the member's to install.",
+  "ocr": "Text out of scans: patches, flyers and zines; needs Tesseract installed, so it is the member's to install.",
+  "pdf": "Text out of PDFs: newsletters and zines; needs pypdf installed.",
+  "in-process": "A model on the member's machine suggests an answer from the passages served, which waits for their seal like any other; needs its weights and a package installed."
  }
 }

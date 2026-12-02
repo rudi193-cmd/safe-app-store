@@ -2,17 +2,28 @@
 
 Every file in the runtime, and what it is. `tests/test_files.py` fails if
 this list and the folder ever disagree. Caches and anything hidden are left
-out. [README.md](README.md) is the front page.
+out. [README.md](README.md) is the front page. "osier's" and "the
+provider's" mean the file is that repository's, unchanged.
 
 ```
-README.md               the front page: the three lines, running it, the base, the check
-FILES.md                this file
-ruff.toml               lint rules: Willow's, for Python 3.9 (osier's, unchanged)
-check.py                the check a change is held to: the pin, ruff, the tests (osier's, unchanged)
-willow_pin.py           the Willow this runs on, held to its pin; repin and follow move it (osier's, unchanged)
-willow.pin.json         the pin: Willow's commit and every file of what runs, by SHA-256
-base.json               what every member's box runs, each with its reason
-runtime.py              a member's box: start, ask, run
-tests/test_runtime.py   start, ask and run on a small archive made up for it
-tests/test_files.py     FILES.md is the folder (osier's, unchanged)
+README.md                the front page: the three lines, the policy and the registry, running it, the provider
+FILES.md                 this file
+ruff.toml                lint rules: Willow's, for Python 3.9 (osier's)
+check.py                 the check a change is held to: the pin, ruff, the tests (osier's)
+willow_pin.py            the Willow this runs on, held to its pin; repin and follow move it (osier's)
+willow.pin.json          the pin: Willow's commit and every file of what runs, by SHA-256
+provider.pin.json        the Model-Context-Provider the provider verb points at a box: its commit
+base.json                what every member's box runs, and what a member may add, each with its reason
+addons.py                the catalog read from Willow's cards, the signed policy, and a member adding an add-on by their seal (osier's)
+registry.py              the registrar's signed list of whose key is whose: open, bind, rotate, revoke, who (osier's)
+scene.py                 the registry's whole story with made-up people, as osier tells it for a firm (osier's)
+runtime.py               a member's box: start (the archive mirrored in), bring, ask, run, suggest, receive, backup, provider
+bench.py                 how long a question takes, timed and compared as pyperformance does (the provider's)
+tests/conftest.py        a small archive made up for the tests, and a member's install laid from it
+tests/test_nasa.py       what NASA adds: the archive mirrored, backup, the provider at its pin
+tests/test_runtime.py    start, bring, ask, run, suggest, receive (osier's, with NASA's add-ons named)
+tests/test_addons.py     the catalog, the policy, local first, adding by seal (osier's, with NASA's add-ons named)
+tests/test_registry.py   the registry's rules (osier's)
+tests/test_bench.py      bench.py's timing and pyperformance's t-test (the provider's)
+tests/test_files.py      FILES.md is the folder (osier's)
 ```

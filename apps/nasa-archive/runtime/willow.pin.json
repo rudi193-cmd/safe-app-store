@@ -22,6 +22,7 @@
     "memoir",
     "nicknames",
     "on-this-day",
+    "parallel-read",
     "people",
     "place-names",
     "privacy",
@@ -29,6 +30,7 @@
     "seals-waiting",
     "share",
     "stale-answers",
+    "starter-words",
     "timeline",
     "tip-pin",
     "web-pages",
@@ -100,6 +102,11 @@
     "adapters/stdlib/what-changed/README.md": "a3390ebca1ca4c829731b1accd75f52d1e368f66d6abfccf1b31b01406a74e5c",
     "adapters/stdlib/what-changed/what_changed.py": "2b0fdd8c7c386352a2b403ec818ca77f8973b021ecbd6a95b3e20f4c4375cb94",
     "adapters/stdlib/why-not/README.md": "489ff4f7d9b7b3896a7dd075b539e381f03883dbcf7e78e7285b5a4564870203",
-    "adapters/stdlib/why-not/why_not.py": "1dd469929fbe254d70372a5510398f169887d25d269f0feddc6290d84ff988a1"
+    "adapters/stdlib/why-not/why_not.py": "1dd469929fbe254d70372a5510398f169887d25d269f0feddc6290d84ff988a1",
+    "adapters/stdlib/parallel-read/README.md": "0e45cec23a0930437a7c0f70352355337b584dc308350bcd51956295287410e4",
+    "adapters/stdlib/parallel-read/parallel_read.py": "311a54e13dfaaa4285f07571355b55c0a63fef78df8722045c4091d58c33ef06",
+    "adapters/stdlib/starter-words/README.md": "b1faf5191a34a032e0f88ce436e59a39d12c409b47b4c746d9e0ee719bcb887a",
+    "adapters/stdlib/starter-words/starter.py": "638bfe9004150cf95309f16d590e18c5a36c5cae665c695e8fb1f0612a7c81fb",
+    "adapters/stdlib/starter-words/words.txt": "873a4423956048ecb6c58a0988d81b8827fd74f48eac90e2e8c17bbf7088bd93"
   }
 }

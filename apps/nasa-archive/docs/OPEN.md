@@ -166,25 +166,24 @@ still leans North American, and what crossing the ocean raises:
 
 ## The runtime
 
-[runtime/](../runtime/) lays a member's box from the archive and answers
-from it (`start`, `ask`, `run`), on the pattern of osier's and
-Model-Context-Provider's. Begun 2026-12-02; what it doesn't do yet:
+[runtime/](../runtime/) is osier's runtime with NASA's archive mirrored in
+at `start`, and Model-Context-Provider pointed at the box by its pin.
+Begun 2026-12-02; what it doesn't do yet, or waits on a decision:
 
+- **Who the registrar is.** The policy and the registry are signed by one
+  `share` identity. Whether that is the archive's keeper, a club, or the
+  members together (osier has one registrar; a group of equals would want
+  more than one signature) is the owner's question, and the board's
+  members list would be the same list.
 - **The pin is on a branch.** willow.pin.json pins Willow's commit
   51a5d710, on the branch where web-pages `--data`, place-names, nicknames
   and the people add-on's credits were built; none is on Willow's main
   yet. When they merge, `python willow_pin.py follow` moves the pin there.
-- **The base isn't signed.** osier's base is signed by a registrar the
-  organisation trusts; NASA has none, and who it would be (the archive's
-  keeper, a club, the members together) is the owner's question.
+  The provider runs on its own pin, Willow d8e3bca; the kernel is the same
+  file at both, so both work one record.
 - **One folder, never several.** `start` lays the box over its pile alone;
   the story and the code read where they are (`--from`) wait on Willow's
   `folder` reading a box with sources (Willow issue #383).
-- **No members, no board.** `bring` (a member's own files, their photos
-  and letters, through parallel-read), `receive` (an answer another member
-  sealed, checked against a list of members' keys), and the board above
-  are not built. osier has both; NASA's would want the members' list the
-  board needs.
 - **The map's points are withheld.** privacy's scrub reads a point as a
   location, the map's or a member's home alike, so `run place-names --at`
   says where a place is as "withheld: location". Whether the archive's
@@ -193,9 +192,12 @@ Model-Context-Provider's. Begun 2026-12-02; what it doesn't do yet:
 - **Dated by day, not by month.** first-mention and timeline find the
   Pharaohs 59 times, "undated": the records give a rally's month, and those
   add-ons read only whole days (box/README.md, Gaps).
-- **Not pinned:** browse (the box in a web browser, which listens on this
-  machine) and bench (the provider's timing, to hold a change to its
-  speed); each is a question before it comes in.
+- **osier's, as osier tells it.** scene.py plays the registry's story for
+  a made-up firm, Calder & Pike; NASA's own scene (a keeper, members, a
+  memory sent and a key revoked) isn't written. osier's business examples
+  and forge_check are left there.
+- **Not here:** browse (the box in a web browser, which listens on this
+  machine), by the owner's word.
 
 ## SPEC's open questions, as they stand
 

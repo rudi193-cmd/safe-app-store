@@ -1,0 +1,68 @@
+"""A small archive in NASA's shape, made up here (no real member in it), and
+a member's install laid from it, for the tests that need one."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE))
+import addons  # noqa: E402
+
+NOTE = {"name": "Larkfield Ramble", "year": 2019,
+        "notes": "Held in Larkfield, organized by Wren Halloway. Write to wren@example.com"}  # fmt: skip
+
+
+def make_archive(a: Path) -> Path:
+    """data/ (the rally records, and a photo list never mirrored) and web/
+    (a page whose script holds a rally note, and the map's points)."""
+    (a / "data" / "rallies").mkdir(parents=True)
+    rally = {"title": "Harmon Ridge Run", "city": "Harmon Ridge", "year": 2004,
+             "notable_facts": ["The ferry broke down on the way."]}  # fmt: skip
+    (a / "data" / "rallies" / "harmon-ridge-run.json").write_text(json.dumps(rally))
+    (a / "data" / "photos.json").write_text(json.dumps([{"photo": "ferry"}]))
+    (a / "web" / "data").mkdir(parents=True)
+    page = ("<html><body><h1>Rallies</h1><script>window._RALLY_DATA = "
+            + json.dumps([NOTE]) + ";</script></body></html>\n")  # fmt: skip
+    (a / "web" / "rallies.html").write_text(page)
+    geo = [
+        {"name": "Harmon Ridge Run", "city": "Harmon Ridge", "lat": 44.1, "lng": -71.2}
+    ]
+    (a / "web" / "data" / "geo.json").write_text(json.dumps(geo))
+    (a / "web" / "data" / "search_index.json").write_text('["ferry"]')
+    return a
+
+
+def run(*argv) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, *map(str, argv)], capture_output=True,
+                          text=True, stdin=subprocess.DEVNULL)  # fmt: skip
+
+
+@pytest.fixture
+def member(tmp_path):
+    """A keeper's signed policy, and a member's install laid from the archive."""
+    share = addons.WILLOW / "adapters" / "stdlib" / "share" / "share.py"
+    key = run(share, "id", "--to", tmp_path / "keeper").stdout.split()[0]
+    pol = tmp_path / "policy.json"
+    got = run(HERE / "addons.py", "policy", "--to", pol, "--id", tmp_path / "keeper",
+              "--org", "NASA")  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    archive = make_archive(tmp_path / "nasa")
+    box = tmp_path / "boxes" / "sam"
+    box.parent.mkdir()
+    got = run(HERE / "runtime.py", "start", "--box", box, "--key", tmp_path / "sam.key",
+              "--archive", archive, "--policy", pol, "--registrar", key)  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    return {"tmp": tmp_path, "box": box, "pol": pol, "key": key, "archive": archive,
+            "out": got.stdout}  # fmt: skip
+
+
+@pytest.fixture
+def box(member):
+    """bench's test asks this box, as the provider's asks its own."""
+    return member["box"]
