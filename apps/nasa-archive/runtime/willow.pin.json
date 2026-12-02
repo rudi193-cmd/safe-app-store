@@ -1,7 +1,7 @@
 {
   "_what": "The Willow this was built on: its commit, and every file of what runs, by SHA-256. willow_pin.py refuses a checkout whose files differ; repin is the one way to move it.",
   "willow": "https://github.com/willow-memory/Willow",
-  "commit": "51a5d710490dfd50fc5268938229cb5a159dcbe8",
+  "commit": "40edf73a2773a795d55f532dd5abadc28ebc1974",
   "add_ons": [
     "backup",
     "batch-ask",
@@ -59,8 +59,8 @@
     "adapters/stdlib/json-paths/json_paths.py": "cd2d705c35bdfdcfe0f3480d7f98989588b03b4911ad1569cea0c6aa613d20d0",
     "adapters/stdlib/kept-clash/README.md": "d555168ef4e967bcc53f5c86ecb07dda149585cf6ac78f5750a2126df0fe57ac",
     "adapters/stdlib/kept-clash/kept_clash.py": "cfbf078ad2a6c2fe2f1db2b94b6cda65b906ea736c507be2602ce621f1a0c88f",
-    "adapters/stdlib/memoir/README.md": "5b52b598be416a843d1c2c14da448370fdf3119daa47c2a731461b8f6100aff2",
-    "adapters/stdlib/memoir/memoir.py": "4484dbfc5590f6727769826658cebaeb46816634b0426925e56abe94b1ceeef1",
+    "adapters/stdlib/memoir/README.md": "d0662119164ee3228e87bfe4f1245d5096cf1cfb15a7aa38800c6f17c8a53378",
+    "adapters/stdlib/memoir/memoir.py": "087812fc636d5168dc6e17660df39bf043f551cb0e8fd13e358ab299c4cce141",
     "adapters/stdlib/nicknames/README.md": "33cea6a584a08e6dcb01bd4b4af1f5119d9a0fe282ba55c3c360b6efa924049b",
     "adapters/stdlib/nicknames/nicknames.py": "a34c8c0e6beb2229bceb2168d44241aca6c75126112f5eddd765fb42e554f078",
     "adapters/stdlib/people/README.md": "1a269af2e44a1d6aacaa40e7222e813a61a4295e325a3c21522dc4cb80169879",

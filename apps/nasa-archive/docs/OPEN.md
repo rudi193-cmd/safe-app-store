@@ -341,8 +341,9 @@ Begun 2026-12-02; what it doesn't do yet, or waits on a decision:
   Second, memoir's `then:` follows the question above it that isn't
   itself a `then:`. So Riggs's question to an answer to a follow-up
   quotes the first answer, not the one he followed.
-  Third, memoir asks a question a week; after a kept follow-up, the next
-  ask waits the week unless `--every 0`. Whether Riggs's turn should come
+  Third, memoir asks a question a week, unless the narrator's list sets
+  their own pace (`every: DAYS`, memoir's, at Willow 40edf73a); after a
+  kept follow-up, the next ask waits that long. Whether Riggs's turn should come
   sooner is the owner's call.
   No sentence of a narrator's goes to the cloud unless the member names it
   for that answer; their words aren't scrubbed on the way, only the

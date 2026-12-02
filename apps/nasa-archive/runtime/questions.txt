@@ -1,6 +1,7 @@
 # NASA's questions for a narrator: one a line, a `then:` line asked only
 # after the question above it is answered. Riggs may add his own, by the
-# member's keep.
+# member's keep. A question a week, unless a line sets your own pace:
+# every: 3 days
 What was your first scooter, and how did you come by it?
 then: Where did it take you first?
 What was the first rally you rode to?

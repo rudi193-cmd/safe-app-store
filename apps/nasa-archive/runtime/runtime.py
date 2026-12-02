@@ -172,8 +172,10 @@ kept there in their own words, a file each. Their list is `questions.txt`
 in that folder, copied the first time from NASA's ([questions.txt](questions.txt))
 or `--questions FILE`, and never written over. `ask` is memoir's, with the
 box: under a follow-up, their answer is quoted and the archive's lines near
-it shown, a prompt for the memory (memoir's pace, a question a week, unless
-`--every DAYS`). `skip` passes a question by.
+it shown, a prompt for the memory. The pace is the narrator's: a question
+a week, or what a line `every: DAYS` in their list sets (`every: 1` a
+day, `every: 0` whenever they ask), or `--every DAYS` for one ask. `skip`
+passes a question by.
 
 `answer` keeps their words by memoir, then Riggs drafts one follow-up to
 what they said, by the same tiers as `suggest` (this process, a server on

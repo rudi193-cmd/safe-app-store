@@ -57,7 +57,11 @@ def test_riggs_asks_a_follow_up_the_member_keeps_in_their_own_words(member, serv
     assert lines[at + 2] == "then: Who got you going again?"
     assert not (folder / ".riggs-waiting.json").exists()
 
-    got = iv(member, "ask", folder, "--every", "0")
+    got = iv(member, "ask", folder)
+    assert got.returncode == 0 and "a week after the last" in got.stdout
+    mine = folder / "questions.txt"
+    mine.write_text("every: 0\n" + mine.read_text())  # the narrator's own pace
+    got = iv(member, "ask", folder)
     assert got.returncode == 42, got.stdout + got.stderr
     assert "Who got you going again?" in got.stdout
     assert "My first was a scooter" in got.stdout, "their answer, quoted"

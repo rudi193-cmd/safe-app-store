@@ -120,7 +120,9 @@ Willow's `memoir` does the asking: one narrator, their own folder, a
 question at a time from [questions.txt](questions.txt) (copied into their
 folder the first time, theirs after), each answer kept as a file in their
 own words. Under a follow-up, their earlier answer is quoted and the
-archive's lines near it are shown, a prompt for the memory.
+archive's lines near it are shown, a prompt for the memory. The pace is
+theirs: a question a week, or a line in their list sets it (`every: 1`
+a question a day, `every: 0` whenever they ask), and it stays set.
 
 After each answer Riggs drafts one follow-up to what they said, by the
 same tiers as `suggest` (this process, a server on this machine, the cloud
