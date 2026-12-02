@@ -84,6 +84,32 @@ question's words it doesn't hold: "amerivespa 2004 moab" serves Moab's
 2004 rally, lacking "amerivespa". What `ask` and `run` print goes through
 privacy's scrub; a map's point is a location to it, and is withheld too.
 
+## Riggs, local first and the cloud second
+
+    python runtime.py suggest --box ~/nasa/box what broke on the way to Moab
+
+The old app's Riggs comes over as a Willow persona card,
+[personas/riggs.md](personas/riggs.md): the public Riggs's voice and the
+five principles (Names Given Not Chosen, Someone Always Stops, Grief Makes
+Space, Corrections Not Erasure, Recognition Not Instruction), compiled by
+`persona-card` with its hash on the member's record. `suggest` asks a
+model in that voice, in the old app's order, local first:
+
+1. a model loaded in this process (`--weights`, a file the policy pins);
+2. a model server on the member's machine (Ollama, LM Studio, llama.cpp's
+   server), found on its own port;
+3. the cloud, only when the member names it for the question (`--cloud URL
+   --model NAME`), and only when the registrar let it in, with the reason
+   signed into the policy, and the member added it by their seal:
+
+       python addons.py policy --to policy.json --id keeper-id --org NASA \
+           --allow openai-compatible --let let.json   # {"let": {"openai-compatible": "why"}}
+
+Each is given only what the kernel's bite served, answers only from it,
+and cites it; a reply that cites nothing is proposed to no one, and one
+that does waits for the member's seal. Riggs never answers for the
+archive: a member does, by sealing.
+
 ## The provider
 
     PROVIDER=~/github/Model-Context-Provider python runtime.py provider --box ~/nasa/box

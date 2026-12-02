@@ -330,6 +330,20 @@ Begun 2026-12-02; what it doesn't do yet, or waits on a decision:
   a made-up firm, Calder & Pike; NASA's own scene (a keeper, members, a
   memory sent and a key revoked) isn't written. osier's business examples
   and forge_check are left there.
+- **Riggs answers; Riggs doesn't interview yet.** `suggest` asks a model
+  in Riggs's voice (personas/riggs.md), local first and the cloud second,
+  and its reply waits for the member's seal. The old app's Riggs also sat
+  with a narrator and asked one follow-up at a time; memoir asks without a
+  model, and a model's follow-up question isn't a Willow piece yet.
+- **The cloud sees what the bite served, unscrubbed.** openai-compatible
+  sends the served passages as the kernel served them; privacy's scrub
+  stands before what `ask` prints, not before what leaves. sent-log says
+  afterwards what went where. Whether the cloud tier should take only
+  sealed answers (approved-only) is the owner's question.
+- **No model ran here.** The tiers are tested against a stand-in server on
+  127.0.0.1; Willow's in-process card says small models (Qwen2.5 0.5B and
+  1.5B) often don't cite, and then nothing is proposed. Which model the
+  members run is open.
 - **Not here:** browse (the box in a web browser, which listens on this
   machine), by the owner's word.
 

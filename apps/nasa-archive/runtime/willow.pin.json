@@ -19,11 +19,14 @@
     "index-cache",
     "json-paths",
     "kept-clash",
+    "local-model",
     "memoir",
     "nicknames",
     "on-this-day",
+    "openai-compatible",
     "parallel-read",
     "people",
+    "persona-card",
     "place-names",
     "privacy",
     "restore-drill",
@@ -107,6 +110,12 @@
     "adapters/stdlib/parallel-read/parallel_read.py": "311a54e13dfaaa4285f07571355b55c0a63fef78df8722045c4091d58c33ef06",
     "adapters/stdlib/starter-words/README.md": "b1faf5191a34a032e0f88ce436e59a39d12c409b47b4c746d9e0ee719bcb887a",
     "adapters/stdlib/starter-words/starter.py": "638bfe9004150cf95309f16d590e18c5a36c5cae665c695e8fb1f0612a7c81fb",
-    "adapters/stdlib/starter-words/words.txt": "873a4423956048ecb6c58a0988d81b8827fd74f48eac90e2e8c17bbf7088bd93"
+    "adapters/stdlib/starter-words/words.txt": "873a4423956048ecb6c58a0988d81b8827fd74f48eac90e2e8c17bbf7088bd93",
+    "adapters/stdlib/local-model/README.md": "29dfe2d896652da660e984f1041902219eaafd0ba42677f980e0730e400db166",
+    "adapters/stdlib/local-model/local_model.py": "6f460b811e340c74f2b0e8ffc22f6de64283c8a6637f7295c3bc50644f40b909",
+    "adapters/stdlib/openai-compatible/README.md": "c24ff8eb22a7b77565aca7e749f20c0eaad7efe58483409fb37585c2067b2a85",
+    "adapters/stdlib/openai-compatible/openai_compatible.py": "1916e7ca3ed035abe0e92182112b8b64634e192f005abd66285c7ae918f0198c",
+    "adapters/stdlib/persona-card/README.md": "691724a150f24da300597cc3358229893bd3eb6fb26a1898e6c8be5d36a54cb6",
+    "adapters/stdlib/persona-card/persona_card.py": "8f28c4d376383845eaafd2b2019653f1e265c00819807ae75cb3e65a9dcf7117"
   }
 }

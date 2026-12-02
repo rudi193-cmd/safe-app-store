@@ -17,7 +17,8 @@ whose key is whose, and the policy is the base every member's box runs.
                             [--option ARG ...]
     python runtime.py ask   --box BOX QUESTION...
     python runtime.py run   --box BOX NAME [ARGS...]
-    python runtime.py suggest --box BOX --policy FILE --registrar KEY --weights FILE
+    python runtime.py suggest --box BOX [--policy FILE --registrar KEY] [--weights FILE]
+                              [--local URL] [--cloud URL --model NAME] [--voice FILE]
                               QUESTION...
     python runtime.py backup  --box BOX --to FOLDER
     python runtime.py provider --box BOX
@@ -123,16 +124,40 @@ bite, which says why. No model, no assistant and no network is involved:
 the same bite Willow's claude-code and browse add-ons make from an index,
 with neither of them.
 
-**`suggest`** has a model on this machine suggest an answer, which waits for
-the person's seal like any other: Willow's `in-process`, the weights loaded
-inside its own process (no server, no port), given only the passages the
-kernel served, its claim naming the weights by SHA-256. It runs only when
-the person's install holds `in-process`, and only on a weights file the
-policy pins (`addons.py policy --models`): its size first, then its
-SHA-256. That hash is kept beside the box with the file's details (size,
-times, inode), so a model of gigabytes is read again only when those
-moved, as index-cache keeps a folder's; a file seen changing within two
-seconds of its hashing is read again regardless.
+**`suggest`** has a model suggest an answer, in Riggs's voice, which waits
+for the member's seal like any other: local first, the cloud second, as
+the old app's oral chat asked (a model on the machine, then a free cloud
+tier). Each tier is given only the passages the kernel served, under
+Willow's rule to answer only from them and cite each, and a reply that
+cites nothing is proposed to no one. In turn, stopping at the first that
+suggests:
+
+1. **In this process**, with `--weights`: Willow's `in-process`, the
+   weights loaded inside its own process (no server, no port), its claim
+   naming them by SHA-256. Only when the install holds `in-process`, and
+   only on a weights file the policy pins (`addons.py policy --models`):
+   its size first, then its SHA-256. That hash is kept beside the box with
+   the file's details (size, times, inode), so a model of gigabytes is read
+   again only when those moved; a file seen changing within two seconds of
+   its hashing is read again regardless. (osier's, unchanged.)
+2. **A model server on this machine**: Willow's `local-model`, when the
+   install holds it: Ollama, LM Studio, llama.cpp's server and the rest,
+   found on their own ports (or `--local URL`, on this machine only). A URL
+   off this machine is refused before a word goes out.
+3. **The cloud**, only when the member names it for this question
+   (`--cloud URL --model NAME`, its key from `OPENAI_API_KEY`), and only
+   when the install holds `openai-compatible`: an add-on that leaves the
+   machine, which a policy takes only by the registrar's `--let`, its
+   reason signed in, and a member adds only by their own seal. What goes
+   is what the bite served, as the kernel served it: privacy's scrub
+   doesn't stand between them. Willow's `sent-log` says afterwards what
+   left, and to where.
+
+**The voice** is Riggs's ([personas/riggs.md](personas/riggs.md)), or
+`--voice FILE`: a Willow persona card, compiled by `persona-card` the first
+time and whenever it changes, its SHA-256 on the member's record, and put
+before the rule (never in place of it), its hash in each suggestion's
+claim.
 
 The index is kept in `BOX.runtime/index`, mode 700: it holds the folder's
 text, so it is as private as the folder.
@@ -157,7 +182,8 @@ checks and prints, and prints the line that starts the seal page for the
 member to run. It never starts the seal page, writes a client's settings,
 or opens anything.
 
-**Never:** seals; reads a seal key; goes online; starts the seal page;
+**Never:** seals; reads a seal key; goes online, but for `suggest --cloud`
+when the member names it and the install holds it; starts the seal page;
 writes anything but the archive's mirror, the mirrors `bring` makes, the
 index, what is kept beside the box, a backup where it is told, and,
 through the kernel's bite, the box's record.
@@ -796,34 +822,103 @@ def weights_sha(box: Path, f: Path) -> str:
     return h.hexdigest()
 
 
-def do_suggest(o: dict) -> int:
-    import addons
+RIGGS = HERE / "personas" / "riggs.md"
 
-    box, weights = Path(o["--box"]).resolve(), Path(o["--weights"]).resolve()
-    if not weights.is_file():
-        return refuse(f"{weights} is not a file")
-    pol, why = addons.read_policy(Path(o["--policy"]), o["--registrar"])
-    if why:
-        print(f"the policy doesn't check: {why}")
-        return ESCALATE
-    held, why = addons.holding(box, pol)
-    if why:
-        return refuse(why)
-    if "in-process" not in held:
-        return refuse(
-            "in-process isn't in this install; addons.py list says what it may add"
-        )
-    size = weights.stat().st_size
-    pinned = {sha: m for sha, m in pol["models"].items() if m["bytes"] == size}
-    sha = weights_sha(box, weights) if pinned else ""
-    if sha not in pinned:
-        return refuse(f"{weights.name} isn't a model the policy pins "
-                      f"({len(pol['models'])} pinned, by sha256 and size)")  # fmt: skip
-    script = held["in-process"].folder / "in_process.py"
-    got = run(script, "ask", "--box", box, "--model", weights, o["question"])
+
+def voice_of(box: Path, held: dict, card: Path) -> tuple[Path | None, str]:
+    """The compiled prompt of a persona card, kept beside the box, with its
+    hash on the record by persona-card: compiled again only when the card
+    changed. (None, why) when there is no voice to give."""
+    if "persona-card" not in held:
+        return None, "persona-card isn't in this install: no voice"
+    script = held["persona-card"].folder / "persona_card.py"
+    if run(script, "check", "--box", box, "--from", card).returncode == ALIVE:
+        kept = beside(box) / f"{card.stem}.prompt"
+        if kept.is_file():
+            return kept, ""
+    got = run(script, "--box", box, "--from", card)
+    if got.returncode != ALIVE or "\n" not in got.stdout:
+        return None, (got.stderr or got.stdout).strip()
+    kept = beside(box) / f"{card.stem}.prompt"
+    kept.write_text(got.stdout.split("\n", 1)[1], encoding="utf-8")
+    return kept, ""
+
+
+def tier(name: str, got: subprocess.CompletedProcess) -> int:
+    """Say what a tier said; its exit code."""
+    print(f"## {name}")
     sys.stdout.write(got.stdout)
     sys.stderr.write(got.stderr)
     return got.returncode
+
+
+def do_suggest(o: dict) -> int:
+    import addons
+
+    box = Path(o["--box"]).resolve()
+    if "--policy" in o:
+        pol, why = addons.read_policy(Path(o["--policy"]), o["--registrar"])
+        if why:
+            print(f"the policy doesn't check: {why}")
+            return ESCALATE
+        held, why = addons.holding(box, pol)
+    else:
+        held, why = checked(box)
+        pol = None
+        if not why:
+            inst, _ = install(box)
+            pol, why = addons.read_policy(Path(inst["policy"]), inst["registrar"])
+    if why:
+        return refuse(why)
+    card = Path(o.get("--voice") or RIGGS).resolve()
+    if not card.is_file():
+        return refuse(f"{card} is not a file")
+    cloud = o.get("--cloud")
+    if cloud and "openai-compatible" not in held:
+        return refuse("the cloud isn't in this install: it comes in only by the "
+                      "registrar's --let, and your own seal (addons.py add "
+                      "openai-compatible)")  # fmt: skip
+    weights = Path(o["--weights"]).resolve() if o.get("--weights") else None
+    if weights is not None:
+        if not weights.is_file():
+            return refuse(f"{weights} is not a file")
+        if "in-process" not in held:
+            return refuse(
+                "in-process isn't in this install; addons.py list says what it may add"
+            )
+        size = weights.stat().st_size
+        pinned = {sha: m for sha, m in pol["models"].items() if m["bytes"] == size}
+        sha = weights_sha(box, weights) if pinned else ""
+        if sha not in pinned:
+            return refuse(f"{weights.name} isn't a model the policy pins "
+                          f"({len(pol['models'])} pinned, by sha256 and size)")  # fmt: skip
+    voice, why = voice_of(box, held, card)
+    system = ["--system", voice] if voice else []
+    if why:
+        print(f"(no voice: {why})")
+    q = o["question"]
+    if weights is not None:
+        script = held["in-process"].folder / "in_process.py"
+        code = tier("in this process",
+                    run(script, "ask", "--box", box, "--model", weights, *system, q))  # fmt: skip
+        if code != ESCALATE:
+            return code
+    if "local-model" in held:
+        script = held["local-model"].folder / "local_model.py"
+        local = ["--url", o["--local"]] if o.get("--local") else []
+        code = tier("a model server on this machine",
+                    run(script, "ask", "--box", box, *local, *system, q))  # fmt: skip
+        if code != ESCALATE:
+            return code
+    else:
+        print("## a model server on this machine\nlocal-model isn't in this install")
+    if not cloud:
+        print("## the cloud\nnot asked: name it for this question with "
+              "--cloud URL --model NAME")  # fmt: skip
+        return ESCALATE
+    script = held["openai-compatible"].folder / "openai_compatible.py"
+    return tier("the cloud", run(script, "ask", "--box", box, "--url", cloud,
+                                 "--model", o["--model"], *system, q))  # fmt: skip
 
 
 # ── backup ───────────────────────────────────────────────────────────────────
@@ -943,13 +1038,17 @@ def main(argv: list[str]) -> int:
             return refuse("usage: runtime.py run --box BOX NAME [ARGS...]")
         return do_run(Path(rest[1]).resolve(), rest[2], rest[3:])
     if verb == "suggest":
-        need = {"--box", "--policy", "--registrar", "--weights"}
+        flags = {"--box", "--policy", "--registrar", "--weights", "--local",
+                 "--cloud", "--model", "--voice"}  # fmt: skip
         o, i = {}, 0
-        while i + 1 < len(rest) and rest[i] in need:
+        while i + 1 < len(rest) and rest[i] in flags and rest[i] not in o:
             o[rest[i]], i = rest[i + 1], i + 2
-        missing = sorted(need - o.keys())
-        if missing or i >= len(rest):
-            return refuse(f"suggest needs {missing[0] if missing else 'a question'}")
+        if "--box" not in o or i >= len(rest):
+            return refuse(f"suggest needs {'a question' if '--box' in o else '--box'}")
+        if ("--policy" in o) != ("--registrar" in o):
+            return refuse("suggest takes --policy and --registrar together, or neither")
+        if ("--cloud" in o) != ("--model" in o):
+            return refuse("--cloud names its --model, and --model its --cloud")
         o["question"] = " ".join(rest[i:])
         return do_suggest(o)
     if verb == "receive":
