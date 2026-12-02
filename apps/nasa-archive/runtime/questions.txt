@@ -1,0 +1,16 @@
+# NASA's questions for a narrator: one a line, a `then:` line asked only
+# after the question above it is answered. Riggs may add his own, by the
+# member's keep.
+What was your first scooter, and how did you come by it?
+then: Where did it take you first?
+What was the first rally you rode to?
+then: Who did you ride there with?
+Tell me about a breakdown on the way to a rally.
+then: Who stopped for you?
+What club were you in, and how did it get its name?
+Which rally would you go back to, if you could?
+then: What happened there that nobody else remembers?
+Who taught you to fix your own scooter?
+What patch, pin or shirt do you still keep, and where is it from?
+What did a rally weekend look like, from Friday night to Sunday?
+Who should be asked these questions next?

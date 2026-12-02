@@ -181,11 +181,11 @@ contradictions), a question a week (memoir), a narrator's grant
   talks with a visitor about a rally, asks one follow-up at a time, and
   carries five principles: Names Given Not Chosen, Someone Always Stops,
   Grief Makes Space, Corrections Not Erasure, Recognition Not Instruction.
-  memoir asks with no model; Willow's persona-card (a persona compiled to
-  the same prompt bytes, its hash on the record) and in-process (a model on
-  the member's machine, suggesting for their seal) are the pieces Riggs
-  would come over in. The principles are the rebuild's whether or not a
-  model speaks them.
+  Now over, in the runtime: persona-card speaks the card
+  (runtime/personas/riggs.md), `suggest` answers in his voice, and
+  `interview` has him ask one follow-up at a time through memoir, each
+  kept only by the member. The principles are the rebuild's whether or
+  not a model speaks them.
 - **The oral history's shape** (`supabase/migrations/…_oral_history.sql`):
   not stories alone but what they hold, typed: bikes (make, model, year,
   the bike's own nickname, its story), bikes changing hands, rescues on
@@ -330,11 +330,23 @@ Begun 2026-12-02; what it doesn't do yet, or waits on a decision:
   a made-up firm, Calder & Pike; NASA's own scene (a keeper, members, a
   memory sent and a key revoked) isn't written. osier's business examples
   and forge_check are left there.
-- **Riggs answers; Riggs doesn't interview yet.** `suggest` asks a model
-  in Riggs's voice (personas/riggs.md), local first and the cloud second,
-  and its reply waits for the member's seal. The old app's Riggs also sat
-  with a narrator and asked one follow-up at a time; memoir asks without a
-  model, and a model's follow-up question isn't a Willow piece yet.
+- **Riggs interviews, in the runtime, not in Willow.** `interview` is
+  memoir with Riggs drafting one follow-up after each answer, kept in the
+  narrator's list only by the member's `keep`. Three things are open.
+  First, the drafting is the runtime's own, calling the model add-ons'
+  functions (local-model's `models`, openai-compatible's `ask_model`,
+  in-process's `answer`) by their files at the pin; it would belong in
+  Willow as a card (a memoir `--ask-with` or a follow-up add-on) if Willow
+  wants it.
+  Second, memoir's `then:` follows the question above it that isn't
+  itself a `then:`. So Riggs's question to an answer to a follow-up
+  quotes the first answer, not the one he followed.
+  Third, memoir asks a question a week; after a kept follow-up, the next
+  ask waits the week unless `--every 0`. Whether Riggs's turn should come
+  sooner is the owner's call.
+  No sentence of a narrator's goes to the cloud unless the member names it
+  for that answer; their words aren't scrubbed on the way, only the
+  archive's.
 - **The cloud sees what the bite served, unscrubbed.** openai-compatible
   sends the served passages as the kernel served them; privacy's scrub
   stands before what `ask` prints, not before what leaves. sent-log says

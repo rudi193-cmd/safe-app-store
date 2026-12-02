@@ -20,6 +20,13 @@ whose key is whose, and the policy is the base every member's box runs.
     python runtime.py suggest --box BOX [--policy FILE --registrar KEY] [--weights FILE]
                               [--local URL] [--cloud URL --model NAME] [--voice FILE]
                               QUESTION...
+    python runtime.py interview ask    --box BOX --to FOLDER [--questions FILE] [--every DAYS]
+    python runtime.py interview answer --box BOX --to FOLDER --text WORDS
+                              [--policy FILE --registrar KEY] [--weights FILE]
+                              [--local URL] [--cloud URL --model NAME] [--voice FILE]
+    python runtime.py interview skip   --box BOX --to FOLDER
+    python runtime.py interview keep   --box BOX --to FOLDER [--text WORDS]
+    python runtime.py interview drop   --box BOX --to FOLDER
     python runtime.py backup  --box BOX --to FOLDER
     python runtime.py provider --box BOX
 
@@ -159,6 +166,28 @@ time and whenever it changes, its SHA-256 on the member's record, and put
 before the rule (never in place of it), its hash in each suggestion's
 claim.
 
+**`interview`** is Willow's `memoir` with Riggs as the interviewer: one
+narrator, their own folder (`--to`), a question at a time and their answers
+kept there in their own words, a file each. Their list is `questions.txt`
+in that folder, copied the first time from NASA's ([questions.txt](questions.txt))
+or `--questions FILE`, and never written over. `ask` is memoir's, with the
+box: under a follow-up, their answer is quoted and the archive's lines near
+it shown, a prompt for the memory (memoir's pace, a question a week, unless
+`--every DAYS`). `skip` passes a question by.
+
+`answer` keeps their words by memoir, then Riggs drafts one follow-up to
+what they said, by the same tiers as `suggest` (this process, a server on
+this machine, then the cloud only when named for this answer, which takes
+their words with it). He is shown the question, their answer and at most
+three of the archive's passages near it, each as `ask` serves it, privacy's
+scrub and all, and told to ask, never to tell. His question waits in their
+folder (`.riggs-waiting.json`) and goes in their list only by the member's
+own `keep` (or `keep --text` in their own words), as a `then:` line under
+the question answered, marked as Riggs's, so memoir asks it next with their
+answer quoted. `drop` lets it go. A question isn't a claim about the
+archive, so nothing here is proposed or sealed; the answers stay the
+narrator's, in their folder, until a box reads it like any other.
+
 The index is kept in `BOX.runtime/index`, mode 700: it holds the folder's
 text, so it is as private as the folder.
 
@@ -182,11 +211,12 @@ checks and prints, and prints the line that starts the seal page for the
 member to run. It never starts the seal page, writes a client's settings,
 or opens anything.
 
-**Never:** seals; reads a seal key; goes online, but for `suggest --cloud`
-when the member names it and the install holds it; starts the seal page;
-writes anything but the archive's mirror, the mirrors `bring` makes, the
-index, what is kept beside the box, a backup where it is told, and,
-through the kernel's bite, the box's record.
+**Never:** seals; reads a seal key; goes online, but for `--cloud` when the
+member names it and the install holds it; starts the seal page; writes
+anything but the archive's mirror, the mirrors `bring` makes, the index,
+what is kept beside the box, a backup where it is told, a narrator's
+folder by memoir and Riggs's waiting question, and, through the kernel's
+bite, the box's record.
 """
 
 from __future__ import annotations
@@ -199,6 +229,7 @@ import io
 import json
 import re
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -852,7 +883,9 @@ def tier(name: str, got: subprocess.CompletedProcess) -> int:
     return got.returncode
 
 
-def do_suggest(o: dict) -> int:
+def prepared(o: dict):
+    """What suggest and interview ask with, or why not: (box, held, voice,
+    weights), each checked as osier's runtime checks it; an int refuses."""
     import addons
 
     box = Path(o["--box"]).resolve()
@@ -893,9 +926,18 @@ def do_suggest(o: dict) -> int:
             return refuse(f"{weights.name} isn't a model the policy pins "
                           f"({len(pol['models'])} pinned, by sha256 and size)")  # fmt: skip
     voice, why = voice_of(box, held, card)
-    system = ["--system", voice] if voice else []
     if why:
         print(f"(no voice: {why})")
+    return box, held, voice, weights
+
+
+def do_suggest(o: dict) -> int:
+    got = prepared(o)
+    if isinstance(got, int):
+        return got
+    box, held, voice, weights = got
+    cloud = o.get("--cloud")
+    system = ["--system", voice] if voice else []
     q = o["question"]
     if weights is not None:
         script = held["in-process"].folder / "in_process.py"
@@ -919,6 +961,223 @@ def do_suggest(o: dict) -> int:
     script = held["openai-compatible"].folder / "openai_compatible.py"
     return tier("the cloud", run(script, "ask", "--box", box, "--url", cloud,
                                  "--model", o["--model"], *system, q))  # fmt: skip
+
+
+# ── interview ────────────────────────────────────────────────────────────────
+#: NASA's own questions, copied into a narrator's folder the first time
+QUESTIONS = HERE / "questions.txt"
+LIST = "questions.txt"  # the narrator's list, in their folder
+WAITING = ".riggs-waiting.json"  # Riggs's question, waiting on the member
+#: what Riggs is told about the job, after its card
+INTERVIEW = (
+    "You are interviewing a member of the scootering scene for the archive's "
+    "oral history. Ask one short follow-up question about what they just "
+    "said, in your own voice: one line, ending with a question mark. Ask only "
+    "about what they said or what the archive's lines below hold; never tell "
+    "them a fact, and say nothing but the question."
+)
+PASSAGES = 3  # the archive's lines Riggs is shown, at most
+LONGEST = 200  # characters in a question Riggs drafts, at most
+
+
+def memoir_of(held: dict):
+    return load(held["memoir"].folder / "memoir.py", "willow_memoir")
+
+
+def their_list(folder: Path, given: str | None) -> tuple[Path | None, str]:
+    """The narrator's questions, in their folder: copied the first time from
+    --questions or NASA's own; never written over by another list."""
+    mine = folder / LIST
+    if mine.is_file():
+        if given and Path(given).resolve() != mine.resolve():
+            return (
+                None,
+                f"{mine} is this narrator's list already; it is never written over",
+            )
+        return mine, ""
+    src = Path(given) if given else QUESTIONS
+    try:
+        text = src.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        return None, f"the questions could not be read: {type(e).__name__}"
+    mine.write_text(text, encoding="utf-8")
+    print(f"(their questions: {mine}, from {src.name})")
+    return mine, ""
+
+
+def near(box: Path, said: str) -> list[dict]:
+    """The archive's passages near what they said, a sentence at a time,
+    through privacy as `ask` serves them: what Riggs is shown, and all."""
+    out: list[dict] = []
+    for sentence in re.split(r"[.!?\n]+", said):
+        if len(out) == PASSAGES or not sentence.strip():
+            continue
+        doc = read(box, sentence)
+        for s in doc.get("served", []):
+            if s["where"] not in {x["where"] for x in out}:
+                out.append(s)
+                break
+    return out
+
+
+def drafted(reply: str) -> str:
+    """The question in a reply: its first sentence ending in a question
+    mark, or "" when it asks nothing (or rambles past LONGEST)."""
+    for m in re.finditer(r"[^.!?\n]*\?", reply):
+        q = m.group(0).strip().strip("\"'*-– ").strip()
+        if q.endswith("?") and len(q) > 1:
+            return q if len(q) <= LONGEST else ""
+    return ""
+
+
+def tiers(o: dict, held: dict, weights: Path | None):
+    """Each model Riggs may ask, in order: (name, ask(chat) -> reply), or
+    (name, why not). This process first, then a server on this machine,
+    then the cloud, only when the member names it for this answer."""
+    if weights is not None:
+        ip = load(held["in-process"].folder / "in_process.py", "willow_in_process")
+        try:
+            model = ip.load(weights)
+            yield "in this process", lambda chat: ip.answer(model, chat)
+        except ImportError:
+            yield "in this process", "llama-cpp-python isn't installed here"
+    if "local-model" in held:
+        lm = load(held["local-model"].folder / "local_model.py", "willow_local_model")
+        urls = [o["--local"]] if o.get("--local") else []
+        for _, url in lm.known(urls):
+            offered = lm.models(url)
+            if offered:
+                yield (f"a model server on this machine ({url}, {offered[0]})",
+                       lambda chat, u=url, m=offered[0]: lm.oc.ask_model(u, m, chat))  # fmt: skip
+                break
+        else:
+            yield "a model server on this machine", "no local model server is running"
+    else:
+        yield "a model server on this machine", "local-model isn't in this install"
+    if o.get("--cloud"):
+        oc = load(held["openai-compatible"].folder / "openai_compatible.py",
+                  "willow_openai_compatible")  # fmt: skip
+        yield (f"the cloud ({o['--cloud']}, {o['--model']})",
+               lambda chat: oc.ask_model(o["--cloud"], o["--model"], chat))  # fmt: skip
+    else:
+        yield "the cloud", ("not asked: name it for this answer with --cloud URL "
+                            "--model NAME (your words go with it)")  # fmt: skip
+
+
+def riggs_asks(o: dict, box: Path, held: dict, voice, weights, asked: str,
+               said: str, folder: Path) -> int:  # fmt: skip
+    """One follow-up from Riggs to what they said, kept in their folder to
+    wait on the member: never put in their list but by `interview keep`."""
+    shown = near(box, said)
+    lines = [f"[{n}] {s['where']}: {' '.join(s['text'].split())[:300]}"
+             for n, s in enumerate(shown, 1)]  # fmt: skip
+    system = (
+        Path(voice).read_text(encoding="utf-8") + "\n\n" if voice else ""
+    ) + INTERVIEW
+    user = (f"They were asked: {asked}\nThey said: {said}\n\n"
+            + ("The archive holds, near what they said:\n" + "\n".join(lines)
+               if lines else "The archive holds nothing near what they said."))  # fmt: skip
+    chat = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    for name, ask in tiers(o, held, weights):
+        print(f"## {name}")
+        if isinstance(ask, str):
+            print(ask)
+            continue
+        try:
+            reply = ask(chat)
+        except (OSError, ValueError, KeyError, IndexError, TypeError) as e:
+            print(f"didn't answer: {type(e).__name__}")
+            continue
+        q = drafted(reply or "")
+        if not q:
+            print("Riggs asked nothing this time; memoir's own list goes on")
+            return ESCALATE
+        (folder / WAITING).write_text(json.dumps(
+            {"follows": asked, "asks": q, "by": name}, ensure_ascii=False, indent=1
+        ) + "\n", encoding="utf-8")  # fmt: skip
+        b, f = shlex.quote(str(o["--box"])), shlex.quote(str(folder))
+        print(f"Riggs would ask next: {q}")
+        print(f"keep it: runtime.py interview keep --box {b} --to {f} "
+              "[--text 'in your own words']")  # fmt: skip
+        print(f"or let it go: runtime.py interview drop --box {b} --to {f}")
+        return ALIVE
+    return ESCALATE
+
+
+def do_interview(act: str, o: dict) -> int:
+    """memoir's interview of one narrator, in their folder, with Riggs: ask,
+    answer (and Riggs drafts one follow-up), skip, keep or drop his draft."""
+    if act in ("answer",):
+        got = prepared(o)
+        if isinstance(got, int):
+            return got
+        box, held, voice, weights = got
+    else:
+        box = Path(o["--box"]).resolve()
+        held, why = checked(box)
+        if why:
+            return refuse(why)
+    if "memoir" not in held:
+        return refuse("memoir isn't in this install")
+    folder = Path(o["--to"]).resolve()
+    if not folder.is_dir():
+        return refuse(f"{folder} is not a folder")
+    mine, why = their_list(folder, o.get("--questions"))
+    if why:
+        return refuse(why)
+    script = held["memoir"].folder / "memoir.py"
+    talk = ["--to", folder, "--questions", mine]
+    if act == "ask":
+        every = ["--every", o["--every"]] if "--every" in o else []
+        return tier("memoir", run(script, "ask", *talk, "--box", box, *every))
+    if act == "skip":
+        return tier("memoir", run(script, "skip", *talk))
+    memoir = memoir_of(held)
+    qs, why = memoir.questions(mine.read_text(encoding="utf-8"))
+    if why:
+        return refuse(f"{mine.name}: {why}")
+    if act == "answer":
+        i = memoir.next_one(qs, memoir.kept(folder))
+        code = tier("memoir", run(script, "answer", *talk, "--text", o["--text"]))
+        if code != ALIVE:
+            return code
+        return riggs_asks(
+            o, box, held, voice, weights, qs[i][0], o["--text"].strip(), folder
+        )
+    waiting = folder / WAITING
+    if not waiting.is_file():
+        return refuse("Riggs has no question waiting for this narrator")
+    draft = json.loads(waiting.read_text(encoding="utf-8"))
+    if act == "drop":
+        waiting.unlink()
+        print(f"let go: {draft['asks']}")
+        return ALIVE
+    q = " ".join((o.get("--text") or draft["asks"]).split())
+    lines = mine.read_text(encoding="utf-8").splitlines()
+
+    def asks(line: str) -> str:
+        s = line.strip()
+        if not s or s.startswith("#"):
+            return ""
+        return s[len(memoir.THEN) :].strip() if s.lower().startswith(memoir.THEN) else s
+
+    at = next((n for n, ln in enumerate(lines) if asks(ln) == draft["follows"]), None)
+    if at is None:
+        return refuse(f"{mine.name} no longer holds: {draft['follows']}")
+    who = (
+        "Riggs asked it"
+        if q == draft["asks"]
+        else "Riggs asked it; you put it in your words"
+    )
+    new = [*lines[: at + 1], f"# {who}, kept {time.strftime('%Y-%m-%d')}",
+           f"{memoir.THEN} {q}", *lines[at + 1 :]]  # fmt: skip
+    _, why = memoir.questions("\n".join(new))
+    if why:
+        return refuse(why)
+    mine.write_text("\n".join(new) + "\n", encoding="utf-8")
+    waiting.unlink()
+    print(f"kept, to be asked next: {q}")
+    return ALIVE
 
 
 # ── backup ───────────────────────────────────────────────────────────────────
@@ -1012,7 +1271,8 @@ def do_provider(box: Path) -> int:
 
 
 def main(argv: list[str]) -> int:
-    verbs = ("start", "bring", "ask", "suggest", "receive", "run", "backup", "provider")
+    verbs = ("start", "bring", "ask", "suggest", "interview", "receive", "run",
+             "backup", "provider")  # fmt: skip
     if not argv or argv[0] not in verbs:
         return refuse(f"usage: runtime.py {'|'.join(verbs)} ... (see the docstring)")
     off = willow_pin.problems(WILLOW)
@@ -1051,6 +1311,33 @@ def main(argv: list[str]) -> int:
             return refuse("--cloud names its --model, and --model its --cloud")
         o["question"] = " ".join(rest[i:])
         return do_suggest(o)
+    if verb == "interview":
+        acts = {"ask": {"--questions", "--every"}, "skip": {"--questions"},
+                "answer": {"--text", "--questions", "--policy", "--registrar",
+                           "--weights", "--local", "--cloud", "--model", "--voice"},
+                "keep": {"--text"}, "drop": set()}  # fmt: skip
+        act = rest[0] if rest else ""
+        if act not in acts:
+            return refuse(f"usage: runtime.py interview {'|'.join(acts)} --box BOX "
+                          "--to FOLDER ... (see the docstring)")  # fmt: skip
+        o, i = {}, 1
+        while i < len(rest):
+            if rest[i] not in acts[act] | {"--box", "--to"} or rest[i] in o:
+                return refuse(f"interview {act} takes no {rest[i]}")
+            if i + 1 >= len(rest):
+                return refuse(f"{rest[i]} needs a value")
+            o[rest[i]], i = rest[i + 1], i + 2
+        need = {"--box", "--to"} | ({"--text"} if act == "answer" else set())
+        missing = sorted(need - set(o))
+        if missing:
+            return refuse(f"interview {act} needs {missing[0]}")
+        if ("--policy" in o) != ("--registrar" in o):
+            return refuse(
+                "interview takes --policy and --registrar together, or neither"
+            )
+        if ("--cloud" in o) != ("--model" in o):
+            return refuse("--cloud names its --model, and --model its --cloud")
+        return do_interview(act, o)
     if verb == "receive":
         need, may = {"--box", "--package"}, {"--registry"}
     elif verb == "start":

@@ -6,6 +6,8 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
@@ -66,3 +68,38 @@ def member(tmp_path):
 def box(member):
     """bench's test asks this box, as the provider's asks its own."""
     return member["box"]
+
+
+@pytest.fixture
+def server():
+    """A stand-in model server on 127.0.0.1, in OpenAI's chat JSON: it
+    answers each the same and keeps what it was sent."""
+    sent: list[dict] = []
+
+    class Model(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def reply(self, doc: dict) -> None:
+            body = json.dumps(doc).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            self.reply({"data": [{"id": "riggs-test"}]})
+
+        def do_POST(self):
+            n = int(self.headers.get("Content-Length", 0))
+            sent.append(json.loads(self.rfile.read(n)))
+            text = "The ferry broke down on the way [1]. Who stopped for you?"
+            self.reply(
+                {"choices": [{"message": {"role": "assistant", "content": text}}]}
+            )
+
+    httpd = HTTPServer(("127.0.0.1", 0), Model)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield {"url": f"http://127.0.0.1:{httpd.server_port}/v1", "sent": sent}
+    httpd.shutdown()

@@ -110,6 +110,28 @@ and cites it; a reply that cites nothing is proposed to no one, and one
 that does waits for the member's seal. Riggs never answers for the
 archive: a member does, by sealing.
 
+## Riggs interviews
+
+    python runtime.py interview ask    --box ~/nasa/box --to ~/stories/sam
+    python runtime.py interview answer --box ~/nasa/box --to ~/stories/sam --text "..."
+    python runtime.py interview keep   --box ~/nasa/box --to ~/stories/sam
+
+Willow's `memoir` does the asking: one narrator, their own folder, a
+question at a time from [questions.txt](questions.txt) (copied into their
+folder the first time, theirs after), each answer kept as a file in their
+own words. Under a follow-up, their earlier answer is quoted and the
+archive's lines near it are shown, a prompt for the memory.
+
+After each answer Riggs drafts one follow-up to what they said, by the
+same tiers as `suggest` (this process, a server on this machine, the cloud
+only when named, and then their words go with it). He is shown the
+question, the answer and at most three of the archive's passages near it,
+as `ask` serves them, and told to ask, never to tell. His question waits;
+`keep` puts it in their list under the question answered, marked as his
+(`keep --text` in the member's own words), and memoir asks it next. `drop`
+lets it go. Nothing Riggs says goes in a list, or a box, but by the
+member's keep.
+
 ## The provider
 
     PROVIDER=~/github/Model-Context-Provider python runtime.py provider --box ~/nasa/box
