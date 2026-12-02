@@ -1,0 +1,49 @@
+{
+ "about": "What a reader's box runs over the testimony an Intake Desk let out: only claims published under each narrator's verified publication grant, as the desk's own fail-closed export writes them, mirrored in at start and again at refresh, so a claim the desk withholds later goes from the box too. The desk takes testimony; this box only reads what the desk let out. So it holds no interview (an interview here would be a way in around the desk's consent), no share, and nothing that leaves the machine.",
+ "base": {
+  "markdown": "The desk's markdown export as the text it shows: each claim under its heading, the narrator's own words quoted, who witnessed it and the docket.",
+  "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a withdrawn claim is gone from the index at the next refresh; start, refresh and ask use it.",
+  "batch-ask": "Narrows which passages the kernel's rank looks at, from the kept index: ask loads it.",
+  "persona-card": "Riggs, made from the desk's own interviewer profile, compiled the same every time: suggest speaks in it.",
+  "privacy": "Hides phone numbers, emails, card, bank and ID numbers and keys in what ask and run print: a narrator's words can carry them, published or not.",
+  "people": "Everyone the testimony names, by the names they gave, and every line each is on.",
+  "nicknames": "A name in quotes beside another, as a words list kept outside the box: a search for one finds the other.",
+  "contradictions": "Where two accounts disagree: one rally, two years. Surfaced, never settled.",
+  "kept-clash": "Two answers that disagree, both kept side by side, neither overwritten.",
+  "first-mention": "When the testimony first mentions a person or a place, and the line that does.",
+  "timeline": "One person, or one place, as a dated line of what the accounts say.",
+  "fuzzy-dates": "Dates a claim by its month or season when no day is given, never guessing a day.",
+  "place-names": "Every place the testimony names, and the lines that name it.",
+  "on-this-day": "What the accounts say happened on this date in earlier years.",
+  "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up.",
+  "what-changed": "What's new, changed or gone in the testimony since the last check: a withdrawal shows here.",
+  "stale-answers": "Sealed answers whose cited claim changed or went: a claim the desk withheld shows which answers leaned on it.",
+  "seals-waiting": "What waits on the reader's seal, read from the record with no row added.",
+  "digest": "One page of what the box needs: seals waiting, answers gone stale.",
+  "box-health": "One line: files the box can't read, and when its record was last checked."
+ },
+ "allow": {
+  "local-model": "A model on this machine suggests an answer in Riggs's voice, from the passages served; nothing leaves.",
+  "print": "An answer as a printable page with its sources, every claim cited to its narrator.",
+  "backup": "The box in one checked zip. A copy can't be called back: a claim withheld after the backup stays in it, so it is the reader's own choice, by their seal."
+ },
+ "house": {
+  "mirror": {
+   "into": "testimony",
+   "needs": [
+    "testimony.md"
+   ],
+   "steps": [
+    [
+     "markdown",
+     "mirror",
+     "--from",
+     "{archive}",
+     "--to",
+     "{to}"
+    ]
+   ]
+  },
+  "voice": "personas/riggs.md"
+ }
+}
