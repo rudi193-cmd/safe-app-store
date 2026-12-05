@@ -85,3 +85,60 @@ def test_a_living_cousin_is_named_and_nothing_more(keeper):
     assert "1926" not in (mirror / "tables" / "persons.jsonl.txt").read_text()
     doc = ask(keeper, "Juniper Acorn born 1926")
     assert not any("1926" in s["text"] for s in doc["served"]), doc
+
+
+def test_an_elder_s_words_come_in_only_by_their_grant_and_after_their_death(keeper):
+    from conftest import addons
+
+    kernel = addons.WILLOW / "kernel.py"
+    consent = (
+        addons.WILLOW
+        / "adapters"
+        / "stdlib"
+        / "consent-register"
+        / "consent_register.py"
+    )
+    gran = keeper["tmp"] / "stories" / "gran"
+    gran.mkdir(parents=True)
+    (gran / "2026-12-05-the-farm.md").write_text(
+        "# What happened to the farm?\n\nThe farm was sold in 1931, the year the creek flooded.\n"
+    )
+    box = keeper["box"]
+    got = run(OSIER / "runtime.py", "bring", "--box", box, "--reader", "markdown",
+              "--as", "narrators", "--from", gran)  # fmt: skip
+    assert got.returncode == 42, got.stderr
+    assert (
+        "held back  brought-in/markdown-narrators/gran: no standing grant" in got.stdout
+    )
+    doc = ask(keeper, "farm sold creek flooded")
+    assert not any("creek flooded" in s["text"] for s in doc.get("served", []))
+
+    # "not while I'm alive": kept, and shown only once her death is sealed
+    got = run(consent, "grant", "--box", box, "--narrator", "Gran Acorn", "--files",
+              "brought-in/markdown-narrators/gran", "--may", "named",
+              "--held-by", "The Acorns", "--after", "death")  # fmt: skip
+    assert (
+        run(
+            kernel, "seal", "--box", box, re.search(r"proposal:\S+", got.stdout)[0]
+        ).returncode
+        == 0
+    )
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert "Gran Acorn's grant waits on their death" in got.stdout
+    assert not any(
+        "creek flooded" in s["text"]
+        for s in ask(keeper, "farm sold creek flooded").get("served", [])
+    )
+
+    got = run(consent, "died", "--box", box, "--person", "Gran Acorn", "--on", "2026-12-04",
+              "--said-by", "the keeper")  # fmt: skip
+    assert (
+        run(
+            kernel, "seal", "--box", box, re.search(r"proposal:\S+", got.stdout)[0]
+        ).returncode
+        == 0
+    )
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert got.returncode == 0, got.stdout + got.stderr
+    doc = ask(keeper, "farm sold creek flooded")
+    assert any("creek flooded" in s["text"] for s in doc.get("served", [])), doc

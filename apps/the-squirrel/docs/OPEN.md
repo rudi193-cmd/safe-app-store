@@ -58,10 +58,13 @@ software.
   theirs) and the interviewer built for NASA (one follow-up at a time,
   kept only by the person's say) are the pieces; a family's question list
   isn't written.
-- **Their consent, and its terms.** A grandparent's story about a living
-  cousin is not only the grandparent's. Willow's consent-register keeps
-  that someone agreed; who may hear it, and whether it waits until after a
-  death, isn't kept anywhere yet.
+- **Their consent, and its terms.** Since 2026-12-05 an elder's words
+  come into the keeper's box only by their grant (osier's `bring --as
+  narrators`), a grant can wait until after their death (`--after death`,
+  shown once the keeper seals the death), and a withdrawal reaches the box
+  at `refresh`. What is still open: a grandparent's story about a living
+  cousin is not only the grandparent's, and nothing asks the cousin; and
+  who may hear it beyond named or unnamed isn't kept.
 
 ## Living people
 

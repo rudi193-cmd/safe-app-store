@@ -119,6 +119,27 @@ and cites it; a reply that cites nothing is proposed to no one, and one
 that does waits for the member's seal. Riggs never answers for the
 archive: a member does, by sealing.
 
+## A narrator's grant
+
+A narrator's answers come into a member's box only by their grant, the
+same rule as the Squirrel's (osier's `bring --as narrators`): their folder
+is read beside the box, and only what a standing grant in consent-register
+lets out goes where the box reads, so `ask`, Riggs, the Provider and a
+shared answer never carry the rest. markdown, which reads memoir's
+answers, is in what a member may add (by their own seal: `addons.py add
+markdown`), then:
+
+    python $OSIER/runtime.py bring --box ~/nasa/box --reader markdown --as narrators --from ~/stories/sam
+    python $WILLOW/adapters/stdlib/consent-register/consent_register.py grant --box ~/nasa/box \
+        --narrator Sam --files brought-in/markdown-narrators/sam --may named --held-by NASA [--after death]
+    python $WILLOW/kernel.py seal --box ~/nasa/box proposal:…        # the member's own seal
+    python $OSIER/runtime.py refresh --box ~/nasa/box
+
+People die wherever an archive keeps their words: a grant `--after death`
+is kept and shown once the member seals the narrator's death
+(`consent_register.py died --person Sam --on DATE --said-by WHO`). A
+withdrawal goes from the box at the next `refresh`.
+
 ## Riggs interviews
 
     python $OSIER/runtime.py interview ask    --box ~/nasa/box --to ~/stories/sam

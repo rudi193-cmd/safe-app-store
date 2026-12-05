@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **An elder's words come in only by their grant** (2026-12-05): on osier
+  dcc482d, a narrator's answers come into the keeper's box only through
+  `bring --as narrators`, and only what their consent-register grant lets
+  out; a grant can wait until after their death, which the keeper seals,
+  and a withdrawal reaches the box at `refresh`. The runtime's tests take
+  Gran Acorn's answer from held back, to waiting on her death, to asked.
 - **Living people stay home** (2026-12-05): a `living` mark on a person
   (`edit person ID living yes|no|clear`), and unmarked, a rule from the
   dates (no death or burial, born under 110 years ago, or no dates at all).
