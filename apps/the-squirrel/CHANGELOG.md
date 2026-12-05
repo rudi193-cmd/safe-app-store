@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Living people stay home** (2026-12-05): a `living` mark on a person
+  (`edit person ID living yes|no|clear`), and unmarked, a rule from the
+  dates (no death or burial, born under 110 years ago, or no dates at all).
+  `export gedcom` and `export all` keep a living person's name and place in
+  the tree and leave out their dates, places, bio, memorial, sources,
+  events, media and stash; the GEDCOM says `RESN privacy`. `with living`
+  (`--with-living`) takes everything. The journal still leaves as written.
 - **`export all`** (2026-12-02): everything the Squirrel keeps, as plain
   files: the GEDCOM, every family table as JSON Lines (the stash with its
   confidence, sources, events, media), and the journal. Gated as an export,

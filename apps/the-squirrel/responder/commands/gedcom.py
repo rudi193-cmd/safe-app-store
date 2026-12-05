@@ -6,6 +6,16 @@ from gedcom.exporter import export
 from gedcom.importer import import_ged
 import sap.core.gate as _gate
 
+def _with_living(args: list) -> bool:
+    """`… with living`: the keeper asks for the living's details too."""
+    return [a.lower() for a in args] == ["with", "living"]
+
+
+def _living_note(with_living: bool) -> str:
+    return (" (the living's details included)" if with_living else
+            " (the living keep only their names: `with living` takes all)")
+
+
 def cmd_export_gedcom(conn, args: list) -> str:
     # PII leaves the box here — gate on export, not just read. The trust
     # table denies this outright to the jeles (LLM) actor.
@@ -14,8 +24,9 @@ def cmd_export_gedcom(conn, args: list) -> str:
     export_dir = Path(os.environ.get("SQUIRREL_EXPORT_DIR", Path.home() / "Desktop"))
     export_dir.mkdir(parents=True, exist_ok=True)
     out_path = export_dir / f"squirrel_export_{date_str}.ged"
-    count = export(conn, out_path)
-    return result_block("export gedcom", f"✓ {count} persons exported\n`{out_path}`")
+    with_living = _with_living(args)
+    count = export(conn, out_path, with_living)
+    return result_block("export gedcom", f"✓ {count} persons exported{_living_note(with_living)}\n`{out_path}`")
 
 def cmd_export_all(conn, args: list) -> str:
     # Everything the tree keeps leaves here, not only the bones: gated as an
@@ -26,7 +37,7 @@ def cmd_export_all(conn, args: list) -> str:
     out = export_dir / f"squirrel_export_{stamp}"
     journal = Path(os.environ.get("SQUIRREL_JOURNAL", "Squirrel.md"))
     try:
-        said = export_all(conn, out, journal)
+        said = export_all(conn, out, journal, _with_living(args))
     except FileExistsError as e:
         return result_block("export all", str(e))
     lines = "\n".join(f"- {n} {what}" for what, n in said.items())

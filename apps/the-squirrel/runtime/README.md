@@ -80,7 +80,8 @@ policy, ruff, and these tests (they need the Squirrel's own requirements).
 
 ## Not yet
 
-- **Living people** are not marked, so a box withholds a living cousin's
-  dates only as far as privacy's scrub does (it hides contact details and
-  numbers, not names or dates). See [../docs/OPEN.md](../docs/OPEN.md).
+- **Living people** stay home by the export: a living cousin comes into
+  the box as a name in the tree and nothing more (export_all's docstring
+  has the rule). What they say in the journal goes as written. See
+  [../docs/OPEN.md](../docs/OPEN.md).
 - **Photos** are paths in `media`; the files aren't copied into the export.

@@ -75,3 +75,13 @@ def test_the_questions_are_memoir_s_and_every_reason_is_a_sentence():
         r"^[0-9a-f]{40}$",
         json.loads((RUNTIME / "osier.pin.json").read_text())["commit"],
     )
+
+
+def test_a_living_cousin_is_named_and_nothing_more(keeper):
+    mirror = keeper["box"].with_name("keeper-files") / "squirrel"
+    tree = (mirror / "tree" / "tree.ged.txt").read_text()
+    (juniper,) = [ln for ln in tree.split("\n\n") if ln.startswith("Juniper Acorn")]
+    assert "born" not in juniper and "1926" not in tree
+    assert "1926" not in (mirror / "tables" / "persons.jsonl.txt").read_text()
+    doc = ask(keeper, "Juniper Acorn born 1926")
+    assert not any("1926" in s["text"] for s in doc["served"]), doc

@@ -65,11 +65,21 @@ software.
 
 ## Living people
 
-- **No one is marked living.** The usual rule when a tree is shared is to
-  withhold living people's details; the Squirrel has no such mark, so an
-  export carries a living cousin's birth date and place as fully as a
-  great-grandparent's. A `living` mark (or a rule from the dates), and an
-  export that withholds them unless asked, is open.
+- **Marked, and kept home** (2026-12-05). A person is treated as living
+  by the keeper's mark (`@squirrel: edit person ID living yes|no|clear`),
+  or, unmarked, when the tree holds no death or burial and no birth year
+  110 or more years back; with no dates at all, living, the cautious side.
+  Both exports keep a living person's name and place in the tree and
+  nothing else: no dates, places, bio or memorial, `RESN privacy` in the
+  GEDCOM, and their sources, events, media and stash rows left out, unless
+  the keeper asks `with living`. So a keeper's box, and any answer shared
+  from it, holds none of it either.
+- **What is still open.** The journal leaves as written: it is free text,
+  and a line typed about a living cousin goes with it. Whether the
+  110-year line is the family's (some use 100), whether a person with no
+  dates whose child died long ago should still count as living (the rule
+  doesn't look at relatives), and whether the living's names should leave
+  too (some trees write "Living Acorn") are the owner's.
 
 ## Sharing with family
 
