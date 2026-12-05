@@ -312,11 +312,15 @@ became osier's, made general, so the Squirrel runs on it too. Begun
   members together (osier has one registrar; a group of equals would want
   more than one signature) is the owner's question, and the board's
   members list would be the same list.
-- **The pins are on branches.** osier.pin.json pins osier on its
-  branch `ccr-b728b23d-dirqty`, where the house was built, and that osier
-  pins Willow 40edf73a, on a Willow branch where web-pages `--data`,
-  place-names, nicknames, the people add-on's credits and memoir's own
-  pace were built; none is on either main yet. When they merge, osier's
+- **The pins are on branches** (as of 2026-12-05). What the house was
+  built on in December (web-pages `--data`, place-names, nicknames, the
+  people add-on's credits, memoir's own pace, consent-register's grants
+  and deaths) is on Willow's main and osier's. Since then osier.pin.json
+  pins osier 0e712fa on its branch `ccr-868f3d8b-y05ity`, and that osier
+  pins Willow c20db9fd on Willow's branch of the same name: the keeper's
+  listing of names (`known`), a grant that keeps words from machines
+  (`--not-to`) and the narrator's say on models in an interview, none on
+  either main yet. Willow squash-merges, so when it merges osier's
   `willow_pin.py follow` moves its pin, and this pin moves by hand after
   `house_check.py` passes.
 - **One folder, never several.** `start` lays the box over its pile alone;
@@ -345,12 +349,14 @@ became osier's, made general, so the Squirrel runs on it too. Begun
   itself a `then:`. So Riggs's question to an answer to a follow-up
   quotes the first answer, not the one he followed.
   Third, memoir asks a question a week, unless the narrator's list sets
-  their own pace (`every: DAYS`, memoir's, at Willow 40edf73a); after a
-  kept follow-up, the next ask waits that long. Whether Riggs's turn should come
-  sooner is the owner's call.
-  No sentence of a narrator's goes to the cloud unless the member names it
-  for that answer; their words aren't scrubbed on the way, only the
-  archive's.
+  their own pace (`every: DAYS`, memoir's); after a kept follow-up, the
+  next ask waits that long. Whether Riggs's turn should come sooner is the
+  owner's call.
+  Riggs drafts nothing until the member has said which models may
+  (`interview models --may none|local|any`, since 2026-12-05), and what
+  their grants keep from machines holds too. No sentence of a narrator's
+  goes to the cloud unless they said `any` and the member names it for
+  that answer; their words aren't scrubbed on the way, only the archive's.
 - **The cloud sees what the bite served, unscrubbed.** openai-compatible
   sends the served passages as the kernel served them; privacy's scrub
   stands before what `ask` prints, not before what leaves. sent-log says
