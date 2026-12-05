@@ -53,6 +53,12 @@ SCOPES: tuple[str, ...] = (
     # record). Granting one must never imply the other, so it is its own scope.
     # Added for apps/intake-desk, the fourth consumer.
     "testimony_publication",
+    # The person who TOOK an account, not the one who gave it, may be named
+    # with it. School volunteers interview a society's elders, and a student
+    # is a subject too: their name leaves only on this grant, given by them
+    # or, for a minor, by a parent or guardian (`granted_by` records which).
+    # Without it the record says the role, never the name. Also intake-desk's.
+    "taker_credit",
 )
 
 #: How a subject relates to the owner. `self` means owner == subject (the

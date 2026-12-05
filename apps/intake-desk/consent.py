@@ -29,6 +29,15 @@ KEEPING = "local_only"
 PUBLICATION = "testimony_publication"
 
 
+#: May the person who took an account be named with it when it leaves. A
+#: taker is often a school volunteer; their name is theirs to give, or for a
+#: minor a parent's or guardian's. Without it the export names the role.
+CREDIT = "taker_credit"
+
+#: What an export says in place of a taker who hasn't been granted credit.
+TAKER_ROLE = "a volunteer interviewer"
+
+
 def consent_store(db_path: Path | str) -> Path:
     """The consent chain lives beside the vault it governs."""
     return Path(db_path).parent / "consent"
@@ -48,6 +57,24 @@ def grant_keeping(store: Path | str, narrator_id: str, granted_by: str):
 
 def grant_publication(store: Path | str, narrator_id: str, granted_by: str):
     return grant(store, narrator_id, PUBLICATION, granted_by)
+
+
+def may_credit(store: Path | str, taker_id: str) -> bool:
+    return permitted(store, taker_id, CREDIT)
+
+
+def grant_credit(store: Path | str, taker_id: str, granted_by: str, *,
+                 minor: bool = False):
+    """A taker's say to be named with what they took. For a MINOR it is a
+    parent's or guardian's, never their own: refused when GRANTED_BY is the
+    taker. Who granted it stays on the chain."""
+    if minor and granted_by.strip().lower() == taker_id.strip().lower():
+        raise ValueError("a minor's credit is granted by a parent or guardian")
+    return grant(store, taker_id, CREDIT, granted_by)
+
+
+def revoke_credit(store: Path | str, taker_id: str, revoked_by: str) -> None:
+    revoke(store, taker_id, CREDIT, revoked_by)
 
 
 def revoke_all(store: Path | str, narrator_id: str, revoked_by: str) -> None:

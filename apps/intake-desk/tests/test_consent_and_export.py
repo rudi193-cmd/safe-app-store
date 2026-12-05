@@ -171,3 +171,61 @@ def test_json_export_carries_scope_and_provenance(vault, tmp_path):
     rec = json.loads(dest.read_text())[0]
     assert rec["consent"]["scope"] == "testimony_publication"
     assert rec["ruled_by"] == WITNESS and rec["narrator"] == NARRATOR
+
+
+# ── the taker: a school volunteer is a subject too ───────────────────────────
+
+def test_a_taker_without_credit_is_named_by_role_never_by_name(vault, tmp_path):
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    rec = export.gather(conn, consent_store=store)[0]
+    assert rec["taker"] == consent_mod.TAKER_ROLE and rec["taker_credited"] is False
+    assert TAKER not in json.dumps(rec)
+    md = export.to_markdown(conn, consent_store=store, path=tmp_path / "o.md").read_text()
+    assert f"Interviewed by {consent_mod.TAKER_ROLE}" in md and TAKER not in md
+    js = export.to_json(conn, consent_store=store, path=tmp_path / "o.json").read_text()
+    assert TAKER not in js
+
+
+def test_a_minors_credit_is_a_parents_and_names_them_once_given(vault, tmp_path):
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    with pytest.raises(ValueError, match="parent or guardian"):
+        consent_mod.grant_credit(store, TAKER, TAKER, minor=True)
+    assert not consent_mod.may_credit(store, TAKER)
+    consent_mod.grant_credit(store, TAKER, "parent:jo penny", minor=True)
+    from subject_consent import read_disclosures
+
+    rec = export.gather(conn, consent_store=store)[0]
+    assert rec["taker"] == TAKER and rec["taker_credited"] is True
+    assert read_disclosures(store, TAKER) == [], "gathering is not disclosing"
+    md = export.to_markdown(conn, consent_store=store, path=tmp_path / "o.md").read_text()
+    assert f"Interviewed by {TAKER}" in md
+    assert [d["action"] for d in read_disclosures(store, TAKER)] == ["credited"]
+    consent_mod.revoke_credit(store, TAKER, "parent:jo penny")
+    assert export.gather(conn, consent_store=store)[0]["taker"] == consent_mod.TAKER_ROLE
+
+
+def test_credit_is_its_own_scope_and_implies_nothing(vault):
+    _, store, _ = vault
+    consent_mod.grant_credit(store, TAKER, TAKER)  # an adult volunteer's own say
+    assert consent_mod.may_credit(store, TAKER)
+    assert not consent_mod.may_publish(store, TAKER)
+    assert not consent_mod.may_keep(store, TAKER)
+    consent_mod.grant_publication(store, OTHER, granted_by="operator")
+    assert not consent_mod.may_credit(store, OTHER), "publishing an account credits no one"
+
+
+def test_the_cli_grants_credit_only_for_a_taker(tmp_path, capsys):
+    import app
+
+    args = ["--db", str(tmp_path / "d.sqlite3"), "consent"]
+    assert app.main([*args, "grant-credit", "--by", "x"]) == 2
+    assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "penny",
+                     "--minor"]) == 2  # fmt: skip
+    assert "parent or guardian" in capsys.readouterr().err
+    assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "jo",
+                     "--minor"]) == 0  # fmt: skip
+    assert app.main([*args, "grant-keeping", "--by", "x"]) == 2

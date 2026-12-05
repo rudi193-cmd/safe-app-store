@@ -100,12 +100,16 @@ def gather(conn: sqlite3.Connection, *, consent_store: Path | str) -> list[dict]
 
     out = []
     for row in rows:
+        credited = consent_mod.may_credit(consent_store, row["taker_id"])
         out.append({
             "claim_id": row["id"],
             "assertion": row["assertion"],
             "quoted": quoted(conn, row["id"]),
             "narrator": row["narrator_id"],
-            "taker": row["taker_id"],
+            # A taker is named only on their own credit grant (a parent's,
+            # for a student under age); otherwise the role, never the name.
+            "taker": row["taker_id"] if credited else consent_mod.TAKER_ROLE,
+            "taker_credited": credited,
             "ruled_by": row["ruled_by"],
             "ruled_at": row["ruled_at"],
             "confidence": row["confidence"],
@@ -142,12 +146,18 @@ def _note_export(conn: sqlite3.Connection, consent_store, records: list[dict]) -
     an export that never happened.
     """
     counts: dict[str, int] = {}
+    credits: dict[str, int] = {}
     for rec in records:
         if "_note" in rec:
             continue
         counts[rec["narrator"]] = counts.get(rec["narrator"], 0) + 1
+        if rec["taker_credited"]:
+            credits[rec["taker"]] = credits.get(rec["taker"], 0) + 1
     for narrator, n in sorted(counts.items()):
         consent_mod.note_disclosure(consent_store, narrator, "exported", f"{n} claim(s)")
+    # A credited taker can read where their name went, as a narrator can.
+    for taker, n in sorted(credits.items()):
+        consent_mod.note_disclosure(consent_store, taker, "credited", f"{n} claim(s)")
 
 
 def to_json(conn: sqlite3.Connection, *, consent_store: Path | str, path: Path | str) -> Path:
@@ -174,6 +184,8 @@ def to_markdown(conn: sqlite3.Connection, *, consent_store: Path | str, path: Pa
             f"— **{rec['narrator']}**"
             + (f", {rec['occurred_at']}" if rec["occurred_at"] else "")
             + (f", {rec['place']}" if rec["place"] else ""),
+            "",
+            f"Interviewed by {rec['taker']}",
             "",
             f"Confidence: `{rec['confidence']}` · witnessed by `{rec['ruled_by']}` "
             f"· source type: `{rec['source_type']}`",

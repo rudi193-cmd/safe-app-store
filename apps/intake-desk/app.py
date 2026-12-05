@@ -48,8 +48,12 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--name", default="riggs")
 
     c = sub.add_parser("consent", help="grant or revoke (operator only — never the app)")
-    c.add_argument("action", choices=["grant-keeping", "grant-publication", "revoke"])
-    c.add_argument("--narrator", required=True)
+    c.add_argument("action", choices=["grant-keeping", "grant-publication", "revoke",
+                                      "grant-credit", "revoke-credit"])
+    c.add_argument("--narrator", help="whose account (keeping, publication, revoke)")
+    c.add_argument("--taker", help="who took it (credit): named on export only on this grant")
+    c.add_argument("--minor", action="store_true",
+                   help="the taker is under age: --by is their parent or guardian")
     c.add_argument("--by", required=True)
 
     f = sub.add_parser("file", help="file a verbatim statement")
@@ -119,6 +123,23 @@ def main(argv: list[str] | None = None) -> int:
         print(interviewer.load(args.name).brief())
         return 0
     if args.cmd == "consent":
+        if args.action.endswith("-credit"):
+            if not args.taker:
+                print(f"refused: {args.action} names --taker", file=sys.stderr)
+                return 2
+            try:
+                if args.action == "grant-credit":
+                    consent_mod.grant_credit(store, args.taker, args.by, minor=args.minor)
+                else:
+                    consent_mod.revoke_credit(store, args.taker, args.by)
+            except ValueError as e:
+                print(f"refused: {e}", file=sys.stderr)
+                return 2
+            print(f"{args.action}: {args.taker}")
+            return 0
+        if not args.narrator:
+            print(f"refused: {args.action} names --narrator", file=sys.stderr)
+            return 2
         if args.action == "grant-keeping":
             consent_mod.grant_keeping(store, args.narrator, args.by)
         elif args.action == "grant-publication":

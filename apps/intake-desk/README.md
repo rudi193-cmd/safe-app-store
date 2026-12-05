@@ -87,13 +87,14 @@ deliberate act, not an automatic refresh.
 ## Consent
 
 Bound to [`libs/subject-consent`](../../libs/subject-consent/) — the axis built
-for a subject who is *not* the operator, which is every interview. Two scopes,
-and granting one never implies the other:
+for a subject who is *not* the operator, which is every interview. Three scopes,
+and granting one never implies another:
 
-| Scope | Means | Required for |
-|---|---|---|
-| `local_only` | may be kept on this device | filing a statement |
-| `testimony_publication` | may leave, **attributed** | export |
+| Scope | Whose | Means | Required for |
+|---|---|---|---|
+| `local_only` | the narrator's | may be kept on this device | filing a statement |
+| `testimony_publication` | the narrator's | may leave, **attributed** | export |
+| `taker_credit` | the taker's | the taker may be named with it | the taker's name in an export |
 
 `testimony_publication` is deliberately not `kb_promotion`: that scope is
 de-identified structure crossing into a shared index, and an oral-history desk
@@ -104,6 +105,17 @@ refuses the whole export and names the count — never the values, because
 naming who withheld consent is itself a disclosure. Withheld claims never
 export. Every export appends to the disclosure chain a narrator or their family
 can read.
+
+**The taker is a subject too.** A historical society's interviews are often
+taken by school volunteers, and a student's name is theirs to give, not the
+desk's. An export names the taker only on a `taker_credit` grant; without
+one it says *a volunteer interviewer*, in the JSON and the markdown alike,
+and the taker's id never leaves. For a minor the grant is a parent's or
+guardian's: `--minor` refuses a grant the taker gives themselves, and the
+chain keeps who gave it. A credited export appends to the taker's own
+disclosure chain (`credited`), as it does to the narrator's. The export
+still fails closed only on the narrators' grants: a missing credit
+changes a name to a role, it never stops the record leaving.
 
 ## The interviewer is injected
 
@@ -134,6 +146,7 @@ python app.py docket --claim <id> --relation contradicts --source-kind vault --s
 python app.py rule --claim <id> --by wrench --confidence conflicting
 python app.py queue
 python app.py consent grant-publication --narrator slappy --by operator
+python app.py consent grant-credit --taker penny --minor --by "parent: jo penny"
 python app.py export --format markdown --out testimony.md
 ```
 
