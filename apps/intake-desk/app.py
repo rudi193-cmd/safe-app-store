@@ -109,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
     an.add_argument("--save", help="write the current heads to this path")
 
     e = sub.add_parser("export", help="egress — fails closed")
-    e.add_argument("--format", choices=["json", "markdown"], default="json")
+    e.add_argument("--format", choices=["json", "markdown", "folders"], default="json")
     e.add_argument("--out", required=True)
 
     args = p.parse_args(argv)
@@ -230,7 +230,8 @@ def main(argv: list[str] | None = None) -> int:
                     print("\nHold these outside the box. A chain whose writer can also rewrite")
                     print("its anchor vouches for nothing against that writer.")
         elif args.cmd == "export":
-            fn = export.to_json if args.format == "json" else export.to_markdown
+            fn = {"json": export.to_json, "markdown": export.to_markdown,
+                  "folders": export.to_folders}[args.format]
             print(fn(conn, consent_store=store, path=args.out))
     except (desk.DeskError, export.ExportRefused, interviewer.InterviewerError,
             router.RouterError, desk_db.VaultTampered, ChainTamperError) as exc:

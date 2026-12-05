@@ -18,11 +18,16 @@ Four rules (spec §9):
 from __future__ import annotations
 
 import json
+import shutil
 import sqlite3
 from pathlib import Path
 
 import consent as consent_mod
 from desk import quoted
+
+
+#: what marks a folder an earlier to_folders wrote, so the next may replace it
+MARK = ".intake-desk-export"
 
 
 class ExportRefused(Exception):
@@ -168,6 +173,31 @@ def to_json(conn: sqlite3.Connection, *, consent_store: Path | str, path: Path |
     return dest
 
 
+def _claim_lines(rec: dict) -> list[str]:
+    """One claim as markdown: its assertion, the quote, the narrator, who
+    took and who witnessed it, and its docket."""
+    lines = [
+        f"## {rec['assertion']}",
+        "",
+        f"> {rec['quoted']}",
+        "",
+        f"— **{rec['narrator']}**"
+        + (f", {rec['occurred_at']}" if rec["occurred_at"] else "")
+        + (f", {rec['place']}" if rec["place"] else ""),
+        "",
+        f"Interviewed by {rec['taker']}",
+        "",
+        f"Confidence: `{rec['confidence']}` · witnessed by `{rec['ruled_by']}` "
+        f"· source type: `{rec['source_type']}`",
+        "",
+    ]
+    for d in rec["docket"]:
+        lines.append(f"- *{d['relation']}* ({d['source_kind']}): {d['source_ref'] or ''}")
+    if rec["docket"]:
+        lines.append("")
+    return lines
+
+
 def to_markdown(conn: sqlite3.Connection, *, consent_store: Path | str, path: Path | str) -> Path:
     """Readable, cited. A format that strips provenance is a different product."""
     records = gather(conn, consent_store=consent_store)
@@ -176,26 +206,42 @@ def to_markdown(conn: sqlite3.Connection, *, consent_store: Path | str, path: Pa
         if "_note" in rec:
             lines += [f"> {rec['_note']}", ""]
             continue
-        lines += [
-            f"## {rec['assertion']}",
-            "",
-            f"> {rec['quoted']}",
-            "",
-            f"— **{rec['narrator']}**"
-            + (f", {rec['occurred_at']}" if rec["occurred_at"] else "")
-            + (f", {rec['place']}" if rec["place"] else ""),
-            "",
-            f"Interviewed by {rec['taker']}",
-            "",
-            f"Confidence: `{rec['confidence']}` · witnessed by `{rec['ruled_by']}` "
-            f"· source type: `{rec['source_type']}`",
-            "",
-        ]
-        for d in rec["docket"]:
-            lines.append(f"- *{d['relation']}* ({d['source_kind']}): {d['source_ref'] or ''}")
-        if rec["docket"]:
-            lines.append("")
+        lines += _claim_lines(rec)
     dest = Path(path)
     dest.write_text("\n".join(lines), encoding="utf-8")
+    _note_export(conn, consent_store, records)
+    return dest
+
+
+def to_folders(conn: sqlite3.Connection, *, consent_store: Path | str, path: Path | str) -> Path:
+    """One file a claim, in a folder a narrator: PATH/NARRATOR/CLAIM.md.
+
+    For a reader's box that lets each file in by its own grants (osier's
+    `bring --as narrators`, consent-register's `lets_out`): there, a claim
+    that names someone who hasn't had their say is held back on its own,
+    where one testimony.md would let it in with the rest or hold the rest
+    with it. Fails closed as every export does, before anything is written;
+    written whole beside PATH and swapped in, so a claim withheld since the
+    last export, and a narrator with nothing left to show, are gone from it.
+    """
+    dest = Path(path)
+    if dest.exists() and not (dest / MARK).is_file():
+        raise ExportRefused(f"{dest} is there and isn't an export of this desk's; "
+                            "nothing was written")
+    records = gather(conn, consent_store=consent_store)
+    new = dest.with_name(dest.name + ".new")
+    shutil.rmtree(new, ignore_errors=True)
+    new.mkdir(parents=True)
+    (new / MARK).write_text("written by the Intake Desk's export; replaced whole by the next\n")
+    for rec in records:
+        if "_note" in rec:
+            continue  # a count of the withheld is the desk's, not a narrator's file
+        folder = new / rec["narrator"]
+        folder.mkdir(exist_ok=True)
+        (folder / f"{rec['claim_id']}.md").write_text(
+            "\n".join(_claim_lines(rec)), encoding="utf-8"
+        )
+    shutil.rmtree(dest, ignore_errors=True)
+    new.rename(dest)
     _note_export(conn, consent_store, records)
     return dest

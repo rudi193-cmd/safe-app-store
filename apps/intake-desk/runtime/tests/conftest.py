@@ -1,12 +1,15 @@
 """A desk's session made up here (no real narrator in it), run through the
 Intake Desk's own code: two narrators' accounts filed under their keeping
-grants, claims ruled by a witness, one published and one withheld, and the
-desk's fail-closed markdown export; then a reader's install laid from it by
-osier's runtime. OSIER names osier's git (house_check sets it)."""
+grants, claims ruled by a witness, some published and one withheld, and the
+desk's fail-closed folders export, a file a claim; then a reader's install
+laid by osier's runtime, the export brought in as narrators' words, and each
+narrator's grant sealed in the box. OSIER names osier's git (house_check
+sets it)."""
 
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +35,9 @@ import export  # noqa: E402
 
 SLAPPY = "We pushed it four miles to the campground. Somebody always stops."
 COLONEL = "The Harmon Ridge run was 1999, and the ferry was late both ways."
+DOTTIE = "Dottie said the clutch was gone before the rally."
+#: where a narrator's claims are in a reader's box
+FOLDER = "brought-in/markdown-narrators/testimony/{}"
 
 
 def run(*argv, cwd=None) -> subprocess.CompletedProcess:
@@ -70,13 +76,17 @@ def session(tmp_path):
     late = claim(
         conn, store, "the-colonel", COLONEL, (36, 63), "The ferry was late both ways."
     )
-    for cid in (push, year, late):
+    clutch = claim(
+        conn, store, "slappy", DOTTIE, (0, 49), "Dottie said the clutch was gone."
+    )
+    for cid in (push, year, late, clutch):
         desk.publish(conn, claim_id=cid)
     desk.withhold(conn, claim_id=late, reason="the colonel asked")
     out = tmp_path / "out"
     out.mkdir()
-    export.to_markdown(conn, consent_store=store, path=out / "testimony.md")
-    return {"conn": conn, "store": store, "out": out, "push": push, "year": year}
+    export.to_folders(conn, consent_store=store, path=out / "testimony")
+    return {"conn": conn, "store": store, "out": out, "push": push, "year": year,
+            "clutch": clutch}  # fmt: skip
 
 
 @pytest.fixture
@@ -89,8 +99,26 @@ def reader(tmp_path, session):
     assert got.returncode == 0, got.stderr
     box = tmp_path / "boxes" / "lee"
     box.parent.mkdir()
-    got = rt("start", "--box", box, "--key", tmp_path / "lee.key", "--archive",
-             session["out"], "--policy", pol, "--registrar", key)  # fmt: skip
+    got = rt("start", "--box", box, "--key", tmp_path / "lee.key", "--policy", pol,
+             "--registrar", key)  # fmt: skip
     assert got.returncode == 0, got.stderr
+    said = got.stdout
+    got = rt("bring", "--box", box, "--reader", "markdown", "--as", "narrators",
+             "--from", session["out"] / "testimony")  # fmt: skip
+    assert got.returncode == 42 and "no standing grant" in got.stdout, got.stdout
+    for who in ("slappy", "the-colonel"):  # the reader seals what the desk's say was
+        seal(box, "grant", "--narrator", who, "--files", FOLDER.format(who),
+             "--may", "named", "--held-by", "The Desk")  # fmt: skip
+    refreshed = rt("refresh", "--box", box)
     return {**session, "tmp": tmp_path, "box": box, "pol": pol, "key": key,
-            "out_said": got.stdout}  # fmt: skip
+            "out_said": said, "refreshed": refreshed}  # fmt: skip
+
+
+def seal(box: Path, *argv) -> None:
+    """A consent-register proposal, sealed by the box's own key (the test's)."""
+    got = run(addons.WILLOW / "adapters/stdlib/consent-register/consent_register.py",
+              *argv, "--box", box)  # fmt: skip
+    assert got.returncode == 42, got.stderr
+    subj = re.search(r"proposal:\S+", got.stdout)[0]
+    got = run(addons.WILLOW / "kernel.py", "seal", "--box", box, subj)
+    assert got.returncode == 0, got.stderr

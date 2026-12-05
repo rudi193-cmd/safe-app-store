@@ -229,3 +229,57 @@ def test_the_cli_grants_credit_only_for_a_taker(tmp_path, capsys):
     assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "jo",
                      "--minor"]) == 0  # fmt: skip
     assert app.main([*args, "grant-keeping", "--by", "x"]) == 2
+
+
+# ── folders: one file a claim, for a box that checks each ────────────────────
+
+def test_folders_writes_a_file_a_claim_in_its_narrator_s_folder(vault, tmp_path):
+    conn, store, _ = vault
+    cid = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    files = sorted(p.relative_to(out).as_posix() for p in out.rglob("*.md"))
+    assert files == [f"{NARRATOR}/{cid}.md"]
+    text = (out / NARRATOR / f"{cid}.md").read_text()
+    assert BODY[0:41] in text and f"— **{NARRATOR}**" in text and "witnessed by" in text
+    from subject_consent import read_disclosures
+
+    assert "exported" in [d["action"] for d in read_disclosures(store, NARRATOR)]
+
+
+def test_folders_is_replaced_whole_so_a_withheld_claim_leaves_it(vault, tmp_path):
+    conn, store, _ = vault
+    keep = _ready_claim(conn, store)
+    gone = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    assert (out / NARRATOR / f"{gone}.md").exists()
+    desk.withhold(conn, claim_id=gone, reason="asked to")
+    export.to_folders(conn, consent_store=store, path=out)
+    assert [p.name for p in (out / NARRATOR).iterdir()] == [f"{keep}.md"]
+    assert not out.with_name("testimony.new").exists()
+
+
+def test_folders_never_replaces_a_folder_it_didnt_write(vault, tmp_path):
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    theirs = tmp_path / "photos"
+    theirs.mkdir()
+    (theirs / "gran.jpg").write_bytes(b"x")
+    with pytest.raises(export.ExportRefused, match="isn't an export of this desk's"):
+        export.to_folders(conn, consent_store=store, path=theirs)
+    assert (theirs / "gran.jpg").read_bytes() == b"x"
+
+
+def test_folders_fails_closed_and_leaves_the_last_export(vault, tmp_path):
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    before = sorted(p.name for p in out.rglob("*"))
+    consent_mod.grant_keeping(store, OTHER, granted_by="operator")
+    _ready_claim(conn, store, narrator=OTHER)  # keeping only, no publication
+    with pytest.raises(export.ExportRefused, match="no verified publication grant"):
+        export.to_folders(conn, consent_store=store, path=out)
+    assert sorted(p.name for p in out.rglob("*")) == before

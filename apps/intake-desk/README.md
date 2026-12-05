@@ -106,6 +106,15 @@ naming who withheld consent is itself a disclosure. Withheld claims never
 export. Every export appends to the disclosure chain a narrator or their family
 can read.
 
+**People a claim names.** The desk checks the narrators of what it exports,
+and the narrators a claim's docket cites; someone a narrator only mentions
+("Dottie said the clutch was gone") has no grant here. They have their say
+where the testimony is read: `export --format folders` writes a file a claim
+in a folder a narrator, and a reader's box (the [runtime](runtime/)) lets
+each in only when everyone it names has had theirs, in Willow's
+consent-register, holding that one claim back and not the narrator's rest.
+The desk stays free of Willow; the register is one record for every house.
+
 **The taker is a subject too.** A historical society's interviews are often
 taken by school volunteers, and a student's name is theirs to give, not the
 desk's. An export names the taker only on a `taker_credit` grant; without
@@ -148,6 +157,7 @@ python app.py queue
 python app.py consent grant-publication --narrator slappy --by operator
 python app.py consent grant-credit --taker penny --minor --by "parent: jo penny"
 python app.py export --format markdown --out testimony.md
+python app.py export --format folders --out testimony   # a file a claim, for a reader's box
 ```
 
 ```bash
