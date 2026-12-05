@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **A story waits on the people it names** (2026-12-05): on osier
-  e970632, each person an elder's answer names holds it back until their
+  d023d23 (Willow main 8d5de2a), each person an elder's answer names holds it back until their
   own grant, their sealed death, or the keeper's sealed word that it
   isn't about them. The runtime's tests take a story about cousin Tobias
   from held back to asked, by his own grant.
