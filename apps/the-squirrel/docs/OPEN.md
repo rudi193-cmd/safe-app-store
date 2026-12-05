@@ -70,7 +70,8 @@ software.
   open: someone the tree doesn't have, or a name it doesn't hold ("my
   brother" is listed only by the keeper, `known --in` a narrator's
   folder), holds nothing beyond the grandparent's grant; and who may hear
-  it beyond named or unnamed isn't kept.
+  it is kept only for machines (`--not-to cloud` or `assistants`): a
+  circle of people (the family, not the public) isn't.
 
 ## Living people
 

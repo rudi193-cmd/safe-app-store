@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **An elder's words kept from machines** (2026-12-05): on osier d357c76,
+  a grant may say `--not-to cloud` or `--not-to assistants`, the elder's
+  own or that of anyone their story names; `suggest` asks no model that
+  would be given those words, and the Provider never serves them.
 - **The tree lists who a story may be about** (2026-12-05): `@squirrel:
   export known` (gated as an export, so Jeles is denied it) writes every
   person in the tree with the other names they go by, as Willow's
