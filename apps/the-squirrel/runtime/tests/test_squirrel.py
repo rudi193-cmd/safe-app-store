@@ -199,7 +199,7 @@ def test_the_tree_lists_the_family_and_a_story_waits_on_whoever_it_names(keeper)
     gran = keeper["tmp"] / "stories" / "gran"
     gran.mkdir(parents=True)
     (gran / "2026-12-05-summers.md").write_text(
-        "# Where did you go in summer?\n\nWe went to see Hazel every summer.\n"
+        "# Where did you go in summer?\n\nWe went to see Hazel and Juniper every summer.\n"
     )
     box, folder = keeper["box"], "brought-in/markdown-narrators/gran"
 
@@ -222,17 +222,20 @@ def test_the_tree_lists_the_family_and_a_story_waits_on_whoever_it_names(keeper)
     got = run("-c", LIST, env=env, cwd=APP)
     assert got.returncode == 0, got.stderr
     (family,) = (keeper["tmp"] / "out").glob("squirrel_known_*.txt")
-    assert "Hazel Acorn; Hazel" in family.read_text()
+    # Hazel was born in 1902, past the line; Juniper in 1926, no death kept
+    assert "Hazel Acorn; Hazel; born 1902" in family.read_text()
+    assert "Juniper Acorn; Juniper\n" in family.read_text()
     got = run(consent, "known", "--box", box, "--from", family, "--said-by", "the tree")
     assert got.returncode == 42, got.stderr
     sealed(got.stdout)  # the keeper's own seal, each listing
     got = run(OSIER / "runtime.py", "refresh", "--box", box)
-    assert "it names Hazel Acorn, who hasn't had their say" in got.stdout
+    assert "it names Juniper Acorn, who hasn't had their say" in got.stdout
+    assert "Hazel Acorn" not in got.stdout, "born 110 years back: she has died"
     doc = ask(keeper, "went to see Hazel every summer")
     assert not any("every summer" in s["text"] for s in doc.get("served", []))
 
-    got = run(consent, "died", "--box", box, "--person", "Hazel Acorn", "--on",
-              "1988-01-01", "--said-by", "the tree")  # fmt: skip
+    got = run(consent, "died", "--box", box, "--person", "Juniper Acorn", "--on",
+              "2025-01-01", "--said-by", "the tree")  # fmt: skip
     sealed(got.stdout)
     assert run(OSIER / "runtime.py", "refresh", "--box", box).returncode == 0
     doc = ask(keeper, "went to see Hazel every summer")

@@ -41,6 +41,28 @@ def test_one_line_a_name_and_two_people_of_one_name_are_one():
     assert got == ["Joseph Hale; Bud; Joseph; Joe", "Juniper"]
 
 
+def test_born_past_the_line_and_not_marked_living_ends_the_line():
+    got = known.lines([
+        {"full_name": "Nell Hale", "birth_date": "about 1880"},
+        {"full_name": "May Hale", "birth_date": "1950"},
+        {"full_name": "Ida Hale", "birth_date": "1900", "living": "yes"},
+        {"full_name": "Tom Hale", "birth_date": "1915"},
+        {"full_name": "Tom Hale", "birth_date": "1990"},
+        {"full_name": "Ann Hale", "birth_date": "1910"},
+        {"full_name": "ann hale", "birth_date": "1912"},
+    ], this_year=2026)
+    assert got == [
+        "Ann Hale; Ann; born 1912",  # both past the line: the later year
+        "Ida Hale; Ida",  # the keeper's mark wins
+        "May Hale; May",  # a living person's year stays home
+        "Nell Hale; Nell; born 1880",
+        "Tom Hale; Tom",  # one of the two is living
+    ]
+    assert known.lines([{"full_name": "Wren", "birth_date": "1916"}], 2026) == [
+        "Wren; born 1916"
+    ]
+
+
 def test_the_journal_command_lists_the_whole_tree(conn, tmp_path, monkeypatch):
     monkeypatch.setenv("SQUIRREL_EXPORT_DIR", str(tmp_path))
     persons_db.add_person(conn, full_name='Joseph "Bud" Hale')
@@ -49,7 +71,8 @@ def test_the_journal_command_lists_the_whole_tree(conn, tmp_path, monkeypatch):
     (out,) = tmp_path.glob("squirrel_known_*.txt")
     assert "people listed" in said and "--from" in said and str(out) in said
     rows = [ln for ln in out.read_text().splitlines() if not ln.startswith("#")]
-    assert "Hazel Acorn; Hazel" in rows and "Joseph Hale; Bud; Joseph" in rows
+    # the demo's Hazel was born in 1902: past the line, so her year goes
+    assert "Hazel Acorn; Hazel; born 1902" in rows and "Joseph Hale; Bud; Joseph" in rows
     assert len(rows) == len(persons_db.search_persons(conn, ""))
 
 

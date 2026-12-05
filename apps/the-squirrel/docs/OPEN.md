@@ -86,6 +86,10 @@ software.
   from it, holds none of it either.
 - **The 110-year line is the owner's** (2026-12-05): a person born 110
   or more years back is taken to have died, with no record of it needed.
+  It lets an elder's story out too: `export known` ends such a person's
+  line `born YEAR` (never a living person's year, and for two of one name
+  only when both are past it), and once the keeper seals the listing, a
+  story naming them comes in at `refresh` with no death sealed.
 - **What is still open.** The journal leaves as written: it is free text,
   and a line typed about a living cousin goes with it. Whether a person
   with no dates whose child died long ago should still count as living
