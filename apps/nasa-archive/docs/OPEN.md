@@ -417,7 +417,11 @@ it. Each is a question for the owner, and most for the members as well.
   - dates allowed to be uncertain ("about 1998");
   - one list of names, so a rider's scene name is the same person across
     rallies, with a mark for those who have died (Names Given Not Chosen,
-    Grief Makes Space);
+    Grief Makes Space). Since 2026-12-05 the base's `people` roster shows
+    `died DATE` for anyone whose death a member sealed (consent-register's
+    `died`: who, the day, who said so), and their lines open with it; a
+    scene name and a given name are still two rows until nicknames joins
+    them;
   - one plain record form a stranger can read (Dublin Core is the usual
     one).
 
