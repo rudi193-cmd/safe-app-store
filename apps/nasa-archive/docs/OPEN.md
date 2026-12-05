@@ -89,10 +89,12 @@ correct, through its own corrections (claim, seal), not by a quiet edit.
   nickname finds the name; nothing is published by it. Showing a nickname
   beside a person's own name is a publication, and goes out only by that
   person's grant (consent-register); no example here names a real member.
-  The archive's files alone tie no nickname to a name. Still open: a
-  nickname of several words can't be a words-list line, which holds one
-  word a side, so it is named, not kept; and the people add-on doesn't yet
-  seat a person by a quoted nickname.
+  The archive's files alone tie no nickname to a name. Since 2026-12-05
+  the people add-on seats a name written with a quoted nickname, and the
+  nickname, as two people, so a narrator's story naming either waits on
+  them; that they are one person is the words list's, or the keeper's
+  listing (`known`). Still open: a nickname of several words can't be a
+  words-list line, which holds one word a side, so it is named, not kept.
 - **Two Willow ideas the members would need**, not built: witness (a second
   member's seal beside yours) and grant (a member allowed to ask part of
   your box).
@@ -316,11 +318,11 @@ became osier's, made general, so the Squirrel runs on it too. Begun
   built on in December (web-pages `--data`, place-names, nicknames, the
   people add-on's credits, memoir's own pace, consent-register's grants
   and deaths) is on Willow's main and osier's. Since then osier.pin.json
-  pins osier 0e712fa on its branch `ccr-868f3d8b-y05ity`, and that osier
-  pins Willow c20db9fd on Willow's branch of the same name: the keeper's
+  pins osier 992b17c on its branch `ccr-868f3d8b-y05ity`, and that osier
+  pins Willow 5d3aecc8 on Willow's branch of the same name: the keeper's
   listing of names (`known`), a grant that keeps words from machines
-  (`--not-to`) and the narrator's say on models in an interview, none on
-  either main yet. Willow squash-merges, so when it merges osier's
+  (`--not-to`), the narrator's say on models in an interview and a quoted
+  nickname seated by people, none on either main yet. Willow squash-merges, so when it merges osier's
   `willow_pin.py follow` moves its pin, and this pin moves by hand after
   `house_check.py` passes.
 - **One folder, never several.** `start` lays the box over its pile alone;
