@@ -141,7 +141,11 @@ is kept and shown once the member seals the narrator's death
 withdrawal goes from the box at the next `refresh`. A story names other
 riders, and each holds it back until they have had their say: their own
 grant (`--as subject`), their sealed death, or the member's sealed word
-that the story isn't about them (`not-about`).
+that the story isn't about them (`not-about`). A rider who will have
+their words read by members but never handed to a model says so in
+their grant: `--not-to cloud` (Riggs may still draft on this machine) or
+`--not-to assistants` (no model at all, and not an assistant through the
+Provider).
 
 ## Riggs interviews
 
