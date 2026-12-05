@@ -17,8 +17,10 @@ A person born LIVING_YEARS (110) or more years back, whom the keeper hasn't
 marked living, has died by the tree's rule; their line ends `born YEAR`, so
 a story naming them is let out once the keeper seals the listing, with no
 death record. No other birth year is written: a living person's stays home,
-as every export keeps it. A line of two people gets one only when both are
-past the line."""
+as every export keeps it. A person the tree records a death year for, whom
+the keeper hasn't marked living, ends `died YEAR`: sealed, a story naming
+them is let out too. A line of two people gets either only when both have
+it."""
 from __future__ import annotations
 
 import re
@@ -54,23 +56,32 @@ def born_long_ago(p: dict, this_year: int) -> str | None:
     return m.group(1) if int(m.group(1)) <= this_year - LIVING_YEARS else None
 
 
+def died_in(p: dict) -> str | None:
+    """The year the tree says a person died, unless the keeper marked them
+    living; else None."""
+    m = YEAR.search(p.get("death_date") or "")
+    return m.group(1) if m and p.get("living") != "yes" else None
+
+
 def lines(persons: list[dict], this_year: int | None = None) -> list[str]:
     """The listing's lines, one per name, in the tree's name order."""
     this_year = this_year or datetime.now().year
-    by: dict[str, tuple[str, list[str], list]] = {}
+    by: dict[str, tuple[str, list[str], list, list]] = {}
     for p in persons:
         name, also = names(p.get("full_name") or "")
         if not name:
             continue
-        shown, had, years = by.setdefault(who(name), (name, [], []))
+        shown, had, years, deaths = by.setdefault(who(name), (name, [], [], []))
         years.append(born_long_ago(p, this_year))
+        deaths.append(died_in(p))
         for a in also:
             if who(a) != who(shown) and who(a) not in {who(h) for h in had}:
                 had.append(a)
     out = []
-    for n, also, years in sorted(by.values(), key=lambda v: who(v[0])):
+    for n, also, years, deaths in sorted(by.values(), key=lambda v: who(v[0])):
         born = [f"born {max(years)}"] if all(years) else []
-        out.append("; ".join([n, *also, *born]))
+        died = [f"died {max(deaths)}"] if all(deaths) else []
+        out.append("; ".join([n, *also, *born, *died]))
     return out
 
 

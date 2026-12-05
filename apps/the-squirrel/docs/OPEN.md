@@ -89,7 +89,10 @@ software.
   It lets an elder's story out too: `export known` ends such a person's
   line `born YEAR` (never a living person's year, and for two of one name
   only when both are past it), and once the keeper seals the listing, a
-  story naming them comes in at `refresh` with no death sealed.
+  story naming them comes in at `refresh` with no death sealed. A death the
+  tree records with a year ends the line `died YEAR` the same way; a death
+  known only by a burial or a place, with no year, still waits on the
+  keeper's own `died`.
 - **What is still open.** The journal leaves as written: it is free text,
   and a line typed about a living cousin goes with it. Whether a person
   with no dates whose child died long ago should still count as living

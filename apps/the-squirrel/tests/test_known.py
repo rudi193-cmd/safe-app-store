@@ -63,6 +63,22 @@ def test_born_past_the_line_and_not_marked_living_ends_the_line():
     ]
 
 
+def test_a_death_the_tree_records_ends_the_line_unless_marked_living():
+    got = known.lines([
+        {"full_name": "Joseph Hale", "birth_date": "1925", "death_date": "about 1998"},
+        {"full_name": "Ida Hale", "death_date": "2001", "living": "yes"},
+        {"full_name": "Tom Hale", "death_date": "1990"},
+        {"full_name": "Tom Hale"},
+        {"full_name": "Wren", "burial_place": "Old Grove"},
+    ], this_year=2026)
+    assert got == [
+        "Ida Hale; Ida",  # the keeper's mark wins
+        "Joseph Hale; Joseph; died 1998",  # born 1925: that year stays home
+        "Tom Hale; Tom",  # one of the two has no death
+        "Wren",  # a burial with no year: the keeper seals that death
+    ]
+
+
 def test_the_journal_command_lists_the_whole_tree(conn, tmp_path, monkeypatch):
     monkeypatch.setenv("SQUIRREL_EXPORT_DIR", str(tmp_path))
     persons_db.add_person(conn, full_name='Joseph "Bud" Hale')
@@ -72,7 +88,7 @@ def test_the_journal_command_lists_the_whole_tree(conn, tmp_path, monkeypatch):
     assert "people listed" in said and "--from" in said and str(out) in said
     rows = [ln for ln in out.read_text().splitlines() if not ln.startswith("#")]
     # the demo's Hazel was born in 1902: past the line, so her year goes
-    assert "Hazel Acorn; Hazel; born 1902" in rows and "Joseph Hale; Bud; Joseph" in rows
+    assert "Hazel Acorn; Hazel; born 1902; died 1988" in rows and "Joseph Hale; Bud; Joseph" in rows
     assert len(rows) == len(persons_db.search_persons(conn, ""))
 
 
