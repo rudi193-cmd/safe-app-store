@@ -89,6 +89,14 @@ DATE --said-by WHO`). A withdrawal (`--may none`) goes from the box at the
 next `refresh`. Nothing held back is in the box, so neither `ask`, Jeles,
 the Provider nor a shared answer can carry it.
 
+**A story about a cousin is the cousin's too.** Each person an elder's
+answer names (as Willow's people add-on finds them) holds it back, `it
+names Tobias, who hasn't had their say`, until Tobias gives his own grant
+(`grant --narrator Tobias --files FOLDER --may named --as subject`), his
+death is sealed (`died`), or the keeper seals that the story isn't about
+him (`not-about --person Tobias --files FILE --said-by WHO`): another
+Tobias, the dog. Each is sealed by the keeper, then `refresh`.
+
 ## The check
 
     WILLOW=~/github/Willow python $OSIER/house_check.py runtime

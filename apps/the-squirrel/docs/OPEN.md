@@ -62,9 +62,12 @@ software.
   come into the keeper's box only by their grant (osier's `bring --as
   narrators`), a grant can wait until after their death (`--after death`,
   shown once the keeper seals the death), and a withdrawal reaches the box
-  at `refresh`. What is still open: a grandparent's story about a living
-  cousin is not only the grandparent's, and nothing asks the cousin; and
-  who may hear it beyond named or unnamed isn't kept.
+  at `refresh`. A grandparent's story about a cousin waits on the
+  cousin too: their own grant, their sealed death, or the keeper's sealed
+  word it isn't about them. What is still open: a name the people add-on
+  doesn't find (a nickname, "my brother") holds nothing, so only the
+  grandparent's grant guards it; and who may hear it beyond named or
+  unnamed isn't kept.
 
 ## Living people
 

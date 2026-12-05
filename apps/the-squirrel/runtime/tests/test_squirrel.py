@@ -142,3 +142,40 @@ def test_an_elder_s_words_come_in_only_by_their_grant_and_after_their_death(keep
     assert got.returncode == 0, got.stdout + got.stderr
     doc = ask(keeper, "farm sold creek flooded")
     assert any("creek flooded" in s["text"] for s in doc.get("served", [])), doc
+
+
+def test_a_story_naming_a_cousin_waits_on_the_cousin_s_say(keeper):
+    from conftest import addons
+
+    kernel = addons.WILLOW / "kernel.py"
+    consent = addons.WILLOW / "adapters/stdlib/consent-register/consent_register.py"
+    gran = keeper["tmp"] / "stories" / "gran"
+    gran.mkdir(parents=True)
+    (gran / "2026-12-05-the-well.md").write_text(
+        "# Who dug the well?\n\nTobias said he dug the well by the orchard. "
+        "Everyone thanked Tobias.\n"
+    )
+    box, folder = keeper["box"], "brought-in/markdown-narrators/gran"
+
+    def sealed(*argv):
+        got = run(consent, *argv, "--box", box)
+        assert got.returncode == 42, got.stderr
+        subj = re.search(r"proposal:\S+", got.stdout)[0]
+        assert run(kernel, "seal", "--box", box, subj).returncode == 0
+
+    run(OSIER / "runtime.py", "bring", "--box", box, "--reader", "markdown",
+        "--as", "narrators", "--from", gran)  # fmt: skip
+    sealed("grant", "--narrator", "Gran Acorn", "--files", folder, "--may", "named",
+           "--held-by", "The Acorns")  # fmt: skip
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert "it names Tobias, who hasn't had their say" in got.stdout
+    doc = ask(keeper, "dug the well by the orchard")
+    assert not any("orchard" in s["text"] for s in doc.get("served", []))
+
+    # a living cousin says yes for himself, by name
+    sealed("grant", "--narrator", "Tobias", "--files", folder, "--may", "named",
+           "--held-by", "The Acorns", "--as", "subject")  # fmt: skip
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert got.returncode == 0, got.stdout + got.stderr
+    doc = ask(keeper, "dug the well by the orchard")
+    assert any("orchard" in s["text"] for s in doc.get("served", [])), doc

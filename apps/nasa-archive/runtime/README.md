@@ -138,7 +138,10 @@ markdown`), then:
 People die wherever an archive keeps their words: a grant `--after death`
 is kept and shown once the member seals the narrator's death
 (`consent_register.py died --person Sam --on DATE --said-by WHO`). A
-withdrawal goes from the box at the next `refresh`.
+withdrawal goes from the box at the next `refresh`. A story names other
+riders, and each holds it back until they have had their say: their own
+grant (`--as subject`), their sealed death, or the member's sealed word
+that the story isn't about them (`not-about`).
 
 ## Riggs interviews
 

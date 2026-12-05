@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **A story waits on the people it names** (2026-12-05): on osier
+  e970632, each person an elder's answer names holds it back until their
+  own grant, their sealed death, or the keeper's sealed word that it
+  isn't about them. The runtime's tests take a story about cousin Tobias
+  from held back to asked, by his own grant.
 - **An elder's words come in only by their grant** (2026-12-05): on osier
   dcc482d, a narrator's answers come into the keeper's box only through
   `bring --as narrators`, and only what their consent-register grant lets
