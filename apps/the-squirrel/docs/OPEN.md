@@ -84,12 +84,13 @@ software.
   GEDCOM, and their sources, events, media and stash rows left out, unless
   the keeper asks `with living`. So a keeper's box, and any answer shared
   from it, holds none of it either.
+- **The 110-year line is the owner's** (2026-12-05): a person born 110
+  or more years back is taken to have died, with no record of it needed.
 - **What is still open.** The journal leaves as written: it is free text,
-  and a line typed about a living cousin goes with it. Whether the
-  110-year line is the family's (some use 100), whether a person with no
-  dates whose child died long ago should still count as living (the rule
-  doesn't look at relatives), and whether the living's names should leave
-  too (some trees write "Living Acorn") are the owner's.
+  and a line typed about a living cousin goes with it. Whether a person
+  with no dates whose child died long ago should still count as living
+  (the rule doesn't look at relatives), and whether the living's names
+  should leave too (some trees write "Living Acorn") are the owner's.
 
 ## Sharing with family
 
