@@ -79,6 +79,9 @@ def test_riggs_asks_a_follow_up_to_nasa_s_first_question(member, server):
     folder.mkdir()
     got = rt("interview", "ask", "--box", box, "--to", folder)
     assert "question 1 of 13: What was your first scooter" in got.stdout, got.stderr
+    # the narrator says a model on this machine may draft their follow-ups
+    got = rt("interview", "models", "--box", box, "--to", folder, "--may", "local")
+    assert got.returncode == 0, got.stderr
     got = rt("interview", "answer", "--box", box, "--to", folder, "--text", SAID,
              "--local", server["url"])  # fmt: skip
     assert got.returncode == 0, got.stdout + got.stderr

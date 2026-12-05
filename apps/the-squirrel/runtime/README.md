@@ -69,7 +69,11 @@ from the kept index (`python $OSIER/bench.py run --box BOX "question"`).
 process, then one on this machine, and the cloud only when the keeper names
 it for a question and the registrar let it in with a reason. Every reply
 waits for the keeper's seal, and Jeles's follow-up question goes in an
-elder's list only by the keeper's `keep`.
+elder's list only by the keeper's `keep`. Jeles drafts no follow-up until
+the elder has said which models may (`interview models --to
+~/stories/gran --may none|local|any`, kept in their folder); until then
+memoir's own list goes on, and what their grant keeps from machines holds
+too.
 
 **An elder's words come in only by their grant.** memoir keeps their
 answers in their own folder; the box reads them only through `bring
