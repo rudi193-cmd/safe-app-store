@@ -97,6 +97,11 @@ def main(argv: list[str] | None = None) -> int:
     pub = sub.add_parser("publish", help="mark a ruled claim as permitted to leave")
     pub.add_argument("--claim", required=True)
 
+    co = sub.add_parser("correct", help="the narrator's own correction, beside the claim")
+    co.add_argument("--claim", required=True)
+    co.add_argument("--by", required=True, help="the narrator: a correction is theirs alone")
+    co.add_argument("--text", required=True)
+
     w = sub.add_parser("withhold", help="stop the export, keep the record")
     w.add_argument("--claim")
     w.add_argument("--narrator")
@@ -193,6 +198,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "publish":
             desk.publish(conn, claim_id=args.claim)
             print("published")
+        elif args.cmd == "correct":
+            desk.correct(conn, claim_id=args.claim, by=args.by, text=args.text)
+            print("corrected")
         elif args.cmd == "withhold":
             if args.narrator:
                 print(f"withheld {desk.withhold_narrator(conn, narrator_id=args.narrator, reason=args.reason)} claim(s)")

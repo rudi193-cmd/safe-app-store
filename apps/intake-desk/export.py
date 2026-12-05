@@ -121,7 +121,9 @@ def gather(conn: sqlite3.Connection, *, consent_store: Path | str) -> list[dict]
             "source_type": row["source_type"],
             "occurred_at": row["occurred_at"],
             "place": row["place"],
-            "corrections": json.loads(row["corrections"]),
+            # the narrator's own corrections, never why a claim was withheld
+            "corrections": [c for c in json.loads(row["corrections"])
+                            if c.get("action") == "corrected"],
             # Rule 1 — the scope travels with the data, read from the
             # statement's stored consent_ref rather than re-derived, so the
             # exported block is the record rather than a restatement of it.
@@ -191,6 +193,11 @@ def _claim_lines(rec: dict) -> list[str]:
         f"· source type: `{rec['source_type']}`",
         "",
     ]
+    fixes = [c for c in rec["corrections"] if c.get("action") == "corrected"]
+    for c in fixes:
+        lines.append(f"*Corrected by the narrator, {c['at'][:10]}:* {c['text']}")
+    if fixes:
+        lines.append("")
     for d in rec["docket"]:
         lines.append(f"- *{d['relation']}* ({d['source_kind']}): {d['source_ref'] or ''}")
     if rec["docket"]:

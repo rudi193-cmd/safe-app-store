@@ -283,3 +283,42 @@ def test_folders_fails_closed_and_leaves_the_last_export(vault, tmp_path):
     with pytest.raises(export.ExportRefused, match="no verified publication grant"):
         export.to_folders(conn, consent_store=store, path=out)
     assert sorted(p.name for p in out.rglob("*")) == before
+
+
+# ── corrections: the narrator's own, beside the claim ─────────────────────────
+
+def test_a_narrator_s_correction_stands_beside_the_claim_in_every_export(vault, tmp_path):
+    conn, store, _ = vault
+    cid = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    desk.correct(conn, claim_id=cid, by="Slappy", text="It was five miles, not four.")
+    md = export.to_markdown(conn, consent_store=store, path=tmp_path / "o.md").read_text()
+    assert BODY[0:41] in md, "what was said stays as it was said"
+    assert "*Corrected by the narrator, " in md and "It was five miles, not four." in md
+    rec = json.loads(export.to_json(conn, consent_store=store,
+                                    path=tmp_path / "o.json").read_text())[0]  # fmt: skip
+    assert [c["text"] for c in rec["corrections"]] == ["It was five miles, not four."]
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "t")
+    assert "five miles" in (out / NARRATOR / f"{cid}.md").read_text()
+
+
+def test_a_correction_is_the_narrator_s_alone_and_says_something(vault):
+    conn, store, _ = vault
+    cid = _ready_claim(conn, store)
+    with pytest.raises(desk.DeskError, match="goes on the docket"):
+        desk.correct(conn, claim_id=cid, by=WITNESS, text="It was five.")
+    with pytest.raises(desk.DeskError, match="says what is right"):
+        desk.correct(conn, claim_id=cid, by=NARRATOR, text="  ")
+    with pytest.raises(desk.DeskError, match="no such claim"):
+        desk.correct(conn, claim_id="nope", by=NARRATOR, text="x")
+
+
+def test_why_a_claim_was_withheld_never_leaves(vault, tmp_path):
+    conn, store, _ = vault
+    keep = _ready_claim(conn, store)
+    gone = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    desk.withhold(conn, claim_id=gone, reason="her sister asked, privately")
+    desk.correct(conn, claim_id=keep, by=NARRATOR, text="Five miles.")
+    js = export.to_json(conn, consent_store=store, path=tmp_path / "o.json").read_text()
+    assert "privately" not in js and "Five miles." in js

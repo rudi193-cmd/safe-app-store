@@ -106,6 +106,14 @@ naming who withheld consent is itself a disclosure. Withheld claims never
 export. Every export appends to the disclosure chain a narrator or their family
 can read.
 
+**A narrator puts their account right.** A statement is write-once: what
+was said stays as it was said. A narrator who later says *it was five
+miles, not four* files a correction (`correct --claim ID --by NARRATOR
+--text ...`), dated and added to the claim's log, and every export shows
+it beside the quote. It is theirs alone (the GDPR's right to rectification,
+Art. 16): anyone else's account of the same thing is evidence, for the
+docket. Why a claim was withheld stays in the log and never leaves.
+
 **People a claim names.** The desk checks the narrators of what it exports,
 and the narrators a claim's docket cites; someone a narrator only mentions
 ("Dottie said the clutch was gone") has no grant here. They have their say
@@ -153,6 +161,7 @@ python app.py claim --statement <id> --span 0:41 --assertion "They pushed the bi
 python app.py route --all
 python app.py docket --claim <id> --relation contradicts --source-kind vault --source-ref claim:other
 python app.py rule --claim <id> --by wrench --confidence conflicting
+python app.py correct --claim <id> --by slappy --text "It was five miles, not four."
 python app.py queue
 python app.py consent grant-publication --narrator slappy --by operator
 python app.py consent grant-credit --taker penny --minor --by "parent: jo penny"
