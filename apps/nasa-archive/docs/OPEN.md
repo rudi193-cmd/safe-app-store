@@ -325,9 +325,12 @@ became osier's, made general, so the Squirrel runs on it too. Begun
   nickname seated by people, none on either main yet. Willow squash-merges, so when it merges osier's
   `willow_pin.py follow` moves its pin, and this pin moves by hand after
   `house_check.py` passes.
-- **One folder, never several.** `start` lays the box over its pile alone;
-  the story and the code read where they are (`--from`) wait on Willow's
-  `folder` reading a box with sources (Willow issue #383).
+- **One folder, never several.** `start` lays the box over its pile alone.
+  What it waited on is done: Willow's add-ons no longer crash on a box
+  that reads its files where they are kept (`--from`; Willow issue #383,
+  closed 2026-12-05). Whether `start` should read the story and the code
+  in place beside the mirror is now osier's to build, and the owner's to
+  want.
 - **The map's points are withheld.** privacy's scrub reads a point as a
   location, the map's or a member's home alike, so `run place-names --at`
   says where a place is as "withheld: location". Whether the archive's
