@@ -44,6 +44,23 @@ def cmd_export_all(conn, args: list) -> str:
     return result_block("export all", f"✓ exported\n{lines}\n`{out}`")
 
 
+def cmd_export_known(conn, args: list) -> str:
+    # The tree's names leave here, for the keeper's consent-register: who
+    # an elder's story may be about. Gated as an export, so Jeles is denied.
+    import known
+    import db.persons as persons_db
+
+    _gate.authorized("export")
+    stamp = datetime.now().strftime("%Y%m%d")
+    export_dir = Path(os.environ.get("SQUIRREL_EXPORT_DIR", Path.home() / "Desktop"))
+    export_dir.mkdir(parents=True, exist_ok=True)
+    out = export_dir / f"squirrel_known_{stamp}.txt"
+    n = known.write(persons_db.search_persons(conn, ""), out, stamp)
+    return result_block("export known", f"✓ {n} people listed\n`{out}`\n"
+                        "Give it to the box's consent-register, then seal each listing:\n"
+                        f"`consent_register.py known --box BOX --from {out} --said-by \"the tree\"`")
+
+
 def cmd_import_gedcom(conn, args: list) -> str:
     if not args:
         return result_block("import gedcom", "Usage: `@squirrel: import gedcom /path/to/file.ged`")

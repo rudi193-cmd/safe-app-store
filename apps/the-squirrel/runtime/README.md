@@ -97,6 +97,19 @@ death is sealed (`died`), or the keeper seals that the story isn't about
 him (`not-about --person Tobias --files FILE --said-by WHO`): another
 Tobias, the dog. Each is sealed by the keeper, then `refresh`.
 
+**The tree says who the family is.** A story says "we went to see Hazel",
+or "Bud", not always the way the people add-on finds a name. The journal's
+`@squirrel: export known` writes everyone in the tree, one a line, with the
+other names each goes by (their given name, and a nickname written in
+quotes in the tree: `Joseph "Bud" Hale`). The keeper hands it to the box:
+
+    python $WILLOW/adapters/stdlib/consent-register/consent_register.py known --box ~/acorns/box \
+        --from ~/Desktop/squirrel_known_20261205.txt --said-by "the tree"
+
+and seals each listing. From the next `refresh`, a story mentioning any of
+those names waits on that person's say, as above. Given again later, the
+file proposes only who is new or changed.
+
 ## The check
 
     WILLOW=~/github/Willow python $OSIER/house_check.py runtime

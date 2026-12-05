@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **The tree lists who a story may be about** (2026-12-05): `@squirrel:
+  export known` (gated as an export, so Jeles is denied it) writes every
+  person in the tree with the other names they go by, as Willow's
+  consent-register `known --from` reads them; sealed by the keeper, a
+  story mentioning any of them waits on that person's say. On osier
+  7f6e9aa. The runtime's tests take a story about Hazel from in the box,
+  to held back by the tree's listing, to let in by her sealed death.
 - **A story waits on the people it names** (2026-12-05): on osier
   d023d23 (Willow main 8d5de2a), each person an elder's answer names holds it back until their
   own grant, their sealed death, or the keeper's sealed word that it

@@ -64,10 +64,13 @@ software.
   shown once the keeper seals the death), and a withdrawal reaches the box
   at `refresh`. A grandparent's story about a cousin waits on the
   cousin too: their own grant, their sealed death, or the keeper's sealed
-  word it isn't about them. What is still open: a name the people add-on
-  doesn't find (a nickname, "my brother") holds nothing, so only the
-  grandparent's grant guards it; and who may hear it beyond named or
-  unnamed isn't kept.
+  word it isn't about them. The tree lists the family (`export known`,
+  given names and quoted nicknames too), so a story naming anyone in it
+  waits, whether the people add-on finds the name or not. What is still
+  open: someone the tree doesn't have, or a name it doesn't hold ("my
+  brother" is listed only by the keeper, `known --in` a narrator's
+  folder), holds nothing beyond the grandparent's grant; and who may hear
+  it beyond named or unnamed isn't kept.
 
 ## Living people
 
