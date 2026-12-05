@@ -71,6 +71,32 @@ it for a question and the registrar let it in with a reason. Every reply
 waits for the keeper's seal, and Jeles's follow-up question goes in an
 elder's list only by the keeper's `keep`.
 
+**An elder's words come in only by their grant.** memoir keeps their
+answers in their own folder; the box reads them only through `bring
+--reader markdown --as narrators`, and osier lets in only the files a
+standing grant in consent-register lets out. Until then each is named,
+held back, with the grant that lets it in:
+
+    python $WILLOW/adapters/stdlib/consent-register/consent_register.py grant --box ~/acorns/box \
+        --narrator "Gran Acorn" --files brought-in/markdown-narrators/gran --may named \
+        --held-by "The Acorns" [--after death]
+    python $WILLOW/kernel.py seal --box ~/acorns/box proposal:…     # the keeper's own seal
+    python $OSIER/runtime.py refresh --box ~/acorns/box
+
+"Not while I'm alive" is `--after death`: kept, and shown once the keeper
+seals her death (`consent_register.py died --person "Gran Acorn" --on
+DATE --said-by WHO`). A withdrawal (`--may none`) goes from the box at the
+next `refresh`. Nothing held back is in the box, so neither `ask`, Jeles,
+the Provider nor a shared answer can carry it.
+
+**A story about a cousin is the cousin's too.** Each person an elder's
+answer names (as Willow's people add-on finds them) holds it back, `it
+names Tobias, who hasn't had their say`, until Tobias gives his own grant
+(`grant --narrator Tobias --files FOLDER --may named --as subject`), his
+death is sealed (`died`), or the keeper seals that the story isn't about
+him (`not-about --person Tobias --files FILE --said-by WHO`): another
+Tobias, the dog. Each is sealed by the keeper, then `refresh`.
+
 ## The check
 
     WILLOW=~/github/Willow python $OSIER/house_check.py runtime
@@ -80,7 +106,8 @@ policy, ruff, and these tests (they need the Squirrel's own requirements).
 
 ## Not yet
 
-- **Living people** are not marked, so a box withholds a living cousin's
-  dates only as far as privacy's scrub does (it hides contact details and
-  numbers, not names or dates). See [../docs/OPEN.md](../docs/OPEN.md).
+- **Living people** stay home by the export: a living cousin comes into
+  the box as a name in the tree and nothing more (export_all's docstring
+  has the rule). What they say in the journal goes as written. See
+  [../docs/OPEN.md](../docs/OPEN.md).
 - **Photos** are paths in `media`; the files aren't copied into the export.

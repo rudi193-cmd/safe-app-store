@@ -75,3 +75,107 @@ def test_the_questions_are_memoir_s_and_every_reason_is_a_sentence():
         r"^[0-9a-f]{40}$",
         json.loads((RUNTIME / "osier.pin.json").read_text())["commit"],
     )
+
+
+def test_a_living_cousin_is_named_and_nothing_more(keeper):
+    mirror = keeper["box"].with_name("keeper-files") / "squirrel"
+    tree = (mirror / "tree" / "tree.ged.txt").read_text()
+    (juniper,) = [ln for ln in tree.split("\n\n") if ln.startswith("Juniper Acorn")]
+    assert "born" not in juniper and "1926" not in tree
+    assert "1926" not in (mirror / "tables" / "persons.jsonl.txt").read_text()
+    doc = ask(keeper, "Juniper Acorn born 1926")
+    assert not any("1926" in s["text"] for s in doc["served"]), doc
+
+
+def test_an_elder_s_words_come_in_only_by_their_grant_and_after_their_death(keeper):
+    from conftest import addons
+
+    kernel = addons.WILLOW / "kernel.py"
+    consent = (
+        addons.WILLOW
+        / "adapters"
+        / "stdlib"
+        / "consent-register"
+        / "consent_register.py"
+    )
+    gran = keeper["tmp"] / "stories" / "gran"
+    gran.mkdir(parents=True)
+    (gran / "2026-12-05-the-farm.md").write_text(
+        "# What happened to the farm?\n\nThe farm was sold in 1931, the year the creek flooded.\n"
+    )
+    box = keeper["box"]
+    got = run(OSIER / "runtime.py", "bring", "--box", box, "--reader", "markdown",
+              "--as", "narrators", "--from", gran)  # fmt: skip
+    assert got.returncode == 42, got.stderr
+    assert (
+        "held back  brought-in/markdown-narrators/gran: no standing grant" in got.stdout
+    )
+    doc = ask(keeper, "farm sold creek flooded")
+    assert not any("creek flooded" in s["text"] for s in doc.get("served", []))
+
+    # "not while I'm alive": kept, and shown only once her death is sealed
+    got = run(consent, "grant", "--box", box, "--narrator", "Gran Acorn", "--files",
+              "brought-in/markdown-narrators/gran", "--may", "named",
+              "--held-by", "The Acorns", "--after", "death")  # fmt: skip
+    assert (
+        run(
+            kernel, "seal", "--box", box, re.search(r"proposal:\S+", got.stdout)[0]
+        ).returncode
+        == 0
+    )
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert "Gran Acorn's grant waits on their death" in got.stdout
+    assert not any(
+        "creek flooded" in s["text"]
+        for s in ask(keeper, "farm sold creek flooded").get("served", [])
+    )
+
+    got = run(consent, "died", "--box", box, "--person", "Gran Acorn", "--on", "2026-12-04",
+              "--said-by", "the keeper")  # fmt: skip
+    assert (
+        run(
+            kernel, "seal", "--box", box, re.search(r"proposal:\S+", got.stdout)[0]
+        ).returncode
+        == 0
+    )
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert got.returncode == 0, got.stdout + got.stderr
+    doc = ask(keeper, "farm sold creek flooded")
+    assert any("creek flooded" in s["text"] for s in doc.get("served", [])), doc
+
+
+def test_a_story_naming_a_cousin_waits_on_the_cousin_s_say(keeper):
+    from conftest import addons
+
+    kernel = addons.WILLOW / "kernel.py"
+    consent = addons.WILLOW / "adapters/stdlib/consent-register/consent_register.py"
+    gran = keeper["tmp"] / "stories" / "gran"
+    gran.mkdir(parents=True)
+    (gran / "2026-12-05-the-well.md").write_text(
+        "# Who dug the well?\n\nTobias said he dug the well by the orchard. "
+        "Everyone thanked Tobias.\n"
+    )
+    box, folder = keeper["box"], "brought-in/markdown-narrators/gran"
+
+    def sealed(*argv):
+        got = run(consent, *argv, "--box", box)
+        assert got.returncode == 42, got.stderr
+        subj = re.search(r"proposal:\S+", got.stdout)[0]
+        assert run(kernel, "seal", "--box", box, subj).returncode == 0
+
+    run(OSIER / "runtime.py", "bring", "--box", box, "--reader", "markdown",
+        "--as", "narrators", "--from", gran)  # fmt: skip
+    sealed("grant", "--narrator", "Gran Acorn", "--files", folder, "--may", "named",
+           "--held-by", "The Acorns")  # fmt: skip
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert "it names Tobias, who hasn't had their say" in got.stdout
+    doc = ask(keeper, "dug the well by the orchard")
+    assert not any("orchard" in s["text"] for s in doc.get("served", []))
+
+    # a living cousin says yes for himself, by name
+    sealed("grant", "--narrator", "Tobias", "--files", folder, "--may", "named",
+           "--held-by", "The Acorns", "--as", "subject")  # fmt: skip
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert got.returncode == 0, got.stdout + got.stderr
+    doc = ask(keeper, "dug the well by the orchard")
+    assert any("orchard" in s["text"] for s in doc.get("served", [])), doc

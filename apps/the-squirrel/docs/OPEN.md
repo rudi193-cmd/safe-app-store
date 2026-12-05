@@ -58,18 +58,34 @@ software.
   theirs) and the interviewer built for NASA (one follow-up at a time,
   kept only by the person's say) are the pieces; a family's question list
   isn't written.
-- **Their consent, and its terms.** A grandparent's story about a living
-  cousin is not only the grandparent's. Willow's consent-register keeps
-  that someone agreed; who may hear it, and whether it waits until after a
-  death, isn't kept anywhere yet.
+- **Their consent, and its terms.** Since 2026-12-05 an elder's words
+  come into the keeper's box only by their grant (osier's `bring --as
+  narrators`), a grant can wait until after their death (`--after death`,
+  shown once the keeper seals the death), and a withdrawal reaches the box
+  at `refresh`. A grandparent's story about a cousin waits on the
+  cousin too: their own grant, their sealed death, or the keeper's sealed
+  word it isn't about them. What is still open: a name the people add-on
+  doesn't find (a nickname, "my brother") holds nothing, so only the
+  grandparent's grant guards it; and who may hear it beyond named or
+  unnamed isn't kept.
 
 ## Living people
 
-- **No one is marked living.** The usual rule when a tree is shared is to
-  withhold living people's details; the Squirrel has no such mark, so an
-  export carries a living cousin's birth date and place as fully as a
-  great-grandparent's. A `living` mark (or a rule from the dates), and an
-  export that withholds them unless asked, is open.
+- **Marked, and kept home** (2026-12-05). A person is treated as living
+  by the keeper's mark (`@squirrel: edit person ID living yes|no|clear`),
+  or, unmarked, when the tree holds no death or burial and no birth year
+  110 or more years back; with no dates at all, living, the cautious side.
+  Both exports keep a living person's name and place in the tree and
+  nothing else: no dates, places, bio or memorial, `RESN privacy` in the
+  GEDCOM, and their sources, events, media and stash rows left out, unless
+  the keeper asks `with living`. So a keeper's box, and any answer shared
+  from it, holds none of it either.
+- **What is still open.** The journal leaves as written: it is free text,
+  and a line typed about a living cousin goes with it. Whether the
+  110-year line is the family's (some use 100), whether a person with no
+  dates whose child died long ago should still count as living (the rule
+  doesn't look at relatives), and whether the living's names should leave
+  too (some trees write "Living Acorn") are the owner's.
 
 ## Sharing with family
 

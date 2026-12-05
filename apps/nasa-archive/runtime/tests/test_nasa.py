@@ -93,3 +93,33 @@ def test_the_base_has_a_reason_each_and_no_add_on_twice():
     for part in ("base", "allow"):
         assert all(r.strip().endswith(".") for r in doc[part].values())
     assert not set(doc["base"]) & set(doc["allow"])
+
+
+def test_the_roster_marks_a_death_a_member_sealed_and_no_other(member):
+    import re
+
+    got = rt("run", "--box", member["box"], "people")
+    wren = next(ln for ln in got.stdout.splitlines() if "Wren Halloway" in ln)
+    assert "died" not in wren
+    consent = (
+        addons.WILLOW
+        / "adapters"
+        / "stdlib"
+        / "consent-register"
+        / "consent_register.py"
+    )
+    got = run(consent, "died", "--box", member["box"], "--person", "Wren Halloway",
+              "--on", "2025-06-01", "--said-by", "the Larkfield club")  # fmt: skip
+    assert got.returncode == 42, got.stderr
+    subj = re.search(r"proposal:[0-9a-f]{64}", got.stdout)[0]
+    assert (
+        run(
+            addons.WILLOW / "kernel.py", "seal", "--box", member["box"], subj
+        ).returncode
+        == 0
+    )
+    got = rt("run", "--box", member["box"], "people")
+    wren = next(ln for ln in got.stdout.splitlines() if "Wren Halloway" in ln)
+    assert wren.endswith(", died 2025-06-01"), got.stdout
+    got = rt("run", "--box", member["box"], "people", "wren halloway")
+    assert got.stdout.splitlines()[0].endswith("died, as the Larkfield club said")

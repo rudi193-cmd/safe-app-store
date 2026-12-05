@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- **A story waits on the people it names** (2026-12-05): on osier
+  d023d23 (Willow main 8d5de2a), each person an elder's answer names holds it back until their
+  own grant, their sealed death, or the keeper's sealed word that it
+  isn't about them. The runtime's tests take a story about cousin Tobias
+  from held back to asked, by his own grant.
+- **An elder's words come in only by their grant** (2026-12-05): on osier
+  dcc482d, a narrator's answers come into the keeper's box only through
+  `bring --as narrators`, and only what their consent-register grant lets
+  out; a grant can wait until after their death, which the keeper seals,
+  and a withdrawal reaches the box at `refresh`. The runtime's tests take
+  Gran Acorn's answer from held back, to waiting on her death, to asked.
+- **Living people stay home** (2026-12-05): a `living` mark on a person
+  (`edit person ID living yes|no|clear`), and unmarked, a rule from the
+  dates (no death or burial, born under 110 years ago, or no dates at all).
+  `export gedcom` and `export all` keep a living person's name and place in
+  the tree and leave out their dates, places, bio, memorial, sources,
+  events, media and stash; the GEDCOM says `RESN privacy`. `with living`
+  (`--with-living`) takes everything. The journal still leaves as written.
 - **`export all`** (2026-12-02): everything the Squirrel keeps, as plain
   files: the GEDCOM, every family table as JSON Lines (the stash with its
   confidence, sources, events, media), and the journal. Gated as an export,

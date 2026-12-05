@@ -395,10 +395,12 @@ it. Each is a question for the owner, and most for the members as well.
     for the community's material, which isn't one person's to license.
     What the archive's own content is licensed under, and by whom, is
     open.
-  - *The stories.* consent-register keeps that a narrator agreed, not to
-    what. Libraries use a one-page deed of gift: who may hear it, whether
-    it waits (until a date, or after their death), and what their family
-    may ask of it later. A plain one for NASA's narrators isn't written.
+  - *The stories.* consent-register keeps what a narrator agreed to:
+    kept, shown, shown with their name, until a date, or only after their
+    death (since 2026-12-05, a death the member seals), and their words
+    come into a member's box only by it. Libraries also use a one-page deed
+    of gift: who may hear it, and what their family may ask of it later. A
+    plain one for NASA's narrators isn't written.
 - **A copy that needs none of this software.** Fifty years from now
   Python, Willow and this runtime may all be gone. The archive itself
   should be plain files with a plain readme anyone can open, kept in at
@@ -415,7 +417,11 @@ it. Each is a question for the owner, and most for the members as well.
   - dates allowed to be uncertain ("about 1998");
   - one list of names, so a rider's scene name is the same person across
     rallies, with a mark for those who have died (Names Given Not Chosen,
-    Grief Makes Space);
+    Grief Makes Space). Since 2026-12-05 the base's `people` roster shows
+    `died DATE` for anyone whose death a member sealed (consent-register's
+    `died`: who, the day, who said so), and their lines open with it; a
+    scene name and a given name are still two rows until nicknames joins
+    them;
   - one plain record form a stranger can read (Dublin Core is the usual
     one).
 
