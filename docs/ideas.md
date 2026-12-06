@@ -198,6 +198,28 @@ who stays covered. The archives have the same split waiting: a death or a
 living person's details held back, against a reader who needs to know a
 recording exists at all.
 
+**What's in flight elsewhere, and what it means here** (checked
+2026-12-06 by merging this branch with Willow's open #425, #432, #433 and
+#435 in a scratch tree):
+
+- #432 makes every reader's mirror fit the kernel (a long line wrapped, a
+  big file in parts) and tests it at shrunk limits. `turns` failed that
+  test; it now writes through the same `write_parts`, and with that every
+  add-on this work added passes its own tests and the contract on the
+  merged tree. Its pdf fixes (ligatures, form values) help the NASA JSC
+  and typed-transcript PDFs.
+- #425 refuses a seal key kept in a folder the box reads. The houses keep
+  every key outside, and narrator-review's card now says so.
+- #433 and #435 scrub what leaves the machine (a cloud model's chat, a
+  share package). Neither catches what the Seward tapes hold: a street
+  address and a seven-digit phone number read aloud ("1418 North Columbia
+  Avenue", "643-2271") pass `privacy` untouched, as its card says of
+  addresses. An address and local-phone rule, for transcripts before
+  anything leaves, is the gap.
+- osier's `bring-holds-up` (a lock and atomic writes for what `bring` keeps
+  beside the box) has no pull request yet; it would keep a narrator's
+  folder whole when two `refresh` runs meet.
+
 ## HR personnel records
 
 Sean's idea. Records about other people, kept because the law or the
