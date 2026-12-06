@@ -16,6 +16,7 @@
   "fuzzy-dates": "Dates a rally by its month or season when no day is written, never guessing a day.",
   "gather": "Brings the archive's JSON into one folder, the photo list and the site's search index left out.",
   "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a question doesn't wait on reading the archive; start and ask use it.",
+  "interview-prep": "Drafts a narrator's questions from the letters, photos and flyers a member drops in, asked only once the member seals the list.",
   "json-paths": "Turns each rally record into dotted lines a passage each, so a question finds the rally, not the file.",
   "kept-clash": "Two members' answers that disagree, both kept side by side, neither overwritten.",
   "memoir": "Asks a narrator a question at a time and keeps their answers in their own folder: the oral history.",

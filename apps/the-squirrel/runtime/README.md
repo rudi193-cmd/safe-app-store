@@ -75,6 +75,17 @@ the elder has said which models may (`interview models --to
 memoir's own list goes on, and what their grant keeps from machines holds
 too.
 
+**What the keeper drops in becomes an elder's questions on their seal.**
+Start with `--from dropped=FOLDER` and the letters, clippings and photos
+in it are read where they are kept. `run interview-prep draft --narrator
+"Aunt Fern" --to FILE` writes questions from them and the tree (each
+photo, the places and people named most, where dates disagree); the
+keeper cuts what isn't so ("Mother" read as a name), `propose --from
+FILE`, and seals it. `interview ask --questions
+BOX/written/interview-prep/aunt-fern/questions.txt` then adds the new
+questions after the Squirrel's own, once each; a list not sealed is
+refused.
+
 **An elder's words come in only by their grant.** memoir keeps their
 answers in their own folder; the box reads them only through `bring
 --reader markdown --as narrators`, and osier lets in only the files a

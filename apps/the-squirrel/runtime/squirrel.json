@@ -16,6 +16,7 @@
   "format-rot": "Files in formats that may stop opening flagged while they can still be converted: old scans and documents read in fifty years.",
   "fuzzy-dates": "Dates kept with their doubt (about 1880, before 1902), never made into a day nobody wrote.",
   "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a question doesn't wait on reading the tree; start and ask use it.",
+  "interview-prep": "Drafts an elder's questions from the letters, photos and clippings the keeper drops in, asked only once the keeper seals the list.",
   "json-paths": "Each row of the stash, sources, events and media as dotted lines, a passage a record, so a question finds the fragment, not the file.",
   "kept-clash": "Two relatives' answers that disagree, both kept side by side, neither overwritten.",
   "markdown": "The keeper's journal as the text it shows: what was found, and when.",

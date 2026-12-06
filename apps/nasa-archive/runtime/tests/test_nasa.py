@@ -126,3 +126,50 @@ def test_the_roster_marks_a_death_a_member_sealed_and_no_other(member):
     assert wren.endswith(", died 2025-06-01"), got.stdout
     got = rt("run", "--box", member["box"], "people", "wren halloway")
     assert got.stdout.splitlines()[0].endswith("died, as the Larkfield club said")
+
+
+def test_what_a_member_drops_in_becomes_questions_on_their_own_seal(member):
+    """A letter and a photo dropped in, read where they are kept: interview-prep
+    drafts from them, nothing is asked until the member seals the list, and
+    then its new questions join NASA's at the end."""
+    tmp, kernel = member["tmp"], addons.WILLOW / "kernel.py"
+    drop = tmp / "dropped"
+    drop.mkdir()
+    (drop / "letter.md").write_text(
+        "We rode out to Ashby Falls that summer.\nTomas said the clutch went at the bridge.\n"
+    )
+    (drop / "rally-1998.jpg").write_bytes(b"\xff\xd8\xff\xe0\x00\x10JFIF\x00")
+    box = tmp / "boxes" / "kit"
+    got = rt("start", "--box", box, "--key", tmp / "kit.key", "--archive",
+             member["archive"], "--policy", member["pol"], "--registrar",
+             member["key"], "--from", f"dropped={drop}")  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    folder = tmp / "kit-story"
+    folder.mkdir()
+    assert rt("interview", "ask", "--box", box, "--to", folder).returncode == 42
+    nasa = (folder / "questions.txt").read_text()
+
+    got = rt("run", "--box", box, "interview-prep", "propose", "--narrator", "Kit")
+    assert got.returncode == 42, got.stderr
+    subj = next(w for w in got.stdout.split() if w.startswith("proposal:"))
+    written = box / "written" / "interview-prep" / "kit" / "questions.txt"
+    got = rt("interview", "ask", "--box", box, "--to", folder, "--questions", written)
+    assert got.returncode == 2, "not asked before the member's seal"
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+
+    got = rt("interview", "ask", "--box", box, "--to", folder, "--questions", written)
+    assert got.returncode == 42, got.stderr
+    assert "5 added from the sealed list" in got.stdout
+    now = (folder / "questions.txt").read_text()
+    assert now.startswith(nasa.rstrip("\n")), "NASA's own list stays as it was"
+    assert "every: 3 days" in now and now.count("every:") == 1
+    assert "question 1 of 18: What was your first scooter" in got.stdout
+    # what was dropped in, and what the archive names most, its notes' email never
+    assert now.split("# added from the list sealed in kit\n")[1].splitlines() == [
+        "Tell me about this photo, dropped/rally-1998.jpg: who is in it, where, and when?",
+        "What do you remember of Harmon Ridge?",
+        "What do you remember of Larkfield?",
+        "What can you tell me about Tomas?",
+        "What can you tell me about Wren Halloway?",
+    ]
+    assert "@" not in written.read_text()

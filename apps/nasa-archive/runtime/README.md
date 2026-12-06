@@ -177,6 +177,26 @@ as `ask` serves them, and told to ask, never to tell. His question waits;
 lets it go. Nothing Riggs says goes in a list, or a box, but by the
 member's keep.
 
+## What a member drops in
+
+    python $OSIER/runtime.py start --box ~/nasa/box ... --from dropped=~/nasa-drop
+    python $OSIER/runtime.py run --box ~/nasa/box interview-prep draft   --narrator Sam --to ~/sam-draft.txt
+    python $OSIER/runtime.py run --box ~/nasa/box interview-prep propose --narrator Sam --from ~/sam-draft.txt
+    python $OSIER/runtime.py interview ask --box ~/nasa/box --to ~/stories/sam \
+        --questions ~/nasa/box/written/interview-prep/sam/questions.txt
+
+Letters, flyers and photos a member drops in a folder are read where they
+are kept, beside the archive. Willow's `interview-prep` drafts questions
+from both: each photo by name, then the places and people named most (the
+narrator left out), then where two papers give one thing different dates.
+The member edits the draft (`people` takes a capitalised word for a name
+now and then) and seals it with the kernel's own `seal`; nothing is asked
+before. Given to `interview ask`, the sealed list adds its new questions
+at the end of the narrator's, once each; NASA's own stay as they were,
+at the member's pace. A list not sealed, or changed since, is refused.
+place-names finds a place by its shape ("Coldbrook, NE"), so a town
+written alone in a letter may not be asked about.
+
 ## The provider
 
     PROVIDER=~/github/Model-Context-Provider python $OSIER/runtime.py provider --box ~/nasa/box

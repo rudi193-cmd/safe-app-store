@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from conftest import APP, OSIER, RUNTIME, ask, run  # noqa: E402
+from conftest import APP, OSIER, RUNTIME, addons, ask, run  # noqa: E402
 
 
 def test_the_house_is_signed_in_with_jeles_and_the_questions(keeper):
@@ -240,3 +240,57 @@ def test_the_tree_lists_the_family_and_a_story_waits_on_whoever_it_names(keeper)
     assert run(OSIER / "runtime.py", "refresh", "--box", box).returncode == 0
     doc = ask(keeper, "went to see Hazel every summer")
     assert any("every summer" in s["text"] for s in doc.get("served", [])), doc
+
+
+def test_what_the_keeper_drops_in_becomes_an_elder_s_questions_on_their_seal(keeper):
+    """A letter and a photo dropped in beside the export: interview-prep drafts
+    from them and the tree, nothing is asked until the keeper seals the list,
+    and then its new questions join the Squirrel's at the end."""
+    tmp, kernel = keeper["tmp"], addons.WILLOW / "kernel.py"
+    drop = tmp / "dropped"
+    drop.mkdir()
+    (drop / "letter.md").write_text(
+        "Mother wrote from Millbrook, KS in the spring.\nOtis said the well ran dry.\n"
+    )
+    (drop / "wedding.jpg").write_bytes(b"\xff\xd8\xff\xe0\x00\x10JFIF\x00")
+    box = tmp / "boxes" / "elder"
+    got = run(OSIER / "runtime.py", "start", "--box", box, "--key", tmp / "e.key",
+              "--archive", keeper["archive"], "--policy", keeper["pol"], "--registrar",
+              keeper["key"], "--from", f"dropped={drop}")  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    folder = tmp / "elder-story"
+    folder.mkdir()
+    iv = ("interview", "ask", "--box", box, "--to", folder)
+    assert run(OSIER / "runtime.py", *iv).returncode == 42
+    house = (folder / "questions.txt").read_text()
+
+    prep = (OSIER / "runtime.py", "run", "--box", box, "interview-prep")
+    draft = tmp / "draft.txt"
+    got = run(*prep, "draft", "--narrator", "Aunt Fern", "--to", draft)
+    assert got.returncode == 0, got.stderr
+    # the keeper cuts what isn't a person, and seals their own list
+    text = draft.read_text()
+    cut = "# from: squirrel/tree/tree.ged.txt:1\nWhat can you tell me about Mother?\n\n"
+    assert text.count(cut) == 1, text
+    draft.write_text(text.replace(cut, ""))
+    got = run(*prep, "propose", "--narrator", "Aunt Fern", "--from", draft)
+    assert got.returncode == 42, got.stderr
+    subj = next(w for w in got.stdout.split() if w.startswith("proposal:"))
+    written = box / "written" / "interview-prep" / "aunt-fern" / "questions.txt"
+    got = run(OSIER / "runtime.py", *iv, "--questions", written)
+    assert got.returncode == 2, "not asked before the keeper's seal"
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+
+    got = run(OSIER / "runtime.py", *iv, "--questions", written)
+    assert got.returncode == 42, got.stderr
+    assert "4 added from the sealed list" in got.stdout
+    assert written.read_text() == draft.read_text(), "what they sealed, word for word"
+    now = (folder / "questions.txt").read_text()
+    assert now.startswith(house.rstrip("\n")), "the Squirrel's own list stays as it was"
+    assert now.count("every:") == 1
+    assert now.split("# added from the list sealed in aunt-fern\n")[1].splitlines() == [
+        "Tell me about this photo, dropped/wedding.jpg: who is in it, where, and when?",
+        "What do you remember of Millbrook?",
+        "What can you tell me about Hazel?",
+        "What can you tell me about Otis?",
+    ]
