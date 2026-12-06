@@ -188,14 +188,41 @@ def test_a_taker_without_credit_is_named_by_role_never_by_name(vault, tmp_path):
     assert TAKER not in js
 
 
+def test_a_minors_credit_ends_the_day_they_come_of_age(vault, tmp_path):
+    from datetime import date
+
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    today = date(2026, 12, 6)
+    for kw, says in (
+        ({}, "give --of-age"),
+        ({"of_age": "someday"}, "is a date"),
+        ({"of_age": "2026-12-06"}, "they are of age"),
+    ):
+        with pytest.raises(ValueError, match=says):
+            consent_mod.grant_credit(store, TAKER, "parent:jo", minor=True,
+                                     today=today, **kw)
+    with pytest.raises(ValueError, match="for a minor"):
+        consent_mod.grant_credit(store, TAKER, TAKER, of_age="2029-05-01")
+    consent_mod.grant_credit(store, TAKER, "parent:jo", minor=True,
+                             of_age="2029-05-01", today=today)
+    assert consent_mod.may_credit(store, TAKER, today=date(2029, 4, 30))
+    assert not consent_mod.may_credit(store, TAKER, today=date(2029, 5, 1))
+    # of age, their own word names them again; nothing carries over
+    consent_mod.grant_credit(store, TAKER, TAKER)
+    assert consent_mod.may_credit(store, TAKER, today=date(2029, 5, 1))
+
+
 def test_a_minors_credit_is_a_parents_and_names_them_once_given(vault, tmp_path):
     conn, store, _ = vault
     _ready_claim(conn, store)
     consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
     with pytest.raises(ValueError, match="parent or guardian"):
-        consent_mod.grant_credit(store, TAKER, TAKER, minor=True)
+        consent_mod.grant_credit(store, TAKER, TAKER, minor=True, of_age="2099-01-01")
     assert not consent_mod.may_credit(store, TAKER)
-    consent_mod.grant_credit(store, TAKER, "parent:jo penny", minor=True)
+    consent_mod.grant_credit(store, TAKER, "parent:jo penny", minor=True,
+                             of_age="2099-01-01")
     from subject_consent import read_disclosures
 
     rec = export.gather(conn, consent_store=store)[0]
@@ -227,7 +254,10 @@ def test_the_cli_grants_credit_only_for_a_taker(tmp_path, capsys):
                      "--minor"]) == 2  # fmt: skip
     assert "parent or guardian" in capsys.readouterr().err
     assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "jo",
-                     "--minor"]) == 0  # fmt: skip
+                     "--minor"]) == 2  # fmt: skip
+    assert "--of-age" in capsys.readouterr().err
+    assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "jo",
+                     "--minor", "--of-age", "2099-01-01"]) == 0  # fmt: skip
     assert app.main([*args, "grant-keeping", "--by", "x"]) == 2
 
 

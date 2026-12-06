@@ -56,6 +56,8 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--taker", help="who took it (credit): named on export only on this grant")
     c.add_argument("--minor", action="store_true",
                    help="the taker is under age: --by is their parent or guardian")
+    c.add_argument("--of-age", metavar="DATE",
+                   help="with --minor: the day they come of age, when the parent's grant ends")
     c.add_argument("--by", required=True)
 
     f = sub.add_parser("file", help="file a verbatim statement")
@@ -143,7 +145,8 @@ def main(argv: list[str] | None = None) -> int:
                 return 2
             try:
                 if args.action == "grant-credit":
-                    consent_mod.grant_credit(store, args.taker, args.by, minor=args.minor)
+                    consent_mod.grant_credit(store, args.taker, args.by, minor=args.minor,
+                                             of_age=args.of_age)
                 else:
                     consent_mod.revoke_credit(store, args.taker, args.by)
             except ValueError as e:

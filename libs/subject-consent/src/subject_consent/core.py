@@ -31,7 +31,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Protocol, runtime_checkable
 
@@ -110,10 +110,11 @@ class Consent:
     at: str            # ISO-8601 UTC
     prev_hash: str
     hash: str
+    ends: str | None = None  # the first day a grant no longer stands, if given
 
     def payload(self) -> dict:
         """The signed portion — everything but `hash`."""
-        return {
+        out = {
             "subject_id": self.subject_id,
             "scope": self.scope,
             "status": self.status,
@@ -121,6 +122,9 @@ class Consent:
             "at": self.at,
             "prev_hash": self.prev_hash,
         }
+        if self.ends is not None:
+            out["ends"] = self.ends
+        return out
 
 
 # ── hashing (shared by the consent chain and the disclosure chain) ─────────────
@@ -346,10 +350,18 @@ def _append(backend: Backend, chain: str, payload: dict) -> str:
 
 # ── consent: mutation (operator/CLI primitives — never an MCP tool) ────────────
 
-def grant(store: "Path | str | Backend", subject_id: str, scope: str, granted_by: str) -> Consent:
+def grant(store: "Path | str | Backend", subject_id: str, scope: str, granted_by: str,
+          *, ends: str | None = None) -> Consent:
     """Record a GRANTED transition. Raises on an unknown scope or empty grantor
-    (a grant with no author is not a grant)."""
-    return _transition(store, subject_id, scope, GRANTED, granted_by)
+    (a grant with no author is not a grant).
+
+    ENDS (YYYY-MM-DD), when given, is the first day the grant no longer
+    stands: a parent's or guardian's grant for a minor ends the day the child
+    comes of age, and from then the say is theirs, asked anew. The day is the
+    binding's to give (the age is the law's where they live); the core only
+    keeps it, in the signed row, and `permitted` denies from it on. Written
+    only when given, so a grant without it hashes as it always did."""
+    return _transition(store, subject_id, scope, GRANTED, granted_by, ends=ends)
 
 
 def revoke(store: "Path | str | Backend", subject_id: str, scope: str, revoked_by: str) -> Consent:
@@ -358,7 +370,8 @@ def revoke(store: "Path | str | Backend", subject_id: str, scope: str, revoked_b
     return _transition(store, subject_id, scope, REVOKED, revoked_by)
 
 
-def _transition(store: "Path | str | Backend", subject_id: str, scope: str, status: str, by: str) -> Consent:
+def _transition(store: "Path | str | Backend", subject_id: str, scope: str, status: str, by: str,
+                *, ends: str | None = None) -> Consent:
     if scope not in SCOPES:
         raise SubjectConsentError(f"unknown scope: {scope!r}")
     if status not in _STATUSES:
@@ -374,13 +387,20 @@ def _transition(store: "Path | str | Backend", subject_id: str, scope: str, stat
         "granted_by": by,
         "at": _now(),
     }
+    if ends is not None:
+        try:
+            day = date.fromisoformat(ends)
+        except (TypeError, ValueError):
+            raise SubjectConsentError("ends is a day, YYYY-MM-DD") from None
+        payload["ends"] = day.isoformat()
     h = _append(_as_backend(store), _CONSENT_CHAIN, payload)
     return Consent(hash=h, prev_hash="", **payload)  # prev_hash set inside _append; returned value is informational
 
 
 # ── consent: the gate (read-only, fail-closed) ─────────────────────────────────
 
-def permitted(store: "Path | str | Backend", subject_id: str, scope: str) -> bool:
+def permitted(store: "Path | str | Backend", subject_id: str, scope: str,
+              today: date | None = None) -> bool:
     """True only when the latest transition for (subject_id, scope) is a
     verified GRANTED. Fail-closed on every other path:
 
@@ -388,6 +408,8 @@ def permitted(store: "Path | str | Backend", subject_id: str, scope: str) -> boo
       - unparseable / broken / truncated → False
       - no record for this pair          → False
       - latest is pending or revoked     → False
+      - latest has ended (its `ends` day has come, by TODAY, the UTC date
+        unless given)                    → False
 
     Unknown scope is a programming error, denied but still False. Owner == subject
     is NOT special-cased here; that exemption (if any) belongs to the binding that
@@ -403,7 +425,15 @@ def permitted(store: "Path | str | Backend", subject_id: str, scope: str) -> boo
     for row in rows:
         if row.get("subject_id") == subject_id and row.get("scope") == scope:
             latest = row
-    return bool(latest) and latest.get("status") == GRANTED
+    if not latest or latest.get("status") != GRANTED:
+        return False
+    if "ends" in latest:
+        try:
+            ends = date.fromisoformat(latest["ends"])
+        except (TypeError, ValueError):
+            return False
+        return (today or datetime.now(timezone.utc).date()) < ends
+    return True
 
 
 def verify_consent_chain(store: "Path | str | Backend") -> None:

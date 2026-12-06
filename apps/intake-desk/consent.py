@@ -10,6 +10,7 @@ Absence is not consent. Every path that cannot answer "yes, verified" answers
 """
 from __future__ import annotations
 
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from subject_consent import (  # hard dependency: no consent lib, no desk
@@ -59,18 +60,34 @@ def grant_publication(store: Path | str, narrator_id: str, granted_by: str):
     return grant(store, narrator_id, PUBLICATION, granted_by)
 
 
-def may_credit(store: Path | str, taker_id: str) -> bool:
-    return permitted(store, taker_id, CREDIT)
+def may_credit(store: Path | str, taker_id: str, today: date | None = None) -> bool:
+    return permitted(store, taker_id, CREDIT, today=today)
 
 
 def grant_credit(store: Path | str, taker_id: str, granted_by: str, *,
-                 minor: bool = False):
+                 minor: bool = False, of_age: str | None = None,
+                 today: date | None = None):
     """A taker's say to be named with what they took. For a MINOR it is a
     parent's or guardian's, never their own: refused when GRANTED_BY is the
-    taker. Who granted it stays on the chain."""
-    if minor and granted_by.strip().lower() == taker_id.strip().lower():
+    taker. It stands until OF_AGE, the day they come of age (the law's where
+    they live: 18 in most places, 19 in Nebraska), and then ends, so their
+    name leaves on their own say or not at all. Who granted it stays on the
+    chain."""
+    if not minor:
+        if of_age is not None:
+            raise ValueError("--of-age is for a minor's credit (--minor)")
+        return grant(store, taker_id, CREDIT, granted_by)
+    if granted_by.strip().lower() == taker_id.strip().lower():
         raise ValueError("a minor's credit is granted by a parent or guardian")
-    return grant(store, taker_id, CREDIT, granted_by)
+    if of_age is None:
+        raise ValueError("a minor's credit ends the day they come of age: give --of-age")
+    try:
+        day = date.fromisoformat(of_age)
+    except ValueError:
+        raise ValueError("--of-age is a date, YYYY-MM-DD") from None
+    if day <= (today or datetime.now(timezone.utc).date()):
+        raise ValueError(f"--of-age {of_age}: they are of age; the say is theirs")
+    return grant(store, taker_id, CREDIT, granted_by, ends=day.isoformat())
 
 
 def revoke_credit(store: Path | str, taker_id: str, revoked_by: str) -> None:

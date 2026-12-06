@@ -57,6 +57,8 @@ from subject_consent import grant, permitted, deidentify, record_disclosure
 
 grant(store, subject_id="s1", scope="kb_promotion", granted_by="guardian")
 permitted(store, "s1", "kb_promotion")            # -> True (verified grant)
+grant(store, "s2", "taker_credit", "parent: jo", ends="2029-05-01")
+permitted(store, "s2", "taker_credit")            # -> False from 2029-05-01 on
 deidentify("Alex went home", ["Alex"])            # -> "████ went home" (or raises)
 ```
 
@@ -64,6 +66,15 @@ deidentify("Alex went home", ["Alex"])            # -> "████ went home" 
 hash-chained JSONL plus a sibling anchor file per chain) **or any `Backend`
 instance**. The package does **not** decide who the owner is, judge
 capacity/self-consent, or expose an MCP surface — those belong to the binding.
+
+## A grant that ends (v0.0.3)
+
+`grant(..., ends="YYYY-MM-DD")` keeps the first day a grant no longer stands,
+in its signed row; `permitted` denies from that day on (`today=` for a test).
+A parent's or guardian's grant for a minor ends the day the child comes of
+age, so the say passes to them and is asked anew, never carried over. The
+age is the law's where the child lives, so the day is the binding's to give.
+A grant without `ends` hashes exactly as before.
 
 ## Pluggable storage + truncation anchor (v0.0.2)
 

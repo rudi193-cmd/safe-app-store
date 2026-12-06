@@ -129,7 +129,10 @@ desk's. An export names the taker only on a `taker_credit` grant; without
 one it says *a volunteer interviewer*, in the JSON and the markdown alike,
 and the taker's id never leaves. For a minor the grant is a parent's or
 guardian's: `--minor` refuses a grant the taker gives themselves, and the
-chain keeps who gave it. A credited export appends to the taker's own
+chain keeps who gave it. It stands until the day they come of age
+(`--of-age DATE`, needed with `--minor`; the age is the law's where they
+live, 19 in Nebraska) and ends then: from that day an export names the
+role again until they give their own credit. A credited export appends to the taker's own
 disclosure chain (`credited`), as it does to the narrator's. The export
 still fails closed only on the narrators' grants: a missing credit
 changes a name to a role, it never stops the record leaving.
@@ -182,7 +185,7 @@ python app.py rule --claim <id> --by wrench --confidence conflicting
 python app.py correct --claim <id> --by slappy --text "It was five miles, not four."
 python app.py queue
 python app.py consent grant-publication --narrator slappy --by operator
-python app.py consent grant-credit --taker penny --minor --by "parent: jo penny"
+python app.py consent grant-credit --taker penny --minor --by "parent: jo penny" --of-age 2029-05-01
 python app.py export --format markdown --out testimony.md
 python app.py export --format folders --out testimony   # a file a claim, for a reader's box
 ```

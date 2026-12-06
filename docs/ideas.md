@@ -175,8 +175,11 @@ salted and asked about by file, never by their words, with a `forget
 --file PATH` that lists what to delete, as consent-register's does for a
 person: "nothing a child couldn't erase", for the corrections at least.
 
-Still open: the Intake Desk's `--minor` credit grant (a student
-volunteer's) doesn't end at majority the same way; a listing gives only a
+The Intake Desk's `--minor` credit grant (a student volunteer's) ends the
+same way since 2026-12-06: `--of-age DATE`, kept by `libs/subject-consent`
+0.0.3 as a grant's `ends` day, and the volunteer form asks a date of birth.
+
+Still open: a listing gives only a
 year, so a narrator in the year they turn 18 is the keeper's day to give;
 and rally videos and news footage hold children in crowds, with no grant
 from anyone.
