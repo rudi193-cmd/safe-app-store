@@ -216,6 +216,17 @@ recording exists at all.
   Avenue", "643-2271") pass `privacy` untouched, as its card says of
   addresses. An address and local-phone rule, for transcripts before
   anything leaves, is the gap.
+- Open issues this work touches: Willow #434 (a write that fails counted
+  as a skip): `turns` and `narrator-review` now refuse and name it, not
+  the whole contract. Willow #89 (a line past 500 characters never read):
+  `turns` wraps its own lines; the kernel's cut stays. Willow #424 (a bite
+  row keeps the served file's path): not helped. consent-register's and
+  narrator-review's questions name a file, so a passage of it served keeps
+  its path in the chain; their cards say to name files by number, and the
+  fix is the kernel's. safe-app-store #78 and #118 (NASA's manifest and
+  entry point): `apps/nasa-archive/runtime/` is a house that runs and
+  passes `house_check`, a true answer to what NASA is, but the manifest
+  and catalog still say otherwise.
 - osier's `bring-holds-up` (a lock and atomic writes for what `bring` keeps
   beside the box) has no pull request yet; it would keep a narrator's
   folder whole when two `refresh` runs meet.
