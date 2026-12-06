@@ -1,6 +1,6 @@
 {
  "_what": "The osier this house runs on: its commit, held to its git by osier's house_check.py, and which file here is the base. Moved by hand, on purpose, after house_check passes on that commit.",
  "osier": "https://github.com/rudi193-cmd/osier",
- "commit": "41e3b273807376b967cefacf2d8dd21eb4e2fc6d",
+ "commit": "fb325516360a2bf6e7d09fca870a754adf9e5af3",
  "base": "squirrel.json"
 }
