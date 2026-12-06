@@ -99,6 +99,16 @@ family's questions saying who asked them, and they wait on the elder's
 grant like a written story. Name the elder's label by their name: a
 label "Narrator" is one more person named, held back for their say.
 
+**The elder corrects their own words.** The machine mishears: a name, a
+town, a word in an accent. Read the transcript back to the elder, and
+each line they want changed is a correction (`narrator-review fix`:
+that line's words, what they should say, who asked, why), proposed in a
+box laid over the transcript's folder with the elder's own key, so each
+stands only by their seal, from their seal page. `narrator-review
+mirror` writes the corrected copy beside the original, which is never
+written; `bring` reads the corrected copy. A correction whose words a
+new transcript no longer holds is said, never guessed.
+
 **What the keeper drops in becomes an elder's questions on their seal.**
 Start with `--from dropped=FOLDER` and the letters, clippings and photos
 in it are read where they are kept. `run interview-prep draft --narrator

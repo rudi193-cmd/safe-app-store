@@ -21,6 +21,7 @@
   "json-paths": "Turns each rally record into dotted lines a passage each, so a question finds the rally, not the file.",
   "kept-clash": "Two members' answers that disagree, both kept side by side, neither overwritten.",
   "memoir": "Asks a narrator a question at a time and keeps their answers in their own folder: the oral history.",
+  "narrator-review": "A narrator's corrections to their own transcript, one line's words each, made only once they seal them in a box over their own folder; the transcript the machine wrote stays as it was.",
   "nicknames": "A nickname in quotes beside a name, as a words list kept outside the box: a search for one finds the other, nothing published.",
   "on-this-day": "What happened on this date in earlier years: the rallies of this weekend, back to 1997.",
   "parallel-read": "Runs a reader over many folders at once, one worker a core, the same bytes as one at a time; bring uses it.",

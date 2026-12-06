@@ -232,6 +232,19 @@ S01=Kit` for a labelled transcript): a label "Narrator" would be one
 more person the story names, held back for their say. Then it waits, as
 any narrator's words do, for Kit's grant.
 
+    python $WILLOW/kernel.py init --box ~/kit-review --from heard=$HOME/kit-transcript --key ~/kit.key  # Kit's own key
+    python $WILLOW/adapters/stdlib/narrator-review/narrator_review.py fix --box ~/kit-review \
+        --file heard/tape-1.txt --line 12 --was "an 80" --to "the Navy" --by Kit --why misheard
+    python $WILLOW/adapters/stdlib/narrator-review/narrator_review.py mirror --box ~/kit-review \
+        --from ~/kit-transcript --to ~/kit-corrected
+
+Kit corrects Kit's own words. Read back, each line the machine misheard is
+one correction, that line's words and what they should say, proposed in a
+box over the transcript with Kit's key: it stands only by Kit's seal, on
+Kit's seal page. `mirror` writes the corrected copy; the transcript the
+machine wrote is never changed, and the record keeps what each line said
+before. `bring` then reads `~/kit-corrected`.
+
 ## The provider
 
     PROVIDER=~/github/Model-Context-Provider python $OSIER/runtime.py provider --box ~/nasa/box

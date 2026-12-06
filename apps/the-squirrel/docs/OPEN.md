@@ -63,10 +63,12 @@ software.
   [ideas](../../../docs/ideas.md#voice-input)). A recording is transcribed
   on the keeper's machine (`transcripts`, on the allowed list) and a
   transcript read by `turns`, the narrator's turns alone, waiting on their
-  grant. Still open: a one-track recording's lines have no speaker until
-  someone marks them, and nothing yet lets the narrator correct their own
-  transcript, each correction sealed by them and the original kept
-  (Willow's planned `narrator-review`); a speaker's label typed wrong is
+  grant. Since 2026-12-06 the narrator corrects their own transcript
+  (`narrator-review`, in the base): one line's words each, made only once
+  they seal it in a box over their own folder, the original kept. Still
+  open: a one-track recording's lines have no speaker until someone marks
+  them, and a correction is typed at a command line, not yet a page the
+  narrator reads and taps; a speaker's label typed wrong is
   said, never joined, until `--as` joins it; the small Whisper model
   mishears ("join an 80" for the Navy), and a larger one isn't tried.
 - **Their consent, and its terms.** Since 2026-12-05 an elder's words
