@@ -50,8 +50,20 @@ runs faster-whisper on the machine, its versions pinned.
   NASA and the Squirrel hold `turns` in their base and may add
   `transcripts`; the Intake Desk holds neither, since its box takes only
   what the desk let out. A label "Narrator" reads as one more person
-  named, so the narrator's label is their name. Next, if wanted:
-  `narrator-review`.
+  named, so the narrator's label is their name.
+- **Tested on public oral histories 2026-12-06** (three Truman Library, two
+  NASA JSC PDFs read by `pdf`, one Navy medicine recording with its typed
+  transcript). Before the fixes, `turns` skipped all five transcripts (a
+  title block before the first turn), would have left 40-84% of most
+  answers past the kernel's line limit, and named the narrator as
+  interviewer in four of five; `transcripts` took the quieter narrator for
+  silence and heard none of his answers. After: all five read, nothing
+  past the limit, 95-100% of each kept (only title and page clutter
+  dropped), the right interviewer named or none; every test phrase heard
+  in the recording, a line a sentence. Still open: labels a speaker
+  typed wrong are said, never joined; the base model mishears ("join an
+  80" for the Navy); a one-track recording's lines have no speaker until
+  someone marks them. Next, if wanted: `narrator-review`.
 
 ## HR personnel records
 
