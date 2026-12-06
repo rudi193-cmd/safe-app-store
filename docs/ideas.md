@@ -72,6 +72,28 @@ runs faster-whisper on the machine, its versions pinned.
   [The elders' own words](../apps/the-squirrel/docs/OPEN.md#the-elders-own-words)
   and NASA's
   [People and their stories](../apps/nasa-archive/docs/OPEN.md#people-and-their-stories).
+- **More formats and recordings, 2026-12-06.** Ten public transcripts
+  of other kinds: a Truman press conference (`[2.] Q.` and `THE
+  PRESIDENT.`), a Supreme Court argument (cover, line numbers and index),
+  OCR'd typescripts (`INT:`, initials, all capitals) and the ten read
+  before. Nine read, nothing past the line limit, 93-100% kept; the court
+  transcript keeps 59%, the index it should drop, with a little left. The
+  tenth, a typescript with no speaker labels at all, is refused, as it
+  should be: nothing says who spoke. Three recordings beside their typed
+  transcripts: every test phrase heard in one; 86% of the typed words in
+  another, the misses mostly local names (what `--words` is for); a 1972
+  interview heard well, accent and all. That one was an MP3 whose two
+  sides differ only by the coding's noise, which `--channels` would have
+  written twice under two names; one tape saved lossy is now one track.
+- **What it could do for the Internet Archive.** 75 public-domain oral
+  histories there have audio and no transcript, about 234 hours (a farm
+  life series, a county's voices, a 1985 mill museum series, Navy
+  medicine). A sample from the mill series, with the series' names as
+  `--words`, got the interviewer's name and the tape's number right where
+  the bare model guessed. A machine transcript is a draft: a person reads
+  it against the tape before it is shared, the recent ones need their
+  narrators' leave, the base model hears English only, and uploading is
+  the owner's call.
 
 ## HR personnel records
 
