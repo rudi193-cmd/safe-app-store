@@ -5,6 +5,13 @@ line says what it would reuse and what would be new, so an idea isn't lost
 and isn't built twice. When one is taken up, it moves to where its work is
 and this line points there.
 
+What a house doesn't do yet, and what waits on its owner, is that house's
+own list, not this one: [NASA](../apps/nasa-archive/docs/OPEN.md),
+[the Squirrel](../apps/the-squirrel/docs/OPEN.md),
+[Field Notes](../apps/field-notes/docs/OPEN.md) and
+[Homestead · Health](../apps/homestead-health/docs/OPEN.md). An idea taken
+up by a house leaves what is still open there.
+
 ## Voice input
 
 Sean's notes from a session with Gemini (2026-12-06), on two-person
@@ -60,10 +67,11 @@ runs faster-whisper on the machine, its versions pinned.
   silence and heard none of his answers. After: all five read, nothing
   past the limit, 95-100% of each kept (only title and page clutter
   dropped), the right interviewer named or none; every test phrase heard
-  in the recording, a line a sentence. Still open: labels a speaker
-  typed wrong are said, never joined; the base model mishears ("join an
-  80" for the Navy); a one-track recording's lines have no speaker until
-  someone marks them. Next, if wanted: `narrator-review`.
+  in the recording, a line a sentence. What is still open moved to the
+  houses that took it up: the Squirrel's
+  [The elders' own words](../apps/the-squirrel/docs/OPEN.md#the-elders-own-words)
+  and NASA's
+  [People and their stories](../apps/nasa-archive/docs/OPEN.md#people-and-their-stories).
 
 ## HR personnel records
 
