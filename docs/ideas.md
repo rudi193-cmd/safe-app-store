@@ -7,12 +7,40 @@ and this line points there.
 
 ## Voice input
 
-Sean's note: a session with Gemini on the voice side, still to be shared
-here. Fits beside what is built: interview-prep already lists a recording by
-name and asks who is speaking; memoir keeps a narrator's answers in their own
-folder. A transcript would be the narrator's words, so it comes into a box
-only by their grant, as their written answers do, and it is made on this
-machine unless the registrar let a service in with a reason.
+Sean's notes from a session with Gemini (2026-12-06), on two-person
+life-story interviews: the need beyond accuracy is telling the interviewer's
+questions from the narrator's answers, all on one's own machine. Its three
+routes: noScribe (a desktop app, faster-whisper and pyannote, a review
+editor, offline); WhisperX (a command line, faster-whisper, alignment and
+pyannote diarization, which needs a Hugging Face token and the model's
+terms on first run); and a separate track per speaker (split the stereo,
+transcribe each, merge by time: no diarization, exact). It also suggests
+timestamps in the .txt for checking quotes, and a list of names fixed by
+find-and-replace afterwards.
+
+**The house already knew.** Willow's planned list
+(`adapters/planned.json`) has `transcripts` (audio to dated text with
+faster-whisper, the model downloaded once), `turns` (a transcript's speaker
+turns as lines cited by speaker and time, the narrator's words apart),
+`narrator-review` (a narrator's corrections to their own transcript, each
+sealed by them, the original kept) and `wis` (transcribed by a Willow
+Inference Server on one's own network). `wake-gate` is built and already
+runs faster-whisper on the machine, its versions pinned.
+
+- **Fit:** a track per speaker for the desk (two clip-on mics into one
+  stereo recorder: exact, no token, no network), `transcripts --channels
+  interviewer=left narrator=right`; noScribe's .txt read by `turns` for
+  anyone who wants an app; WhisperX only with the registrar's `--let` for
+  the token and the weights pinned (`weights-pin`).
+- **Who's who without guessing:** the speaker whose lines match the
+  curator's sealed question list (interview-prep) is the interviewer.
+- **Names:** the sheet and fuzzy-people know the folder's names; given to
+  Whisper as hint words before, and anything still wrong goes through
+  `narrator-review`, never a silent find-and-replace of their words.
+- **Consent:** the recording and transcript are the narrator's, made on
+  the machine, and come into a box only by their grant.
+- **First, if taken up:** `turns`, no packages; every route ends at a
+  transcript file it reads.
 
 ## HR personnel records
 
