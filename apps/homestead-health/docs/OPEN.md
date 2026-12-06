@@ -4,6 +4,8 @@ What Homestead · Health doesn't do yet, as a household's health record
 kept for the future, in a very basic sense: the same step back as NASA's
 and the Squirrel's (`apps/nasa-archive/docs/OPEN.md`,
 `apps/the-squirrel/docs/OPEN.md`). Each is a question for the owner.
+Ideas no house has taken up yet are in the store's
+[ideas](../../../docs/ideas.md).
 
 **Read against the canonical repo**, homestead-affairs/homestead-health
 at 0.2.3 (e73dc60), not this copy: it has what this copy doesn't (dose

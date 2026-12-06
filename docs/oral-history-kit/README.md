@@ -37,7 +37,7 @@ The software already does much of what the law asks:
 |---|---|
 | consent that is specific, provable and as easy to withdraw as to give (Art. 7) | a grant per narrator, per level, sealed; a `none` grant withdraws it |
 | an explicit yes for health, religion, politics and the like (Art. 9) | `sensitive` marks a file; it leaves only on a grant that says yes to that kind |
-| a parent's yes for a child (Art. 8) | the desk's `taker_credit`, given by a parent with `--minor` |
+| a parent's yes for a child (Art. 8) | the desk's `taker_credit`, given by a parent with `--minor`; a child narrator's grant, consent-register's `--given-by`; each ends the day the child comes of age (`--of-age`) |
 | access: what is held about me? (Art. 15) | `consent_register.py about --person NAME`; the desk's disclosure chains |
 | correction (Art. 16) | the desk's `correct`, beside the claim, never over it |
 | erasure (Art. 17) | `consent_register.py forget --person NAME` lists every file to delete |

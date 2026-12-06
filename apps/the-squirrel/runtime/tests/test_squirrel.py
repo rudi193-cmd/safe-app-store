@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from conftest import APP, OSIER, RUNTIME, ask, run  # noqa: E402
+from conftest import APP, OSIER, RUNTIME, addons, ask, run  # noqa: E402
 
 
 def test_the_house_is_signed_in_with_jeles_and_the_questions(keeper):
@@ -240,3 +240,126 @@ def test_the_tree_lists_the_family_and_a_story_waits_on_whoever_it_names(keeper)
     assert run(OSIER / "runtime.py", "refresh", "--box", box).returncode == 0
     doc = ask(keeper, "went to see Hazel every summer")
     assert any("every summer" in s["text"] for s in doc.get("served", [])), doc
+
+
+def test_what_the_keeper_drops_in_becomes_an_elder_s_questions_on_their_seal(keeper):
+    """A letter and a photo dropped in beside the export: interview-prep drafts
+    from them and the tree, nothing is asked until the keeper seals the list,
+    and then its new questions join the Squirrel's at the end."""
+    tmp, kernel = keeper["tmp"], addons.WILLOW / "kernel.py"
+    drop = tmp / "dropped"
+    drop.mkdir()
+    (drop / "letter.md").write_text(
+        "Mother wrote from Millbrook, KS in the spring.\nOtis said the well ran dry.\n"
+    )
+    (drop / "wedding.jpg").write_bytes(b"\xff\xd8\xff\xe0\x00\x10JFIF\x00")
+    box = tmp / "boxes" / "elder"
+    got = run(OSIER / "runtime.py", "start", "--box", box, "--key", tmp / "e.key",
+              "--archive", keeper["archive"], "--policy", keeper["pol"], "--registrar",
+              keeper["key"], "--from", f"dropped={drop}")  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    folder = tmp / "elder-story"
+    folder.mkdir()
+    iv = ("interview", "ask", "--box", box, "--to", folder)
+    assert run(OSIER / "runtime.py", *iv).returncode == 42
+    house = (folder / "questions.txt").read_text()
+
+    prep = (OSIER / "runtime.py", "run", "--box", box, "interview-prep")
+    draft = tmp / "draft.txt"
+    got = run(*prep, "draft", "--narrator", "Aunt Fern", "--to", draft)
+    assert got.returncode == 0, got.stderr
+    # the keeper cuts what isn't a person, and seals their own list
+    text = draft.read_text()
+    cut = "# from: squirrel/tree/tree.ged.txt:1\nWhat can you tell me about Mother?\n\n"
+    assert text.count(cut) == 1, text
+    draft.write_text(text.replace(cut, ""))
+    got = run(*prep, "propose", "--narrator", "Aunt Fern", "--from", draft)
+    assert got.returncode == 42, got.stderr
+    subj = next(w for w in got.stdout.split() if w.startswith("proposal:"))
+    written = box / "written" / "interview-prep" / "aunt-fern" / "questions.txt"
+    got = run(OSIER / "runtime.py", *iv, "--questions", written)
+    assert got.returncode == 2, "not asked before the keeper's seal"
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+
+    got = run(OSIER / "runtime.py", *iv, "--questions", written)
+    assert got.returncode == 42, got.stderr
+    assert "5 added from the sealed list" in got.stdout
+    assert written.read_text() == draft.read_text(), "what they sealed, word for word"
+    now = (folder / "questions.txt").read_text()
+    assert now.startswith(house.rstrip("\n")), "the Squirrel's own list stays as it was"
+    assert now.count("every:") == 1
+    assert now.split("# added from the list sealed in aunt-fern\n")[1].splitlines() == [
+        "Tell me about this photo, dropped/wedding.jpg: who is in it, where, and when?",
+        "What do you remember of Millbrook?",
+        "What can you tell me about Hazel?",
+        "What can you tell me about Otis?",
+        "Are Hazel Acorn and Hazel one person, or more than one?",
+    ]
+
+
+def test_names_that_may_be_one_person_become_the_keeper_s_sealed_listing(keeper):
+    """fuzzy-people finds Fern, Aunt Fern and Fern Nutkin, and Hazel and
+    Hazel Acorn; the file it writes is consent-register's, and once the
+    keeper seals the listing it is not suggested again."""
+    box, tmp, kernel = keeper["box"], keeper["tmp"], addons.WILLOW / "kernel.py"
+    rt = (OSIER / "runtime.py", "run", "--box", box)
+    got = run(*rt, "fuzzy-people", "find", "--to", tmp / "known.txt")
+    assert got.returncode == 0, got.stderr
+    assert [ln for ln in got.stdout.splitlines() if ln.startswith("maybe one")] == [
+        "maybe one  Fern Nutkin; Fern; Aunt Fern",
+        "maybe one  Hazel Acorn; Hazel",
+    ]
+    listed = [ln for ln in (tmp / "known.txt").read_text().splitlines()
+              if ln and not ln.startswith("#")]  # fmt: skip
+    assert listed == ["Fern Nutkin; Fern; Aunt Fern", "Hazel Acorn; Hazel"]
+    got = run(*rt, "consent-register", "known", "--from", tmp / "known.txt",
+              "--said-by", "the keeper")  # fmt: skip
+    assert got.returncode == 42, got.stderr
+    for subj in re.findall(r"proposal:[0-9a-f]{64}", got.stdout):
+        assert run(kernel, "seal", "--box", box, subj).returncode == 0
+    got = run(*rt, "fuzzy-people", "find")
+    assert got.returncode == 42 and "nothing to suggest" in got.stderr
+
+
+TALK = """[00:00:03] [SPEAKER_00]: Who was the oldest person you knew as a child, and what did you call them?
+[00:00:09] [SPEAKER_01]: My great-aunt. We called her Old Moss, and she kept bees behind the mill.
+[00:01:12] [SPEAKER_00]: What do you remember of their house?
+[00:01:15] [SPEAKER_01]: The smell of wax, and a clock that ran ten minutes fast.
+"""
+
+
+def test_a_recorded_interview_comes_in_as_the_elder_s_words_alone(keeper):
+    """A transcript of Gran's interview, its speakers as WhisperX labels
+    them: turns names the interviewer by the family's own questions, Gran's
+    label by her name (as "Narrator" it would be one more person the story
+    names, held back for their say), and --only keeps her words; they come
+    in by her grant, the questions put to her never."""
+    kernel = addons.WILLOW / "kernel.py"
+    consent = addons.WILLOW / "adapters/stdlib/consent-register/consent_register.py"
+    gran = keeper["tmp"] / "recorded" / "gran"
+    gran.mkdir(parents=True)
+    (gran / "2026-12-06-old-moss.txt").write_text(TALK)
+    box, folder = keeper["box"], "brought-in/turns-narrators/gran"
+    got = run(OSIER / "runtime.py", "bring", "--box", box, "--reader", "turns",
+              "--as", "narrators", "--from", gran,
+              "--option", "--questions", "--option", RUNTIME / "questions.txt",
+              "--option", "--as", "--option", "SPEAKER_01=Gran Acorn",
+              "--option", "--only", "--option", "Gran Acorn")  # fmt: skip
+    assert "held back" in got.stdout and "no standing grant" in got.stdout, got.stderr
+    doc = ask(keeper, "Old Moss kept bees behind the mill")
+    assert not any("Old Moss" in s["text"] for s in doc.get("served", []))
+
+    got = run(consent, "grant", "--box", box, "--narrator", "Gran Acorn", "--files",
+              folder, "--may", "named", "--held-by", "The Acorns")  # fmt: skip
+    subj = re.search(r"proposal:[0-9a-f]{64}", got.stdout)[0]
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert got.returncode == 0, got.stdout + got.stderr
+    doc = ask(keeper, "Old Moss kept bees behind the mill")
+    (said,) = [s for s in doc["served"] if "Old Moss" in s["text"]]
+    assert said["where"].startswith(folder + "/2026-12-06-old-moss.txt.txt:")
+    mirrored = box.with_name("keeper-files") / folder / "2026-12-06-old-moss.txt.txt"
+    assert mirrored.read_text() == (
+        "00:00:09  Gran Acorn: My great-aunt. We called her Old Moss, and she kept bees behind the mill.\n"
+        "00:01:15  Gran Acorn: The smell of wax, and a clock that ran ten minutes fast.\n"
+    )

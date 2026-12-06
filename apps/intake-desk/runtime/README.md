@@ -38,6 +38,27 @@ runtimes, with less in it on purpose:
 4. **Nothing leaves.** No `share`, no cloud model. `backup` is allowed, not
    in the base: a copy can't be called back, so a claim withheld after a
    backup stays in it, and keeping one is the reader's own choice, by seal.
+5. **Every box can check a claim.** `claim-check` is in the base: a claim's
+   parts against what the box holds, which passages hold all of them and
+   which parts no file names. It is evidence for the docket, never a
+   verdict, and it sees only what came in: a withheld claim backs nothing.
+
+## The curator's box
+
+Before a session, the curator starts a box of their own, with the desk's
+policy, over what they gathered, read where it is kept:
+
+    python $OSIER/runtime.py start --box curator --key curator.key \
+        --policy policy.json --registrar KEY --from gathered=~/gathered/slappy
+    python $OSIER/runtime.py run --box curator interview-prep draft --narrator Slappy --to questions.txt
+    #   edit questions.txt: cut, reword, add, reorder
+    python $OSIER/runtime.py run --box curator interview-prep propose --narrator Slappy --from questions.txt
+    #   the curator seals it, with their own key (kernel.py seal ...)
+    python $OSIER/runtime.py run --box curator interview-prep sheet --narrator Slappy --to sheet.md
+
+`interview-prep` is in the base. The sheet waits on the curator's seal, and
+nothing in their folder reaches a reader's box: it is theirs, not testimony
+(a test holds both).
 
 ## Running it
 
@@ -80,20 +101,28 @@ text): `grant --narrator Dottie --as subject --may named --files
 brought-in/markdown-narrators/testimony/slappy/CLAIM.md.txt`, or over the
 narrator's folder for every claim of theirs that names her.
 
+## A withdrawal at the desk
+
+One consent record, the desk's, read on both sides. `export --format
+folders` writes `.standing.json` beside the claims: which files may still
+leave, by each claim's narrator and every narrator its docket names. When
+a narrator revokes, the export refuses and writes no claim, as it always
+has, but it rewrites that list over the last export, and osier's `refresh`
+brings in only what the list names. So the narrator is gone from the box
+and its index at the next refresh, though the reader's grant over their
+folder still stands and nobody has sealed anything: narrowing waits on no
+seal. A list that can't be read lets nothing of the folder in. (osier
+76890dc; a test here runs it end to end.)
+
 ## Not yet
 
-- **Two grants for each narrator.** The desk's publication grant lets a
+- **A grant is still given twice.** The desk's publication grant lets a
   claim leave the desk; the reader's grant in consent-register lets it into
-  the box, and the reader seals it again from what the desk recorded. One
-  record read by both is the next step: the desk could export its grants
-  for the reader to propose in one go, as the Squirrel exports its tree.
-
-- **A refused export leaves the last one where it was.** When a narrator
-  revokes their grant, the desk's export refuses the whole set and writes
-  nothing (a test holds this), so `testimony.md` from before is still in
-  the folder, and `refresh` would mirror it again. Until the desk says what
-  a refused export does to the last one, delete it by hand when an export
-  refuses. That is the desk's to decide, not this house's.
+  the box, and the reader seals it again from what the desk recorded. A
+  withdrawal no longer waits on the second (below); a grant still does, by
+  design, since widening waits on the reader's seal. The desk could export
+  its grants for the reader to propose in one go, as the Squirrel exports
+  its tree.
 - **An answer the reader wrote and sealed** stays on the box's record in
   their own words, as every sealed answer does; `stale-answers` says which
   leaned on a claim since withheld. (A bite row keeps only where each

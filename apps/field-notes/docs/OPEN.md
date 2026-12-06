@@ -4,6 +4,8 @@ What Field Notes doesn't do yet, as a person's notebook kept for the
 future, in a very basic sense: the same step back as NASA's and the
 Squirrel's (`apps/nasa-archive/docs/OPEN.md`,
 `apps/the-squirrel/docs/OPEN.md`). Each is a question for the owner.
+Ideas no house has taken up yet are in the store's
+[ideas](../../../docs/ideas.md).
 Gathered 2026-12-02 from `app.py`, `notes_db.py` and `fieldnotes_paths.py`.
 
 A notebook kept for years is a diary in all but name: the person who reads

@@ -188,14 +188,41 @@ def test_a_taker_without_credit_is_named_by_role_never_by_name(vault, tmp_path):
     assert TAKER not in js
 
 
+def test_a_minors_credit_ends_the_day_they_come_of_age(vault, tmp_path):
+    from datetime import date
+
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    today = date(2026, 12, 6)
+    for kw, says in (
+        ({}, "give --of-age"),
+        ({"of_age": "someday"}, "is a date"),
+        ({"of_age": "2026-12-06"}, "they are of age"),
+    ):
+        with pytest.raises(ValueError, match=says):
+            consent_mod.grant_credit(store, TAKER, "parent:jo", minor=True,
+                                     today=today, **kw)
+    with pytest.raises(ValueError, match="for a minor"):
+        consent_mod.grant_credit(store, TAKER, TAKER, of_age="2029-05-01")
+    consent_mod.grant_credit(store, TAKER, "parent:jo", minor=True,
+                             of_age="2029-05-01", today=today)
+    assert consent_mod.may_credit(store, TAKER, today=date(2029, 4, 30))
+    assert not consent_mod.may_credit(store, TAKER, today=date(2029, 5, 1))
+    # of age, their own word names them again; nothing carries over
+    consent_mod.grant_credit(store, TAKER, TAKER)
+    assert consent_mod.may_credit(store, TAKER, today=date(2029, 5, 1))
+
+
 def test_a_minors_credit_is_a_parents_and_names_them_once_given(vault, tmp_path):
     conn, store, _ = vault
     _ready_claim(conn, store)
     consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
     with pytest.raises(ValueError, match="parent or guardian"):
-        consent_mod.grant_credit(store, TAKER, TAKER, minor=True)
+        consent_mod.grant_credit(store, TAKER, TAKER, minor=True, of_age="2099-01-01")
     assert not consent_mod.may_credit(store, TAKER)
-    consent_mod.grant_credit(store, TAKER, "parent:jo penny", minor=True)
+    consent_mod.grant_credit(store, TAKER, "parent:jo penny", minor=True,
+                             of_age="2099-01-01")
     from subject_consent import read_disclosures
 
     rec = export.gather(conn, consent_store=store)[0]
@@ -227,7 +254,10 @@ def test_the_cli_grants_credit_only_for_a_taker(tmp_path, capsys):
                      "--minor"]) == 2  # fmt: skip
     assert "parent or guardian" in capsys.readouterr().err
     assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "jo",
-                     "--minor"]) == 0  # fmt: skip
+                     "--minor"]) == 2  # fmt: skip
+    assert "--of-age" in capsys.readouterr().err
+    assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "jo",
+                     "--minor", "--of-age", "2099-01-01"]) == 0  # fmt: skip
     assert app.main([*args, "grant-keeping", "--by", "x"]) == 2
 
 
@@ -270,6 +300,7 @@ def test_folders_never_replaces_a_folder_it_didnt_write(vault, tmp_path):
     with pytest.raises(export.ExportRefused, match="isn't an export of this desk's"):
         export.to_folders(conn, consent_store=store, path=theirs)
     assert (theirs / "gran.jpg").read_bytes() == b"x"
+    assert not (theirs / export.STANDING).exists()
 
 
 def test_folders_fails_closed_and_leaves_the_last_export(vault, tmp_path):
@@ -283,6 +314,56 @@ def test_folders_fails_closed_and_leaves_the_last_export(vault, tmp_path):
     with pytest.raises(export.ExportRefused, match="no verified publication grant"):
         export.to_folders(conn, consent_store=store, path=out)
     assert sorted(p.name for p in out.rglob("*")) == before
+
+
+def _standing(out):
+    return json.loads((out / export.STANDING).read_text())["files"]
+
+
+def test_folders_says_which_files_stand_beside_them(vault, tmp_path):
+    conn, store, _ = vault
+    cid = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    assert _standing(out) == [f"{NARRATOR}/{cid}.md"]
+    assert not (out / (export.STANDING + ".tmp")).exists()
+
+
+def test_a_revocation_the_export_refuses_still_leaves_the_standing_list(vault, tmp_path):
+    """The export refuses whole and writes no claim, as before; but the list
+    beside the last one is asked again, so the narrator who revoked is gone
+    from a reader's box at its next refresh instead of kept by the refusal."""
+    conn, store, _ = vault
+    mine = _ready_claim(conn, store)
+    consent_mod.grant_keeping(store, OTHER, granted_by="operator")
+    theirs = _ready_claim(conn, store, narrator=OTHER)
+    for who in (NARRATOR, OTHER):
+        consent_mod.grant_publication(store, who, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    assert _standing(out) == sorted([f"{NARRATOR}/{mine}.md", f"{OTHER}/{theirs}.md"])
+    before = (out / OTHER / f"{theirs}.md").read_text()
+    consent_mod.revoke_all(store, OTHER, revoked_by=OTHER)
+    with pytest.raises(export.ExportRefused, match="no verified publication grant"):
+        export.to_folders(conn, consent_store=store, path=out)
+    assert _standing(out) == [f"{NARRATOR}/{mine}.md"]
+    assert (out / OTHER / f"{theirs}.md").read_text() == before, "no claim is written"
+
+
+def test_a_claim_whose_docket_names_someone_who_revoked_stops_standing(vault, tmp_path):
+    conn, store, _ = vault
+    consent_mod.grant_keeping(store, OTHER, granted_by="operator")
+    theirs = _ready_claim(conn, store, narrator=OTHER)
+    mine = _ready_claim(conn, store)
+    desk.add_docket_entry(conn, claim_id=mine, relation="contradicts", source_kind="vault",
+                          found_by="router", source_ref=f"claim:{theirs}",
+                          excerpt="the-colonel says five")  # fmt: skip
+    for who in (NARRATOR, OTHER):
+        consent_mod.grant_publication(store, who, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    consent_mod.revoke_all(store, OTHER, revoked_by=OTHER)
+    with pytest.raises(export.ExportRefused):
+        export.to_folders(conn, consent_store=store, path=out)
+    assert _standing(out) == [], "slappy's claim names the-colonel in its docket"
 
 
 # ── corrections: the narrator's own, beside the claim ─────────────────────────

@@ -806,6 +806,24 @@
         "github",
         "browser"
       ]
+    },
+    {
+      "id": "pitch-qa",
+      "name": "Pitch QA",
+      "description": "Checks a pitch package against its ready checklist and its sources, using Willow's claim-check, quotes, pair-drift and contradictions. Reads only and reports; the person ratifies. Spec and a first trial on the Franklin pitch; nothing built yet.",
+      "author": "USER",
+      "status": "seeded",
+      "path": "apps/pitch-qa",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "research",
+        "provenance",
+        "sources",
+        "pitches"
+      ]
     }
   ]
 }
