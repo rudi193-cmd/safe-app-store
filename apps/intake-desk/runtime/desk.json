@@ -21,13 +21,13 @@
   "stale-answers": "Sealed answers whose cited claim changed or went: a claim the desk withheld shows which answers leaned on it.",
   "seals-waiting": "What waits on the reader's seal, read from the record with no row added.",
   "digest": "One page of what the box needs: seals waiting, answers gone stale.",
-  "box-health": "One line: files the box can't read, and when its record was last checked."
+  "box-health": "One line: files the box can't read, and when its record was last checked.",
+  "claim-check": "A narrator's claim checked part by part against the society's sources: evidence for the docket, never a verdict."
  },
  "allow": {
   "accents": "A name typed without its accent read as the sources write it, with the words-list lines that make it last.",
   "backup": "The box in one checked zip. A copy can't be called back: a claim withheld after the backup stays in it, so it is the reader's own choice, by their seal.",
   "bibtex": "A .bib file of the society's sources, each reference a passage, so evidence on a claim names the book that holds it.",
-  "claim-check": "A narrator's claim checked part by part against the society's sources: evidence for the docket, never a verdict.",
   "local-model": "A model on this machine suggests an answer in Riggs's voice, from the passages served; nothing leaves.",
   "print": "An answer as a printable page with its sources, every claim cited to its narrator.",
   "quotes": "Every quote in an account checked against the sources: as written, almost (and what changed), or not there.",

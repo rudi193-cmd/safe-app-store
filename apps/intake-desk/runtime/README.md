@@ -38,6 +38,10 @@ runtimes, with less in it on purpose:
 4. **Nothing leaves.** No `share`, no cloud model. `backup` is allowed, not
    in the base: a copy can't be called back, so a claim withheld after a
    backup stays in it, and keeping one is the reader's own choice, by seal.
+5. **Every box can check a claim.** `claim-check` is in the base: a claim's
+   parts against what the box holds, which passages hold all of them and
+   which parts no file names. It is evidence for the docket, never a
+   verdict, and it sees only what came in: a withheld claim backs nothing.
 
 ## Running it
 

@@ -128,3 +128,13 @@ def test_the_base_has_a_reason_each_and_no_add_on_twice():
     for part in ("base", "allow"):
         assert all(r.strip().endswith(".") for r in doc[part].values())
     assert not set(doc["base"]) & set(doc["allow"])
+
+
+def test_claim_check_runs_in_every_box_and_sees_only_what_came_in(reader):
+    got = rt("run", "--box", reader["box"], "claim-check", "Harmon Ridge run 1999")
+    assert got.returncode == 0, got.stderr
+    assert "all parts" in got.stdout and "the-colonel" in got.stdout, got.stdout
+    # the colonel's withheld claim never came in, so no file holds it
+    got = rt("run", "--box", reader["box"], "claim-check", "ferry late both ways")
+    assert "no file has  ferry" in got.stdout, got.stdout
+    assert "all parts" not in got.stdout
