@@ -87,6 +87,18 @@ is the keeper's to add from a record they trust. `fuzzy-people apart`
 seals two names as two people, and the elder's interview asks about the
 ones still open.
 
+**An elder's interview, recorded.** Willow's `transcripts` (on the allowed
+list: it needs faster-whisper and a Whisper model folder already on the
+keeper's machine, and fetches and sends nothing) writes a recording as
+lines by time, a track a speaker when each had a mic; `--words` with the
+fuzzy-people file spells the family's names as the tree does. `bring
+--reader turns --as narrators --option --questions --option
+questions.txt --option --as --option "SPEAKER_01=Gran Acorn" --option
+--only --option "Gran Acorn"` brings in the elder's turns alone, the
+family's questions saying who asked them, and they wait on the elder's
+grant like a written story. Name the elder's label by their name: a
+label "Narrator" is one more person named, held back for their say.
+
 **What the keeper drops in becomes an elder's questions on their seal.**
 Start with `--from dropped=FOLDER` and the letters, clippings and photos
 in it are read where they are kept. `run interview-prep draft --narrator

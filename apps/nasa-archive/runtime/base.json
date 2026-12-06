@@ -38,6 +38,7 @@
   "three-two-one": "How many verified copies of the box exist and where, held to three copies on two kinds of storage, one away from home: the archive outlives a house fire.",
   "timeline": "One rally, or one club, as a dated timeline, every line cited.",
   "tip-pin": "Where the record ends, written where Willow can't reach, so rows cut off the end are caught; a chain alone catches an edit, not a cut.",
+  "turns": "A recorded interview's transcript as turns, each line cited by speaker and time; the interviewer named by the sealed question list, and --only keeps the narrator's words apart from the questions.",
   "web-pages": "Reads the site's pages, and with --data the hand-written rally notes kept only in their script data.",
   "what-changed": "What's new, edited or gone in the box's files since the last check, as fingerprint rows.",
   "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up to fill the gap."
@@ -68,6 +69,7 @@
   "sms": "Phone texts, from an Android backup or an iPhone's copy: who was riding in, and when.",
   "strava": "Strava exports and GPX files: each ride as a dated line with its distance.",
   "subtitles": "Transcripts (.vtt, .srt) cited by timestamp: an oral history recorded and transcribed.",
+  "transcripts": "A member's recording of a rally story transcribed on their own machine, with a Whisper model folder they already have; a mic a speaker gives each line its speaker. Needs faster-whisper installed.",
   "warc": "WARC web archives, read without unpacking: a club's old site, as the Wayback Machine or Webrecorder kept it.",
   "webarchive": "Pages a member saved in Safari as .webarchive, scoot.net's among them, as the words they show and the address they came from.",
   "x-archive": "An X archive: a member's posts and messages as dated lines.",

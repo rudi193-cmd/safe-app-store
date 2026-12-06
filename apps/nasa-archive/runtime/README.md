@@ -211,6 +211,27 @@ death or a hold under one name is the person's under all of them, and
 the pair is not suggested again. `fuzzy-people apart` seals two names as
 two people. interview-prep asks the narrator about the ones still open.
 
+## A recorded interview
+
+    pip install -r $WILLOW/adapters/deps/transcripts/requirements.txt   # once, and only for this
+    python $WILLOW/adapters/deps/transcripts/transcripts.py mirror --from ~/recordings --to ~/kit-transcript \
+        --model ~/models/whisper-turbo --channels "Interviewer=left; Kit=right" --words ~/wren.txt
+    python $OSIER/runtime.py bring --box ~/nasa/box --reader turns --as narrators --from ~/kit-transcript \
+        --option --questions --option questions.txt --option --only --option Kit
+
+A rally story told aloud comes in as Kit's own words. Willow's
+`transcripts` (on the allowed list: it needs faster-whisper, and a
+Whisper model folder already on the member's machine; nothing is
+fetched, nothing sent) writes the recording out as lines by time; with a
+mic each, a stereo track a speaker, every line under the name of who
+said it, never a guess. `turns`, in the base, reads that transcript, or
+one WhisperX or noScribe wrote: the questions on NASA's list (or the
+member's sealed one) say who interviewed, and `--only` keeps Kit's turns,
+so the questions put to Kit stay out. Kit's label is Kit's name (`--as
+S01=Kit` for a labelled transcript): a label "Narrator" would be one
+more person the story names, held back for their say. Then it waits, as
+any narrator's words do, for Kit's grant.
+
 ## The provider
 
     PROVIDER=~/github/Model-Context-Provider python $OSIER/runtime.py provider --box ~/nasa/box

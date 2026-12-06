@@ -42,8 +42,16 @@ runs faster-whisper on the machine, its versions pinned.
 - **Taken up 2026-12-06:** `turns` is built in Willow (branch
   `ccr-868f3d8b-y05ity`, adapters/stdlib/turns): every route's .txt read a
   turn a line by time and speaker, the interviewer named by the sealed
-  questions, `--only` for the narrator's words. Next, if wanted:
-  `transcripts --channels`, then `narrator-review`.
+  questions, `--only` for the narrator's words. `transcripts` is built
+  too (adapters/deps/transcripts): faster-whisper with a model folder
+  already on the machine, never fetched; `--channels` a track a speaker,
+  a mono recording never split in two; without it, a 0.7 s pause ends a
+  line (Gemini's mono suggestion); `--words` the names the folder knows.
+  NASA and the Squirrel hold `turns` in their base and may add
+  `transcripts`; the Intake Desk holds neither, since its box takes only
+  what the desk let out. A label "Narrator" reads as one more person
+  named, so the narrator's label is their name. Next, if wanted:
+  `narrator-review`.
 
 ## HR personnel records
 

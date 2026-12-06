@@ -319,3 +319,47 @@ def test_names_that_may_be_one_person_become_the_keeper_s_sealed_listing(keeper)
         assert run(kernel, "seal", "--box", box, subj).returncode == 0
     got = run(*rt, "fuzzy-people", "find")
     assert got.returncode == 42 and "nothing to suggest" in got.stderr
+
+
+TALK = """[00:00:03] [SPEAKER_00]: Who was the oldest person you knew as a child, and what did you call them?
+[00:00:09] [SPEAKER_01]: My great-aunt. We called her Old Moss, and she kept bees behind the mill.
+[00:01:12] [SPEAKER_00]: What do you remember of their house?
+[00:01:15] [SPEAKER_01]: The smell of wax, and a clock that ran ten minutes fast.
+"""
+
+
+def test_a_recorded_interview_comes_in_as_the_elder_s_words_alone(keeper):
+    """A transcript of Gran's interview, its speakers as WhisperX labels
+    them: turns names the interviewer by the family's own questions, Gran's
+    label by her name (as "Narrator" it would be one more person the story
+    names, held back for their say), and --only keeps her words; they come
+    in by her grant, the questions put to her never."""
+    kernel = addons.WILLOW / "kernel.py"
+    consent = addons.WILLOW / "adapters/stdlib/consent-register/consent_register.py"
+    gran = keeper["tmp"] / "recorded" / "gran"
+    gran.mkdir(parents=True)
+    (gran / "2026-12-06-old-moss.txt").write_text(TALK)
+    box, folder = keeper["box"], "brought-in/turns-narrators/gran"
+    got = run(OSIER / "runtime.py", "bring", "--box", box, "--reader", "turns",
+              "--as", "narrators", "--from", gran,
+              "--option", "--questions", "--option", RUNTIME / "questions.txt",
+              "--option", "--as", "--option", "SPEAKER_01=Gran Acorn",
+              "--option", "--only", "--option", "Gran Acorn")  # fmt: skip
+    assert "held back" in got.stdout and "no standing grant" in got.stdout, got.stderr
+    doc = ask(keeper, "Old Moss kept bees behind the mill")
+    assert not any("Old Moss" in s["text"] for s in doc.get("served", []))
+
+    got = run(consent, "grant", "--box", box, "--narrator", "Gran Acorn", "--files",
+              folder, "--may", "named", "--held-by", "The Acorns")  # fmt: skip
+    subj = re.search(r"proposal:[0-9a-f]{64}", got.stdout)[0]
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert got.returncode == 0, got.stdout + got.stderr
+    doc = ask(keeper, "Old Moss kept bees behind the mill")
+    (said,) = [s for s in doc["served"] if "Old Moss" in s["text"]]
+    assert said["where"].startswith(folder + "/2026-12-06-old-moss.txt.txt:")
+    mirrored = box.with_name("keeper-files") / folder / "2026-12-06-old-moss.txt.txt"
+    assert mirrored.read_text() == (
+        "00:00:09  Gran Acorn: My great-aunt. We called her Old Moss, and she kept bees behind the mill.\n"
+        "00:01:15  Gran Acorn: The smell of wax, and a clock that ran ten minutes fast.\n"
+    )

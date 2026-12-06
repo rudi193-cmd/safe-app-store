@@ -208,3 +208,42 @@ def test_wren_and_wren_halloway_become_one_by_the_member_s_seal(member):
     )
     got = rt("run", "--box", box, "fuzzy-people", "find")
     assert got.returncode == 42 and "nothing to suggest" in got.stderr
+
+
+def test_a_recorded_interview_comes_in_as_the_narrator_s_words_alone(member):
+    """Kit's interview, transcribed with a speaker label a turn: turns names
+    the interviewer by NASA's own questions and Kit's label by Kit's name,
+    and --only keeps Kit's words; they come in by Kit's grant, the
+    questions put to Kit never."""
+    import re
+
+    tmp, box, kernel = member["tmp"], member["box"], addons.WILLOW / "kernel.py"
+    consent = addons.WILLOW / "adapters/stdlib/consent-register/consent_register.py"
+    kit = tmp / "recorded" / "kit"
+    kit.mkdir(parents=True)
+    (kit / "2026-12-06-first-scooter.txt").write_text(
+        "S00: What was your first scooter, and how did you come by it?\n"
+        "S01: A rusty one off my uncle,\n  bought for the price of a tank of petrol.\n"
+        "S00: Where did it take you first?\nS01: To the coast, and it seized halfway.\n"
+    )
+    folder = "brought-in/turns-narrators/kit"
+    got = rt("bring", "--box", box, "--reader", "turns", "--as", "narrators",
+             "--from", kit, "--option", "--questions", "--option", HERE / "questions.txt",
+             "--option", "--as", "--option", "S01=Kit", "--option", "--only",
+             "--option", "Kit")  # fmt: skip
+    assert "no standing grant" in got.stdout, got.stdout + got.stderr
+
+    got = run(consent, "grant", "--box", box, "--narrator", "Kit", "--files", folder,
+              "--may", "named", "--held-by", "NASA")  # fmt: skip
+    (subj,) = re.findall(r"proposal:[0-9a-f]{64}", got.stdout)
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+    got = rt("refresh", "--box", box)
+    assert got.returncode == 0, got.stdout + got.stderr
+    doc = json.loads(rt("ask", "--box", box, "price of a tank of petrol").stdout)
+    (said,) = [s for s in doc["served"] if "petrol" in s["text"]]
+    assert said["where"] == folder + "/2026-12-06-first-scooter.txt.txt:1"
+    mirrored = box.with_name("sam-files") / folder / "2026-12-06-first-scooter.txt.txt"
+    assert mirrored.read_text() == (
+        "Kit: A rusty one off my uncle, bought for the price of a tank of petrol.\n"
+        "Kit: To the coast, and it seized halfway.\n"
+    )

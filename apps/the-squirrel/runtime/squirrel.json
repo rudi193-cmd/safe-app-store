@@ -39,6 +39,7 @@
   "three-two-one": "How many verified copies of the box exist and where, held to three copies on two kinds of storage, one away from home: the tree outlives a house fire.",
   "timeline": "One person, or one branch, as a dated timeline, every line cited.",
   "tip-pin": "Where the record ends, written where Willow can't reach, so rows cut off the end are caught; a chain alone catches an edit, not a cut.",
+  "turns": "A recorded interview with a relative, transcribed, as turns, each line cited by speaker and time; the interviewer named by the sealed question list, and --only keeps the relative's words apart from the questions.",
   "what-changed": "What's new, edited or gone in the box's files since the last check, as fingerprint rows.",
   "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up to fill the gap."
  },
@@ -63,6 +64,7 @@
   "sent-log": "Which passages went to an online model, and where: what a keeper's cloud suggestions sent.",
   "sms": "Text messages exported from a phone, a dated line each.",
   "subtitles": "Subtitles and transcripts of a recorded interview, a line each with its time.",
+  "transcripts": "A keeper's recording of a relative transcribed on their own machine, with a Whisper model folder they already have; a mic a speaker gives each line its speaker. Needs faster-whisper installed.",
   "webarchive": "Pages a relative saved in Safari as .webarchive, a county history or an old obituary, as the words they show and the address they came from.",
   "zotero": "The family's Zotero library, from a copy of zotero.sqlite: items, notes and PDF annotations, each with its citation."
  },
