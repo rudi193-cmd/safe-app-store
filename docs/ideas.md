@@ -39,8 +39,11 @@ runs faster-whisper on the machine, its versions pinned.
   `narrator-review`, never a silent find-and-replace of their words.
 - **Consent:** the recording and transcript are the narrator's, made on
   the machine, and come into a box only by their grant.
-- **First, if taken up:** `turns`, no packages; every route ends at a
-  transcript file it reads.
+- **Taken up 2026-12-06:** `turns` is built in Willow (branch
+  `ccr-868f3d8b-y05ity`, adapters/stdlib/turns): every route's .txt read a
+  turn a line by time and speaker, the interviewer named by the sealed
+  questions, `--only` for the narrator's words. Next, if wanted:
+  `transcripts --channels`, then `narrator-review`.
 
 ## HR personnel records
 
