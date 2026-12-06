@@ -48,8 +48,9 @@ The base is the archive's own add-ons and a baseline (backup, tip-pin,
 box-health, fixity, digest, why-not and the rest). The allowed list is how
 a member brings their own memories in: mail, chats, texts, Facebook's and
 Instagram's exports, photos' metadata, scans, transcripts of an oral
-history, a ride's GPX. Nothing in either reaches past the machine or hands
-a passage to an assistant.
+history, a ride's GPX, pages saved from scoot.net, a citation library.
+A member may also check a claim or a quote against the archive. Nothing
+in either reaches past the machine or hands a passage to an assistant.
 
 ## Running it
 

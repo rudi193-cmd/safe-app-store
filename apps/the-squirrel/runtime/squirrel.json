@@ -41,8 +41,11 @@
   "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up to fill the gap."
  },
  "allow": {
+  "accents": "An ancestor's name typed without its accent read as the old records write it, with the words-list lines that make it last.",
+  "bibtex": "A .bib file of the family's sources, each reference a passage, so a question names the book that said it.",
   "calendar": "A relative's .ics calendar and .vcf contacts as dated lines: the birthdays and addresses.",
   "chats": "WhatsApp and Telegram exports, a dated line a message: the family group chat.",
+  "claim-check": "A family story checked part by part against the tree and the stash: which passages hold all of it, and which names or dates no file has.",
   "in-process": "A model on the keeper's machine suggests an answer from the passages served, which waits for their seal like any other; needs its weights and a package installed.",
   "local-model": "A model on the keeper's own machine (Ollama, LM Studio, llama.cpp's server) suggests an answer in Jeles's voice, for their seal; nothing leaves the machine. suggest asks it first.",
   "mail": "A relative's .eml and .mbox exports, sender, date and subject kept: the letters, as they're written now.",
@@ -53,9 +56,13 @@
   "pdf": "Text out of PDFs: certificates, obituaries and a society's newsletters; needs pypdf installed.",
   "photos": "Photos' dates, places and captions from their own metadata; needs Pillow installed, so it is the keeper's to install.",
   "places": "KML and GeoJSON files, a place a passage: where the family lived, on a map.",
+  "quotes": "Every quote in a write-up checked against the family's files: as written, almost (and what changed), or not there.",
+  "ris": "A RIS citation export of the family's sources: each reference a passage that opens with its citation.",
   "sent-log": "Which passages went to an online model, and where: what a keeper's cloud suggestions sent.",
   "sms": "Text messages exported from a phone, a dated line each.",
-  "subtitles": "Subtitles and transcripts of a recorded interview, a line each with its time."
+  "subtitles": "Subtitles and transcripts of a recorded interview, a line each with its time.",
+  "webarchive": "Pages a relative saved in Safari as .webarchive, a county history or an old obituary, as the words they show and the address they came from.",
+  "zotero": "The family's Zotero library, from a copy of zotero.sqlite: items, notes and PDF annotations, each with its citation."
  },
  "house": {
   "mirror": {

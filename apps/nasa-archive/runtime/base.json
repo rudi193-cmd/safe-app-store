@@ -41,8 +41,11 @@
   "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up to fill the gap."
  },
  "allow": {
+  "accents": "A name typed without its accent read as the archive writes it, with the words-list lines that make it last.",
+  "bibtex": "A member's .bib file, each reference a passage, so a question about the club's history names the source that said it.",
   "calendar": "A member's .ics calendar and .vcf contacts as dated lines: which weekends were rallies.",
   "chats": "WhatsApp and Telegram exports, a dated line a message: where the scene talks now.",
+  "claim-check": "A claim about the club checked part by part against the archive: which passages hold all of it, and which parts no file names.",
   "discord": "Discord's data package, a member's messages by server and channel.",
   "in-process": "A model on the member's machine suggests an answer from the passages served, which waits for their seal like any other; needs its weights and a package installed.",
   "local-model": "A model on the member's own machine (Ollama, LM Studio, llama.cpp's server) suggests an answer in Riggs's voice, for their seal; nothing leaves the machine. suggest asks it first.",
@@ -56,13 +59,17 @@
   "pdf": "Text out of PDFs: newsletters and zines; needs pypdf installed.",
   "photos": "Photos' dates, places and captions from their own metadata; needs Pillow installed, so it is the member's to install.",
   "places": "KML and GeoJSON files, a place a passage: a ride's route, a rally's map.",
+  "quotes": "Every quote in a write-up checked against the archive: as written, almost (and what changed), or not there.",
   "reddit": "Reddit's data export: a member's posts and comments as dated lines.",
+  "ris": "A member's RIS citation export (EndNote, Zotero, Mendeley): each reference a passage that opens with its citation, for the rallies and the scene in print.",
   "sent-log": "Which passages went to an online model, and where: what a member's cloud suggestions sent.",
   "sms": "Phone texts, from an Android backup or an iPhone's copy: who was riding in, and when.",
   "strava": "Strava exports and GPX files: each ride as a dated line with its distance.",
   "subtitles": "Transcripts (.vtt, .srt) cited by timestamp: an oral history recorded and transcribed.",
   "warc": "WARC web archives, read without unpacking: a club's old site, as the Wayback Machine or Webrecorder kept it.",
-  "x-archive": "An X archive: a member's posts and messages as dated lines."
+  "webarchive": "Pages a member saved in Safari as .webarchive, scoot.net's among them, as the words they show and the address they came from.",
+  "x-archive": "An X archive: a member's posts and messages as dated lines.",
+  "zotero": "A member's Zotero library, from a copy of zotero.sqlite: items, notes and PDF annotations, each with its citation."
  },
  "house": {
   "mirror": {

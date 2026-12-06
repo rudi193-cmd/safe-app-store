@@ -24,9 +24,16 @@
   "box-health": "One line: files the box can't read, and when its record was last checked."
  },
  "allow": {
+  "accents": "A name typed without its accent read as the sources write it, with the words-list lines that make it last.",
+  "backup": "The box in one checked zip. A copy can't be called back: a claim withheld after the backup stays in it, so it is the reader's own choice, by their seal.",
+  "bibtex": "A .bib file of the society's sources, each reference a passage, so evidence on a claim names the book that holds it.",
+  "claim-check": "A narrator's claim checked part by part against the society's sources: evidence for the docket, never a verdict.",
   "local-model": "A model on this machine suggests an answer in Riggs's voice, from the passages served; nothing leaves.",
   "print": "An answer as a printable page with its sources, every claim cited to its narrator.",
-  "backup": "The box in one checked zip. A copy can't be called back: a claim withheld after the backup stays in it, so it is the reader's own choice, by their seal."
+  "quotes": "Every quote in an account checked against the sources: as written, almost (and what changed), or not there.",
+  "ris": "A RIS citation export of the society's sources on local events: each reference a passage that opens with its citation.",
+  "webarchive": "Pages saved in Safari as .webarchive, a county or newspaper page, as the words they show and the address they came from.",
+  "zotero": "The society's Zotero library, from a copy of zotero.sqlite: items, notes and PDF annotations, each with its citation."
  },
  "house": {
   "voice": "personas/riggs.md"
