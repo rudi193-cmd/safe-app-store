@@ -123,6 +123,12 @@ each in only when everyone it names has had theirs, in Willow's
 consent-register, holding that one claim back and not the narrator's rest.
 The desk stays free of Willow; the register is one record for every house.
 
+**A revocation reaches the reader's box.** A folders export carries
+`.standing.json`, the claims that may still leave by every grant the desk
+holds. A revocation makes the next export refuse and write no claim, but it
+still rewrites that list, so a reader's box (osier's `refresh`) drops the
+narrator's claims at once, without waiting for anyone's seal there.
+
 **The taker is a subject too.** A historical society's interviews are often
 taken by school volunteers, and a student's name is theirs to give, not the
 desk's. An export names the taker only on a `taker_credit` grant; without

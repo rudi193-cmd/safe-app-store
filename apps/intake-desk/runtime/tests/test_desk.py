@@ -97,6 +97,28 @@ def test_a_revoked_grant_stops_the_desk_s_export(reader):
     assert not (reader["tmp"] / "again").exists()
 
 
+def test_a_revocation_at_the_desk_reaches_the_box_with_no_seal(reader):
+    """The desk refuses its export, as before, and writes no claim; but the
+    standing list beside the last one is asked again, so the colonel's
+    claims leave the box and its index at the next refresh, though the
+    reader's grant over his folder still stands and nobody sealed a thing.
+    Slappy's stay."""
+    assert any("1999" in t for t in served(reader, "Harmon Ridge run 1999"))
+    consent_mod.revoke_all(reader["store"], "the-colonel", revoked_by="the-colonel")
+    with pytest.raises(export.ExportRefused, match="no verified publication grant"):
+        export.to_folders(reader["conn"], consent_store=reader["store"],
+                          path=reader["out"] / "testimony")  # fmt: skip
+    assert (reader["out"] / "testimony" / "the-colonel").is_dir(), "no claim written"
+    got = rt("refresh", "--box", reader["box"])
+    assert got.returncode == 0, got.stdout + got.stderr
+    assert "left out  1 file the folder's own standing list" in got.stdout
+    assert "the-colonel" not in got.stdout.split("left out")[1], "a count, never who"
+    runtime = reader["box"].with_name("lee.runtime")
+    left = every_byte(reader["box"].with_name("lee-files"), runtime / "index")
+    assert b"Harmon Ridge run was 1999" not in left and b"four miles" in left
+    assert not any("1999" in t for t in served(reader, "Harmon Ridge run 1999"))
+
+
 def test_the_reader_s_grant_taken_back_reaches_the_box(reader):
     seal(reader["box"], "grant", "--narrator", "the-colonel", "--files",
          FOLDER.format("the-colonel"), "--may", "none", "--held-by", "The Desk",
