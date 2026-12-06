@@ -1,8 +1,8 @@
 """The Intake Desk as an osier house: a reader's box over only what the desk
-let out, under each narrator's publication grant; a claim the desk withholds
-later gone from the mirror and the index at the next refresh; Riggs's card
-made from the desk's own profile; and no interview, because the desk is the
-only way in."""
+let out, a file a claim, each let in by its narrator's grant and the say of
+everyone it names; a claim the desk withholds later gone from the box and
+the index at the next refresh; Riggs's card made from the desk's own
+profile; and no interview, because the desk is the only way in."""
 
 from __future__ import annotations
 
@@ -14,7 +14,9 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from conftest import APP, HERE, addons, consent_mod, desk, export, rt  # noqa: E402
+from conftest import (  # noqa: E402
+    APP, FOLDER, HERE, addons, consent_mod, desk, export, rt, seal,
+)  # fmt: skip
 
 
 def served(reader, question: str) -> list[str]:
@@ -29,9 +31,9 @@ def every_byte(*folders: Path) -> bytes:
     )
 
 
-def test_the_house_is_a_mirror_and_a_voice_and_no_interview(reader):
+def test_the_house_is_a_voice_and_no_mirror_and_no_interview(reader):
     house = json.loads(reader["pol"].read_text())["house"]
-    assert set(house) == {"mirror", "voice"}
+    assert set(house) == {"voice"}, "narrators' words come in only by bring"
     assert house["voice"]["text"] == (HERE / "personas" / "riggs.md").read_text()
     assert "memoir" not in json.loads(reader["pol"].read_text())["required"]
 
@@ -44,19 +46,42 @@ def test_riggs_s_card_holds_every_principle_and_refusal_of_the_desk_s_profile():
     assert " ".join(profile["voice"].split()) in card
 
 
-def test_only_what_was_published_comes_in(reader):
+def test_only_what_was_published_and_granted_comes_in(reader):
+    assert reader["refreshed"].returncode == 0, reader["refreshed"].stdout
     every = every_byte(reader["box"].with_name("lee-files")).decode()
     assert "pushed it four miles" in every and "Harmon Ridge run was 1999" in every
-    assert "late both ways" not in every.replace("1 claim(s) withheld", "")
+    assert "late both ways" not in every
     assert any("four miles" in t for t in served(reader, "who pushed the bike"))
 
 
-def test_a_claim_withheld_later_leaves_the_mirror_and_the_index(reader):
-    desk.withhold(reader["conn"], claim_id=reader["year"], reason="asked to")
-    export.to_markdown(reader["conn"], consent_store=reader["store"],
-                       path=reader["out"] / "testimony.md")  # fmt: skip
+def test_a_claim_naming_someone_waits_on_their_say_alone(reader):
+    # the markdown reader keeps each file as text: CLAIM.md is CLAIM.md.txt
+    clutch = f"{FOLDER.format('slappy')}/{reader['clutch']}.md.txt"
+    said = reader["refreshed"].stdout
+    assert "2 files in, 1 held back" in said, said
+    assert "testimony: it names Dottie, who hasn't had their say" in said
+    assert (
+        "clutch was gone"
+        not in every_byte(reader["box"].with_name("lee-files")).decode()
+    )
+    assert any("four miles" in t for t in served(reader, "who pushed the bike")), (
+        "slappy's other claim came in: one file held, not the narrator's whole say"
+    )
+    seal(reader["box"], "grant", "--narrator", "Dottie", "--files", clutch,
+         "--may", "named", "--held-by", "The Desk", "--as", "subject")  # fmt: skip
     got = rt("refresh", "--box", reader["box"])
-    assert got.returncode == 0 and "0 new, 1 changed, 0 gone" in got.stdout, got.stdout
+    assert got.returncode == 0, got.stdout + got.stderr
+    assert any(
+        "clutch was gone" in t for t in served(reader, "Dottie clutch gone rally")
+    )
+
+
+def test_a_claim_withheld_later_leaves_the_box_and_the_index(reader):
+    desk.withhold(reader["conn"], claim_id=reader["year"], reason="asked to")
+    export.to_folders(reader["conn"], consent_store=reader["store"],
+                      path=reader["out"] / "testimony")  # fmt: skip
+    got = rt("refresh", "--box", reader["box"])
+    assert got.returncode == 0 and "let in again" in got.stdout, got.stdout
     runtime = reader["box"].with_name("lee.runtime")
     left = every_byte(reader["box"].with_name("lee-files"), runtime / "index")
     assert b"Harmon Ridge run was 1999" not in left and b"four miles" in left
@@ -66,9 +91,19 @@ def test_a_claim_withheld_later_leaves_the_mirror_and_the_index(reader):
 def test_a_revoked_grant_stops_the_desk_s_export(reader):
     consent_mod.revoke_all(reader["store"], "the-colonel", revoked_by="operator")
     with pytest.raises(export.ExportRefused, match="no verified publication grant"):
-        export.to_markdown(reader["conn"], consent_store=reader["store"],
-                           path=reader["tmp"] / "again.md")  # fmt: skip
-    assert not (reader["tmp"] / "again.md").exists()
+        export.to_folders(reader["conn"], consent_store=reader["store"],
+                          path=reader["tmp"] / "again")  # fmt: skip
+    assert not (reader["tmp"] / "again").exists()
+
+
+def test_the_reader_s_grant_taken_back_reaches_the_box(reader):
+    seal(reader["box"], "grant", "--narrator", "the-colonel", "--files",
+         FOLDER.format("the-colonel"), "--may", "none", "--held-by", "The Desk",
+        )  # fmt: skip
+    got = rt("refresh", "--box", reader["box"])
+    assert got.returncode == 0, got.stdout
+    every = every_byte(reader["box"].with_name("lee-files")).decode()
+    assert "Harmon Ridge" not in every and "four miles" in every
 
 
 def test_there_is_no_interview_here(reader):

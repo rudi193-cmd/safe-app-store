@@ -59,10 +59,14 @@ What `willow-stack.md` found, and what `nasa-stack.md` did with it on the
 
 ## Gaps
 
-- **Add-ons that walk one pile folder crash on a box that reads from several
-  places.** coming-up, timeline, fixity, box-health and digest stop with a
-  traceback from `kernel.folder` (CONST-VI-9) instead of refusing. Hence
-  `nasa-pile`. A fix belongs in willow.
+- **Add-ons that walk one pile folder crashed on a box that reads from
+  several places** on the 2026-12-02 run: coming-up, timeline, fixity,
+  box-health and digest stopped with a traceback from `kernel.folder`
+  (CONST-VI-9) instead of refusing. Hence `nasa-pile`. Fixed in willow
+  (issue #383, closed 2026-12-05 by #411): on a box laid with `--from`
+  those five run, and so do abbreviations, approved-only, merkle and table.
+  `nasa-pile` stays in the commands above because that run used it; the
+  stack hasn't been run over `nasa` since.
 - **A rally's month is read; its day is not, and isn't known.**
   fuzzy-dates reads `date_rally: 2003-05` as EDTF `2003-05`. timeline and
   first-mention go by the kernel's whole days, so they still date

@@ -87,13 +87,14 @@ deliberate act, not an automatic refresh.
 ## Consent
 
 Bound to [`libs/subject-consent`](../../libs/subject-consent/) — the axis built
-for a subject who is *not* the operator, which is every interview. Two scopes,
-and granting one never implies the other:
+for a subject who is *not* the operator, which is every interview. Three scopes,
+and granting one never implies another:
 
-| Scope | Means | Required for |
-|---|---|---|
-| `local_only` | may be kept on this device | filing a statement |
-| `testimony_publication` | may leave, **attributed** | export |
+| Scope | Whose | Means | Required for |
+|---|---|---|---|
+| `local_only` | the narrator's | may be kept on this device | filing a statement |
+| `testimony_publication` | the narrator's | may leave, **attributed** | export |
+| `taker_credit` | the taker's | the taker may be named with it | the taker's name in an export |
 
 `testimony_publication` is deliberately not `kb_promotion`: that scope is
 de-identified structure crossing into a shared index, and an oral-history desk
@@ -104,6 +105,34 @@ refuses the whole export and names the count — never the values, because
 naming who withheld consent is itself a disclosure. Withheld claims never
 export. Every export appends to the disclosure chain a narrator or their family
 can read.
+
+**A narrator puts their account right.** A statement is write-once: what
+was said stays as it was said. A narrator who later says *it was five
+miles, not four* files a correction (`correct --claim ID --by NARRATOR
+--text ...`), dated and added to the claim's log, and every export shows
+it beside the quote. It is theirs alone (the GDPR's right to rectification,
+Art. 16): anyone else's account of the same thing is evidence, for the
+docket. Why a claim was withheld stays in the log and never leaves.
+
+**People a claim names.** The desk checks the narrators of what it exports,
+and the narrators a claim's docket cites; someone a narrator only mentions
+("Dottie said the clutch was gone") has no grant here. They have their say
+where the testimony is read: `export --format folders` writes a file a claim
+in a folder a narrator, and a reader's box (the [runtime](runtime/)) lets
+each in only when everyone it names has had theirs, in Willow's
+consent-register, holding that one claim back and not the narrator's rest.
+The desk stays free of Willow; the register is one record for every house.
+
+**The taker is a subject too.** A historical society's interviews are often
+taken by school volunteers, and a student's name is theirs to give, not the
+desk's. An export names the taker only on a `taker_credit` grant; without
+one it says *a volunteer interviewer*, in the JSON and the markdown alike,
+and the taker's id never leaves. For a minor the grant is a parent's or
+guardian's: `--minor` refuses a grant the taker gives themselves, and the
+chain keeps who gave it. A credited export appends to the taker's own
+disclosure chain (`credited`), as it does to the narrator's. The export
+still fails closed only on the narrators' grants: a missing credit
+changes a name to a role, it never stops the record leaving.
 
 ## The interviewer is injected
 
@@ -132,9 +161,12 @@ python app.py claim --statement <id> --span 0:41 --assertion "They pushed the bi
 python app.py route --all
 python app.py docket --claim <id> --relation contradicts --source-kind vault --source-ref claim:other
 python app.py rule --claim <id> --by wrench --confidence conflicting
+python app.py correct --claim <id> --by slappy --text "It was five miles, not four."
 python app.py queue
 python app.py consent grant-publication --narrator slappy --by operator
+python app.py consent grant-credit --taker penny --minor --by "parent: jo penny"
 python app.py export --format markdown --out testimony.md
+python app.py export --format folders --out testimony   # a file a claim, for a reader's box
 ```
 
 ```bash

@@ -141,11 +141,16 @@ is kept and shown once the member seals the narrator's death
 withdrawal goes from the box at the next `refresh`. A story names other
 riders, and each holds it back until they have had their say: their own
 grant (`--as subject`), their sealed death, or the member's sealed word
-that the story isn't about them (`not-about`).
+that the story isn't about them (`not-about`). A rider who will have
+their words read by members but never handed to a model says so in
+their grant: `--not-to cloud` (Riggs may still draft on this machine) or
+`--not-to assistants` (no model at all, and not an assistant through the
+Provider).
 
 ## Riggs interviews
 
     python $OSIER/runtime.py interview ask    --box ~/nasa/box --to ~/stories/sam
+    python $OSIER/runtime.py interview models --box ~/nasa/box --to ~/stories/sam --may local
     python $OSIER/runtime.py interview answer --box ~/nasa/box --to ~/stories/sam --text "..."
     python $OSIER/runtime.py interview keep   --box ~/nasa/box --to ~/stories/sam
 
@@ -159,7 +164,11 @@ a question a day, `every: 0` whenever they ask), and it stays set.
 
 After each answer Riggs drafts one follow-up to what they said, by the
 same tiers as `suggest` (this process, a server on this machine, the cloud
-only when named, and then their words go with it). He is shown the
+only when named, and then their words go with it), and only the ones the
+member said may: `interview models --may none|local|any`, kept in their
+folder. Until they say, no model drafts, and memoir's own list goes on.
+What their grants keep from the cloud or from every model holds too, and
+the archive passages he is shown leave out files kept from his tier. He is shown the
 question, the answer and at most three of the archive's passages near it,
 as `ask` serves them, and told to ask, never to tell. His question waits;
 `keep` puts it in their list under the question answered, marked as his

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from conftest import OSIER, RUNTIME, ask, run  # noqa: E402
+from conftest import APP, OSIER, RUNTIME, ask, run  # noqa: E402
 
 
 def test_the_house_is_signed_in_with_jeles_and_the_questions(keeper):
@@ -179,3 +179,64 @@ def test_a_story_naming_a_cousin_waits_on_the_cousin_s_say(keeper):
     assert got.returncode == 0, got.stdout + got.stderr
     doc = ask(keeper, "dug the well by the orchard")
     assert any("orchard" in s["text"] for s in doc.get("served", [])), doc
+
+
+LIST = """
+import db, sap.core.gate as g
+from responder.commands.gedcom import cmd_export_known
+c = db.get_connection()
+with g.actor("journal"):
+    print(cmd_export_known(c, []))
+db.release_connection(c)
+"""
+
+
+def test_the_tree_lists_the_family_and_a_story_waits_on_whoever_it_names(keeper):
+    from conftest import addons, squirrel_env
+
+    kernel = addons.WILLOW / "kernel.py"
+    consent = addons.WILLOW / "adapters/stdlib/consent-register/consent_register.py"
+    gran = keeper["tmp"] / "stories" / "gran"
+    gran.mkdir(parents=True)
+    (gran / "2026-12-05-summers.md").write_text(
+        "# Where did you go in summer?\n\nWe went to see Hazel and Juniper every summer.\n"
+    )
+    box, folder = keeper["box"], "brought-in/markdown-narrators/gran"
+
+    def sealed(said):
+        for subj in re.findall(r"proposal:[0-9a-f]{64}", said):
+            assert run(kernel, "seal", "--box", box, subj).returncode == 0
+
+    run(OSIER / "runtime.py", "bring", "--box", box, "--reader", "markdown",
+        "--as", "narrators", "--from", gran)  # fmt: skip
+    got = run(consent, "grant", "--box", box, "--narrator", "Gran Acorn", "--files",
+              folder, "--may", "named", "--held-by", "The Acorns")  # fmt: skip
+    sealed(got.stdout)
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert "0 held back" in got.stdout, "the people add-on finds no one here"
+
+    env = {
+        **squirrel_env(keeper["tmp"]),
+        "SQUIRREL_EXPORT_DIR": str(keeper["tmp"] / "out"),
+    }
+    got = run("-c", LIST, env=env, cwd=APP)
+    assert got.returncode == 0, got.stderr
+    (family,) = (keeper["tmp"] / "out").glob("squirrel_known_*.txt")
+    # Hazel was born in 1902, past the line; Juniper in 1926, no death kept
+    assert "Hazel Acorn; Hazel; born 1902" in family.read_text()
+    assert "Juniper Acorn; Juniper\n" in family.read_text()
+    got = run(consent, "known", "--box", box, "--from", family, "--said-by", "the tree")
+    assert got.returncode == 42, got.stderr
+    sealed(got.stdout)  # the keeper's own seal, each listing
+    got = run(OSIER / "runtime.py", "refresh", "--box", box)
+    assert "it names Juniper Acorn, who hasn't had their say" in got.stdout
+    assert "Hazel Acorn" not in got.stdout, "born 110 years back: she has died"
+    doc = ask(keeper, "went to see Hazel every summer")
+    assert not any("every summer" in s["text"] for s in doc.get("served", []))
+
+    got = run(consent, "died", "--box", box, "--person", "Juniper Acorn", "--on",
+              "2025-01-01", "--said-by", "the tree")  # fmt: skip
+    sealed(got.stdout)
+    assert run(OSIER / "runtime.py", "refresh", "--box", box).returncode == 0
+    doc = ask(keeper, "went to see Hazel every summer")
+    assert any("every summer" in s["text"] for s in doc.get("served", [])), doc

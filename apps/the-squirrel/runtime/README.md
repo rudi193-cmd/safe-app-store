@@ -69,7 +69,11 @@ from the kept index (`python $OSIER/bench.py run --box BOX "question"`).
 process, then one on this machine, and the cloud only when the keeper names
 it for a question and the registrar let it in with a reason. Every reply
 waits for the keeper's seal, and Jeles's follow-up question goes in an
-elder's list only by the keeper's `keep`.
+elder's list only by the keeper's `keep`. Jeles drafts no follow-up until
+the elder has said which models may (`interview models --to
+~/stories/gran --may none|local|any`, kept in their folder); until then
+memoir's own list goes on, and what their grant keeps from machines holds
+too.
 
 **An elder's words come in only by their grant.** memoir keeps their
 answers in their own folder; the box reads them only through `bring
@@ -96,6 +100,26 @@ names Tobias, who hasn't had their say`, until Tobias gives his own grant
 death is sealed (`died`), or the keeper seals that the story isn't about
 him (`not-about --person Tobias --files FILE --said-by WHO`): another
 Tobias, the dog. Each is sealed by the keeper, then `refresh`.
+
+**The tree says who the family is.** A story says "we went to see Hazel",
+or "Bud", not always the way the people add-on finds a name. The journal's
+`@squirrel: export known` writes everyone in the tree, one a line, with the
+other names each goes by (their given name, and a nickname written in
+quotes in the tree: `Joseph "Bud" Hale`). The keeper hands it to the box:
+
+    python $WILLOW/adapters/stdlib/consent-register/consent_register.py known --box ~/acorns/box \
+        --from ~/Desktop/squirrel_known_20261205.txt --said-by "the tree"
+
+and seals each listing. From the next `refresh`, a story mentioning any of
+those names waits on that person's say, as above. Given again later, the
+file proposes only who is new or changed.
+
+**Never to a machine.** Gran may want the family to read her answers and
+still not want them handed to a model: her grant says `--not-to cloud`
+(a model on this machine may still help) or `--not-to assistants` (no
+model at all, and not an assistant through the Provider). So may anyone
+her story names, in their own grant. The keeper's own `ask` still reads
+them.
 
 ## The check
 

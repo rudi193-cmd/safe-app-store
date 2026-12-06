@@ -48,8 +48,12 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--name", default="riggs")
 
     c = sub.add_parser("consent", help="grant or revoke (operator only — never the app)")
-    c.add_argument("action", choices=["grant-keeping", "grant-publication", "revoke"])
-    c.add_argument("--narrator", required=True)
+    c.add_argument("action", choices=["grant-keeping", "grant-publication", "revoke",
+                                      "grant-credit", "revoke-credit"])
+    c.add_argument("--narrator", help="whose account (keeping, publication, revoke)")
+    c.add_argument("--taker", help="who took it (credit): named on export only on this grant")
+    c.add_argument("--minor", action="store_true",
+                   help="the taker is under age: --by is their parent or guardian")
     c.add_argument("--by", required=True)
 
     f = sub.add_parser("file", help="file a verbatim statement")
@@ -93,6 +97,11 @@ def main(argv: list[str] | None = None) -> int:
     pub = sub.add_parser("publish", help="mark a ruled claim as permitted to leave")
     pub.add_argument("--claim", required=True)
 
+    co = sub.add_parser("correct", help="the narrator's own correction, beside the claim")
+    co.add_argument("--claim", required=True)
+    co.add_argument("--by", required=True, help="the narrator: a correction is theirs alone")
+    co.add_argument("--text", required=True)
+
     w = sub.add_parser("withhold", help="stop the export, keep the record")
     w.add_argument("--claim")
     w.add_argument("--narrator")
@@ -105,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     an.add_argument("--save", help="write the current heads to this path")
 
     e = sub.add_parser("export", help="egress — fails closed")
-    e.add_argument("--format", choices=["json", "markdown"], default="json")
+    e.add_argument("--format", choices=["json", "markdown", "folders"], default="json")
     e.add_argument("--out", required=True)
 
     args = p.parse_args(argv)
@@ -119,6 +128,23 @@ def main(argv: list[str] | None = None) -> int:
         print(interviewer.load(args.name).brief())
         return 0
     if args.cmd == "consent":
+        if args.action.endswith("-credit"):
+            if not args.taker:
+                print(f"refused: {args.action} names --taker", file=sys.stderr)
+                return 2
+            try:
+                if args.action == "grant-credit":
+                    consent_mod.grant_credit(store, args.taker, args.by, minor=args.minor)
+                else:
+                    consent_mod.revoke_credit(store, args.taker, args.by)
+            except ValueError as e:
+                print(f"refused: {e}", file=sys.stderr)
+                return 2
+            print(f"{args.action}: {args.taker}")
+            return 0
+        if not args.narrator:
+            print(f"refused: {args.action} names --narrator", file=sys.stderr)
+            return 2
         if args.action == "grant-keeping":
             consent_mod.grant_keeping(store, args.narrator, args.by)
         elif args.action == "grant-publication":
@@ -172,6 +198,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "publish":
             desk.publish(conn, claim_id=args.claim)
             print("published")
+        elif args.cmd == "correct":
+            desk.correct(conn, claim_id=args.claim, by=args.by, text=args.text)
+            print("corrected")
         elif args.cmd == "withhold":
             if args.narrator:
                 print(f"withheld {desk.withhold_narrator(conn, narrator_id=args.narrator, reason=args.reason)} claim(s)")
@@ -209,7 +238,8 @@ def main(argv: list[str] | None = None) -> int:
                     print("\nHold these outside the box. A chain whose writer can also rewrite")
                     print("its anchor vouches for nothing against that writer.")
         elif args.cmd == "export":
-            fn = export.to_json if args.format == "json" else export.to_markdown
+            fn = {"json": export.to_json, "markdown": export.to_markdown,
+                  "folders": export.to_folders}[args.format]
             print(fn(conn, consent_store=store, path=args.out))
     except (desk.DeskError, export.ExportRefused, interviewer.InterviewerError,
             router.RouterError, desk_db.VaultTampered, ChainTamperError) as exc:

@@ -64,10 +64,14 @@ software.
   shown once the keeper seals the death), and a withdrawal reaches the box
   at `refresh`. A grandparent's story about a cousin waits on the
   cousin too: their own grant, their sealed death, or the keeper's sealed
-  word it isn't about them. What is still open: a name the people add-on
-  doesn't find (a nickname, "my brother") holds nothing, so only the
-  grandparent's grant guards it; and who may hear it beyond named or
-  unnamed isn't kept.
+  word it isn't about them. The tree lists the family (`export known`,
+  given names and quoted nicknames too), so a story naming anyone in it
+  waits, whether the people add-on finds the name or not. What is still
+  open: someone the tree doesn't have, or a name it doesn't hold ("my
+  brother" is listed only by the keeper, `known --in` a narrator's
+  folder), holds nothing beyond the grandparent's grant; and who may hear
+  it is kept only for machines (`--not-to cloud` or `assistants`): a
+  circle of people (the family, not the public) isn't.
 
 ## Living people
 
@@ -80,12 +84,20 @@ software.
   GEDCOM, and their sources, events, media and stash rows left out, unless
   the keeper asks `with living`. So a keeper's box, and any answer shared
   from it, holds none of it either.
+- **The 110-year line is the owner's** (2026-12-05): a person born 110
+  or more years back is taken to have died, with no record of it needed.
+  It lets an elder's story out too: `export known` ends such a person's
+  line `born YEAR` (never a living person's year, and for two of one name
+  only when both are past it), and once the keeper seals the listing, a
+  story naming them comes in at `refresh` with no death sealed. A death the
+  tree records with a year ends the line `died YEAR` the same way; a death
+  known only by a burial or a place, with no year, still waits on the
+  keeper's own `died`.
 - **What is still open.** The journal leaves as written: it is free text,
-  and a line typed about a living cousin goes with it. Whether the
-  110-year line is the family's (some use 100), whether a person with no
-  dates whose child died long ago should still count as living (the rule
-  doesn't look at relatives), and whether the living's names should leave
-  too (some trees write "Living Acorn") are the owner's.
+  and a line typed about a living cousin goes with it. Whether a person
+  with no dates whose child died long ago should still count as living
+  (the rule doesn't look at relatives), and whether the living's names
+  should leave too (some trees write "Living Acorn") are the owner's.
 
 ## Sharing with family
 
