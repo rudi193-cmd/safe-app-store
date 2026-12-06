@@ -22,7 +22,8 @@
   "seals-waiting": "What waits on the reader's seal, read from the record with no row added.",
   "digest": "One page of what the box needs: seals waiting, answers gone stale.",
   "box-health": "One line: files the box can't read, and when its record was last checked.",
-  "claim-check": "A narrator's claim checked part by part against the society's sources: evidence for the docket, never a verdict."
+  "claim-check": "A narrator's claim checked part by part against the society's sources: evidence for the docket, never a verdict.",
+  "interview-prep": "Before a session, the curator's box over what they gathered drafts the questions it raises, each beside its file; the curator seals the list, and the interviewer's sheet is made only from a sealed one."
  },
  "allow": {
   "accents": "A name typed without its accent read as the sources write it, with the words-list lines that make it last.",

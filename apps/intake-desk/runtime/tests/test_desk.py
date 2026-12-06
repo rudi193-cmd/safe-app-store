@@ -7,6 +7,7 @@ profile; and no interview, because the desk is the only way in."""
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tomllib
 from pathlib import Path
@@ -15,7 +16,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from conftest import (  # noqa: E402
-    APP, FOLDER, HERE, addons, consent_mod, desk, export, rt, seal,
+    APP, FOLDER, HERE, addons, consent_mod, desk, export, rt, run, seal,
 )  # fmt: skip
 
 
@@ -138,3 +139,55 @@ def test_claim_check_runs_in_every_box_and_sees_only_what_came_in(reader):
     got = rt("run", "--box", reader["box"], "claim-check", "ferry late both ways")
     assert "no file has  ferry" in got.stdout, got.stdout
     assert "all parts" not in got.stdout
+
+
+def test_the_curator_s_box_drafts_questions_and_the_sheet_waits_on_their_seal(
+    reader, tmp_path
+):
+    gathered = tmp_path / "gathered"
+    (gathered / "letters").mkdir(parents=True)
+    (gathered / "letters" / "run.md").write_text(
+        "The Harmon Ridge run left from Seward, NE on 1999-06-12.\n"
+        "Wrench said the ferry at Milford, NE was late both ways.\n"
+    )
+    (gathered / "letters" / "flyer.md").write_text(
+        "The Harmon Ridge run left from Seward on 1999-06-19, rain or shine.\n"
+    )
+    (gathered / "rally.jpg").write_bytes(b"\xff\xd8\xff\xe0\x00\x10JFIF\x00")
+    cur = tmp_path / "boxes" / "curator"
+    got = rt("start", "--box", cur, "--key", tmp_path / "cur.key", "--policy",
+             reader["pol"], "--registrar", reader["key"],
+             "--from", f"gathered={gathered}")  # fmt: skip
+    assert got.returncode == 0, got.stderr
+
+    got = rt(
+        "run", "--box", cur, "interview-prep", "draft", "--narrator", "the colonel"
+    )
+    assert got.returncode == 0, got.stderr
+    asked = [ln for ln in got.stdout.splitlines() if ln and ln[0] not in "#e"]
+    assert asked[0].startswith("Tell me about this photo, gathered/rally.jpg")
+    assert "What do you remember of Seward?" in asked
+    assert "What can you tell me about Wrench?" in asked
+    assert any("1999-06-12" in q and "1999-06-19" in q for q in asked), asked
+
+    sheet = tmp_path / "sheet.md"
+    got = rt("run", "--box", cur, "interview-prep", "sheet", "--narrator",
+             "the colonel", "--to", sheet)  # fmt: skip
+    assert got.returncode == 2 and "sealed" in got.stderr and not sheet.exists()
+    got = rt(
+        "run", "--box", cur, "interview-prep", "propose", "--narrator", "the colonel"
+    )
+    assert got.returncode == 42, got.stderr
+    subj = re.search(r"proposal:[0-9a-f]{64}", got.stdout)[0]
+    # the curator's own seal (the test's key), never this code's
+    assert run(addons.WILLOW / "kernel.py", "seal", "--box", cur, subj).returncode == 0
+    got = rt("run", "--box", cur, "interview-prep", "sheet", "--narrator",
+             "the colonel", "--to", sheet)  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    text = sheet.read_text()
+    assert text.startswith("# Interview prep: the colonel")
+    assert "1. Tell me about this photo, gathered/rally.jpg" in text
+    # the curator's folder is theirs: none of it reaches the reader's box
+    assert b"Harmon Ridge run left" not in every_byte(
+        reader["box"].with_name("lee-files")
+    )

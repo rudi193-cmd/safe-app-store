@@ -43,6 +43,23 @@ runtimes, with less in it on purpose:
    which parts no file names. It is evidence for the docket, never a
    verdict, and it sees only what came in: a withheld claim backs nothing.
 
+## The curator's box
+
+Before a session, the curator starts a box of their own, with the desk's
+policy, over what they gathered, read where it is kept:
+
+    python $OSIER/runtime.py start --box curator --key curator.key \
+        --policy policy.json --registrar KEY --from gathered=~/gathered/slappy
+    python $OSIER/runtime.py run --box curator interview-prep draft --narrator Slappy --to questions.txt
+    #   edit questions.txt: cut, reword, add, reorder
+    python $OSIER/runtime.py run --box curator interview-prep propose --narrator Slappy --from questions.txt
+    #   the curator seals it, with their own key (kernel.py seal ...)
+    python $OSIER/runtime.py run --box curator interview-prep sheet --narrator Slappy --to sheet.md
+
+`interview-prep` is in the base. The sheet waits on the curator's seal, and
+nothing in their folder reaches a reader's box: it is theirs, not testimony
+(a test holds both).
+
 ## Running it
 
     export WILLOW=~/github/Willow OSIER=~/github/osier

@@ -5,6 +5,7 @@ That is deliberate: the discipline is the product, and if it does not work
 with a human doing all the checking, no amount of assistance saves it.
 
     python app.py interviewers
+    python app.py brief --name riggs --prep sheet.md
     python app.py consent grant-keeping --narrator slappy --by operator
     python app.py file --narrator slappy --taker penny --body-file interview.txt
     python app.py claim --statement <id> --span 0:41 --assertion "..."
@@ -46,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
 
     b = sub.add_parser("brief", help="print an interviewer's brief")
     b.add_argument("--name", default="riggs")
+    b.add_argument("--prep", help="the curator's sheet for this session (interview-prep sheet)")
 
     c = sub.add_parser("consent", help="grant or revoke (operator only — never the app)")
     c.add_argument("action", choices=["grant-keeping", "grant-publication", "revoke",
@@ -125,7 +127,14 @@ def main(argv: list[str] | None = None) -> int:
             print(name)
         return 0
     if args.cmd == "brief":
-        print(interviewer.load(args.name).brief())
+        prep = None
+        if args.prep:
+            try:
+                prep = Path(args.prep).read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as e:
+                print(f"refused: the sheet could not be read: {type(e).__name__}", file=sys.stderr)
+                return 2
+        print(interviewer.load(args.name).brief(prep))
         return 0
     if args.cmd == "consent":
         if args.action.endswith("-credit"):

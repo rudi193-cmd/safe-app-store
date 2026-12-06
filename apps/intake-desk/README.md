@@ -150,6 +150,24 @@ refuses to open without a recorded grant; the interviewer never corrects the
 narrator mid-session (a person being fact-checked in real time stops talking);
 contradiction is a docket entry, surfaced later.
 
+### Before the session: the curator's sheet
+
+Whoever gathers material before an interview (letters, a clipping, a box of
+photos, a tape) lays a box of their own over that folder in the desk's
+runtime, and Willow's `interview-prep` drafts the questions it raises: each
+photo and recording, the places and people it names most, and where its
+papers disagree, each beside the file it came from. The curator edits the
+list and seals it; nothing is asked from a list they haven't sealed, and the
+interviewer's sheet is made only from a sealed one
+([runtime/README.md](runtime/README.md#the-curators-box)).
+
+    python app.py brief --name riggs --prep sheet.md
+
+carries that sheet after the profile's rules, under a line that says what
+it is: the curator's folder, not the narrator's word, to ask from and never
+to correct them with. The folder stays the curator's: none of it is filed
+as testimony, and none of it reaches a reader's box.
+
 ## Running it
 
 ```bash
