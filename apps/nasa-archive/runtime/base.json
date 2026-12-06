@@ -14,6 +14,7 @@
   "fixity": "The archive's files hashed again now and then, the hashes on the record, so a file changed with no edit of the member's is caught.",
   "format-rot": "Files in formats that may stop opening flagged while they can still be converted: old scans and documents read in fifty years.",
   "fuzzy-dates": "Dates a rally by its month or season when no day is written, never guessing a day.",
+  "fuzzy-people": "Says which names in the archive and what members drop in may be one person (Wren, Wren Halloway), births weighed with their doubt, for the member to seal as a listing or as two people.",
   "gather": "Brings the archive's JSON into one folder, the photo list and the site's search index left out.",
   "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a question doesn't wait on reading the archive; start and ask use it.",
   "interview-prep": "Drafts a narrator's questions from the letters, photos and flyers a member drops in, asked only once the member seals the list.",

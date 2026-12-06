@@ -75,6 +75,18 @@ the elder has said which models may (`interview models --to
 memoir's own list goes on, and what their grant keeps from machines holds
 too.
 
+**Hazel, Aunt Hazel and Hazel Acorn.** `run fuzzy-people find --to FILE`
+says which names in the tree, the stash, the journal and what was dropped
+in may be one person, and why, the births beside them weighed with their
+doubt (born 1902 fits "born about 1900"; 1951 doesn't, and those two are
+never joined). FILE is consent-register's `known --from` listing: the
+keeper cuts what isn't so and seals it, and a grant, a death or a hold
+under one name is the person's under all. No birth year goes in for
+them: a listing born 110 years back counts as one who has died, so that
+is the keeper's to add from a record they trust. `fuzzy-people apart`
+seals two names as two people, and the elder's interview asks about the
+ones still open.
+
 **What the keeper drops in becomes an elder's questions on their seal.**
 Start with `--from dropped=FOLDER` and the letters, clippings and photos
 in it are read where they are kept. `run interview-prep draft --narrator

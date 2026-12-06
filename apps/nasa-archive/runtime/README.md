@@ -197,6 +197,20 @@ at the member's pace. A list not sealed, or changed since, is refused.
 place-names finds a place by its shape ("Coldbrook, NE"), so a town
 written alone in a letter may not be asked about.
 
+## Names that may be one person
+
+    python $OSIER/runtime.py run --box ~/nasa/box fuzzy-people find --to ~/wren.txt
+    python $OSIER/runtime.py run --box ~/nasa/box consent-register known --from ~/wren.txt --said-by "the member"
+
+A letter says Wren, the archive Wren Halloway. Willow's `fuzzy-people`
+says which names may be one person and why (a first name only one full
+name has, a nickname's family word, an initial, one letter apart), and
+never joins two whose births can't meet. Its file is consent-register's
+listing: the member cuts what isn't so, and seals it; then a grant, a
+death or a hold under one name is the person's under all of them, and
+the pair is not suggested again. `fuzzy-people apart` seals two names as
+two people. interview-prep asks the narrator about the ones still open.
+
 ## The provider
 
     PROVIDER=~/github/Model-Context-Provider python $OSIER/runtime.py provider --box ~/nasa/box

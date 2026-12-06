@@ -283,7 +283,7 @@ def test_what_the_keeper_drops_in_becomes_an_elder_s_questions_on_their_seal(kee
 
     got = run(OSIER / "runtime.py", *iv, "--questions", written)
     assert got.returncode == 42, got.stderr
-    assert "4 added from the sealed list" in got.stdout
+    assert "5 added from the sealed list" in got.stdout
     assert written.read_text() == draft.read_text(), "what they sealed, word for word"
     now = (folder / "questions.txt").read_text()
     assert now.startswith(house.rstrip("\n")), "the Squirrel's own list stays as it was"
@@ -293,4 +293,29 @@ def test_what_the_keeper_drops_in_becomes_an_elder_s_questions_on_their_seal(kee
         "What do you remember of Millbrook?",
         "What can you tell me about Hazel?",
         "What can you tell me about Otis?",
+        "Are Hazel Acorn and Hazel one person, or more than one?",
     ]
+
+
+def test_names_that_may_be_one_person_become_the_keeper_s_sealed_listing(keeper):
+    """fuzzy-people finds Fern, Aunt Fern and Fern Nutkin, and Hazel and
+    Hazel Acorn; the file it writes is consent-register's, and once the
+    keeper seals the listing it is not suggested again."""
+    box, tmp, kernel = keeper["box"], keeper["tmp"], addons.WILLOW / "kernel.py"
+    rt = (OSIER / "runtime.py", "run", "--box", box)
+    got = run(*rt, "fuzzy-people", "find", "--to", tmp / "known.txt")
+    assert got.returncode == 0, got.stderr
+    assert [ln for ln in got.stdout.splitlines() if ln.startswith("maybe one")] == [
+        "maybe one  Fern Nutkin; Fern; Aunt Fern",
+        "maybe one  Hazel Acorn; Hazel",
+    ]
+    listed = [ln for ln in (tmp / "known.txt").read_text().splitlines()
+              if ln and not ln.startswith("#")]  # fmt: skip
+    assert listed == ["Fern Nutkin; Fern; Aunt Fern", "Hazel Acorn; Hazel"]
+    got = run(*rt, "consent-register", "known", "--from", tmp / "known.txt",
+              "--said-by", "the keeper")  # fmt: skip
+    assert got.returncode == 42, got.stderr
+    for subj in re.findall(r"proposal:[0-9a-f]{64}", got.stdout):
+        assert run(kernel, "seal", "--box", box, subj).returncode == 0
+    got = run(*rt, "fuzzy-people", "find")
+    assert got.returncode == 42 and "nothing to suggest" in got.stderr

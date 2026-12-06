@@ -15,6 +15,7 @@
   "fixity": "The family's files hashed again now and then, the hashes on the record, so a file changed with no edit of the keeper's is caught.",
   "format-rot": "Files in formats that may stop opening flagged while they can still be converted: old scans and documents read in fifty years.",
   "fuzzy-dates": "Dates kept with their doubt (about 1880, before 1902), never made into a day nobody wrote.",
+  "fuzzy-people": "Says which names in the tree, the stash and what the keeper drops in may be one person (Hazel, Aunt Hazel, Hazel Acorn), births weighed with their doubt, for the keeper to seal as a listing or as two people.",
   "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a question doesn't wait on reading the tree; start and ask use it.",
   "interview-prep": "Drafts an elder's questions from the letters, photos and clippings the keeper drops in, asked only once the keeper seals the list.",
   "json-paths": "Each row of the stash, sources, events and media as dotted lines, a passage a record, so a question finds the fragment, not the file.",

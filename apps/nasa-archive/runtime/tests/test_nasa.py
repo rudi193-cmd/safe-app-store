@@ -173,3 +173,38 @@ def test_what_a_member_drops_in_becomes_questions_on_their_own_seal(member):
         "What can you tell me about Wren Halloway?",
     ]
     assert "@" not in written.read_text()
+
+
+def test_wren_and_wren_halloway_become_one_by_the_member_s_seal(member):
+    """fuzzy-people finds that a dropped letter's Wren may be the archive's
+    Wren Halloway; the member seals it as consent-register's listing, and it
+    is not suggested again."""
+    import re
+
+    tmp, kernel = member["tmp"], addons.WILLOW / "kernel.py"
+    drop = tmp / "dropped"
+    drop.mkdir()
+    (drop / "letter.md").write_text("Wren said the ferry was late.\n")
+    box = tmp / "boxes" / "kit"
+    got = rt("start", "--box", box, "--key", tmp / "kit.key", "--archive",
+             member["archive"], "--policy", member["pol"], "--registrar",
+             member["key"], "--from", f"dropped={drop}")  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    got = rt("run", "--box", box, "fuzzy-people", "find", "--to", tmp / "known.txt")
+    assert got.returncode == 0, got.stderr
+    assert got.stdout.splitlines()[:2] == [
+        "maybe one  Wren Halloway; Wren",
+        "           Wren: only Wren Halloway has that first name"
+        " (nasa-archive/site/web/rallies.html.window._RALLY_DATA.txt:6)",
+    ]
+    got = rt("run", "--box", box, "consent-register", "known", "--from",
+             tmp / "known.txt", "--said-by", "the member")  # fmt: skip
+    assert got.returncode == 42, got.stderr
+    (subj,) = re.findall(r"proposal:[0-9a-f]{64}", got.stdout)
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+    got = rt("run", "--box", box, "consent-register", "about", "--person", "Wren")
+    assert (
+        "Wren Halloway, also Wren, in the whole box, as the member said" in got.stdout
+    )
+    got = rt("run", "--box", box, "fuzzy-people", "find")
+    assert got.returncode == 42 and "nothing to suggest" in got.stderr
