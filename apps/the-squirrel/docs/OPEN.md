@@ -65,8 +65,11 @@ software.
   transcript read by `turns`, the narrator's turns alone, waiting on their
   grant. Since 2026-12-06 the narrator corrects their own transcript
   (`narrator-review`, in the base): one line's words each, made only once
-  they seal it in a box over their own folder, the original kept. Still
-  open: a one-track recording's lines have no speaker until someone marks
+  they seal it in a box over their own folder, the original kept; each
+  is salted and asked about by its file, never its words, and `forget
+  --file` lists what to delete when a narrator asks to go. A child's
+  grant is given by a parent or guardian until the day they come of age
+  (consent-register's `--of-age`). Still open: a one-track recording's lines have no speaker until someone marks
   them, and a correction is typed at a command line, not yet a page the
   narrator reads and taps; a speaker's label typed wrong is
   said, never joined, until `--as` joins it; the small Whisper model

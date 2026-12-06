@@ -164,15 +164,22 @@ correction is sealed. Not built.
   recorded", reached by accident. Their voice is still in the recording
   and the full transcript.
 
-What no side has: a minor as narrator. consent-register knows no age, so
-a child's own grant is taken as an adult's unless the keeper writes
-`--given-by`; and nothing asks the child again when they come of age,
-when their own say should replace their parent's. And narrator-review
-keeps every line's old words in the record by design ("the original
-stays"), which is the opposite of "nothing a child couldn't erase":
-consent-register salts its records so `forget` can take a person out,
-and narrator-review has no `forget` yet. Rally videos and news footage
-hold children in crowds, with no grant from anyone.
+A minor as narrator, closed 2026-12-06 in Willow: consent-register's
+`grant --given-by WHO --of-age DATE` is a parent's or guardian's grant
+that ends on the day the child comes of age, so their files are held
+until they give their own; the keeper gives the day, since the age is the
+law's where they live (19 in Nebraska). A sealed listing's `--born` year
+that makes the narrator under 18 anywhere refuses their own grant, and
+one given for them without the day. And narrator-review's corrections are
+salted and asked about by file, never by their words, with a `forget
+--file PATH` that lists what to delete, as consent-register's does for a
+person: "nothing a child couldn't erase", for the corrections at least.
+
+Still open: the Intake Desk's `--minor` credit grant (a student
+volunteer's) doesn't end at majority the same way; a listing gives only a
+year, so a narrator in the year they turn 18 is the keeper's day to give;
+and rally videos and news footage hold children in crowds, with no grant
+from anyone.
 
 **Keeping and forgetting.** The archives keep everything and correct
 beside it; the table forgets the play on purpose and keeps only what a
