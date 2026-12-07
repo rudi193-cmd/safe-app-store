@@ -48,8 +48,9 @@ The base is the archive's own add-ons and a baseline (backup, tip-pin,
 box-health, fixity, digest, why-not and the rest). The allowed list is how
 a member brings their own memories in: mail, chats, texts, Facebook's and
 Instagram's exports, photos' metadata, scans, transcripts of an oral
-history, a ride's GPX. Nothing in either reaches past the machine or hands
-a passage to an assistant.
+history, a ride's GPX, pages saved from scoot.net, a citation library.
+A member may also check a claim or a quote against the archive. Nothing
+in either reaches past the machine or hands a passage to an assistant.
 
 ## Running it
 
@@ -175,6 +176,74 @@ as `ask` serves them, and told to ask, never to tell. His question waits;
 (`keep --text` in the member's own words), and memoir asks it next. `drop`
 lets it go. Nothing Riggs says goes in a list, or a box, but by the
 member's keep.
+
+## What a member drops in
+
+    python $OSIER/runtime.py start --box ~/nasa/box ... --from dropped=~/nasa-drop
+    python $OSIER/runtime.py run --box ~/nasa/box interview-prep draft   --narrator Sam --to ~/sam-draft.txt
+    python $OSIER/runtime.py run --box ~/nasa/box interview-prep propose --narrator Sam --from ~/sam-draft.txt
+    python $OSIER/runtime.py interview ask --box ~/nasa/box --to ~/stories/sam \
+        --questions ~/nasa/box/written/interview-prep/sam/questions.txt
+
+Letters, flyers and photos a member drops in a folder are read where they
+are kept, beside the archive. Willow's `interview-prep` drafts questions
+from both: each photo by name, then the places and people named most (the
+narrator left out), then where two papers give one thing different dates.
+The member edits the draft (`people` takes a capitalised word for a name
+now and then) and seals it with the kernel's own `seal`; nothing is asked
+before. Given to `interview ask`, the sealed list adds its new questions
+at the end of the narrator's, once each; NASA's own stay as they were,
+at the member's pace. A list not sealed, or changed since, is refused.
+place-names finds a place by its shape ("Coldbrook, NE"), so a town
+written alone in a letter may not be asked about.
+
+## Names that may be one person
+
+    python $OSIER/runtime.py run --box ~/nasa/box fuzzy-people find --to ~/wren.txt
+    python $OSIER/runtime.py run --box ~/nasa/box consent-register known --from ~/wren.txt --said-by "the member"
+
+A letter says Wren, the archive Wren Halloway. Willow's `fuzzy-people`
+says which names may be one person and why (a first name only one full
+name has, a nickname's family word, an initial, one letter apart), and
+never joins two whose births can't meet. Its file is consent-register's
+listing: the member cuts what isn't so, and seals it; then a grant, a
+death or a hold under one name is the person's under all of them, and
+the pair is not suggested again. `fuzzy-people apart` seals two names as
+two people. interview-prep asks the narrator about the ones still open.
+
+## A recorded interview
+
+    pip install -r $WILLOW/adapters/deps/transcripts/requirements.txt   # once, and only for this
+    python $WILLOW/adapters/deps/transcripts/transcripts.py mirror --from ~/recordings --to ~/kit-transcript \
+        --model ~/models/whisper-turbo --channels "Interviewer=left; Kit=right" --words ~/wren.txt
+    python $OSIER/runtime.py bring --box ~/nasa/box --reader turns --as narrators --from ~/kit-transcript \
+        --option --questions --option questions.txt --option --only --option Kit
+
+A rally story told aloud comes in as Kit's own words. Willow's
+`transcripts` (on the allowed list: it needs faster-whisper, and a
+Whisper model folder already on the member's machine; nothing is
+fetched, nothing sent) writes the recording out as lines by time; with a
+mic each, a stereo track a speaker, every line under the name of who
+said it, never a guess. `turns`, in the base, reads that transcript, or
+one WhisperX or noScribe wrote: the questions on NASA's list (or the
+member's sealed one) say who interviewed, and `--only` keeps Kit's turns,
+so the questions put to Kit stay out. Kit's label is Kit's name (`--as
+S01=Kit` for a labelled transcript): a label "Narrator" would be one
+more person the story names, held back for their say. Then it waits, as
+any narrator's words do, for Kit's grant.
+
+    python $WILLOW/kernel.py init --box ~/kit-review --from heard=$HOME/kit-transcript --key ~/kit.key  # Kit's own key
+    python $WILLOW/adapters/stdlib/narrator-review/narrator_review.py fix --box ~/kit-review \
+        --file heard/tape-1.txt --line 12 --was "an 80" --to "the Navy" --by Kit --why misheard
+    python $WILLOW/adapters/stdlib/narrator-review/narrator_review.py mirror --box ~/kit-review \
+        --from ~/kit-transcript --to ~/kit-corrected
+
+Kit corrects Kit's own words. Read back, each line the machine misheard is
+one correction, that line's words and what they should say, proposed in a
+box over the transcript with Kit's key: it stands only by Kit's seal, on
+Kit's seal page. `mirror` writes the corrected copy; the transcript the
+machine wrote is never changed, and the record keeps what each line said
+before. `bring` then reads `~/kit-corrected`.
 
 ## The provider
 

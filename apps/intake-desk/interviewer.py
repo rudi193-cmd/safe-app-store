@@ -30,6 +30,13 @@ CONSENT_SCRIPT = (
 )
 
 
+PREP_HEAD = (
+    "BEFORE THIS SESSION, the curator's approved questions and notes. They come "
+    "from the curator's folder, not from the narrator: ask from them, never read "
+    "them out as fact, and never use them to correct what the narrator says."
+)
+
+
 class InterviewerError(Exception):
     pass
 
@@ -45,11 +52,13 @@ class Interviewer:
     follow_ups: tuple[str, ...]
     refusals: tuple[str, ...]
 
-    def brief(self) -> str:
+    def brief(self, prep: str | None = None) -> str:
         """The profile, rendered for whatever conducts the session.
 
         Deliberately plain text: this is handed to a model when one is
-        available, and read by a human taker when one is not.
+        available, and read by a human taker when one is not. `prep` is the
+        curator's sheet for this session (interview-prep's, made only from a
+        list the curator sealed), carried after the rules it serves.
         """
         lines = [
             f"You are {self.full_name}. You are conducting an intake for: {self.domain}.",
@@ -62,6 +71,8 @@ class Interviewer:
         lines += [f"  - {f}" for f in self.follow_ups]
         lines += ["", "YOU DO NOT:"]
         lines += [f"  - {r}" for r in self.refusals]
+        if prep and prep.strip():
+            lines += ["", PREP_HEAD, "", prep.strip()]
         return "\n".join(lines)
 
 

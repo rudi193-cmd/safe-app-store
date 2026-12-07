@@ -24,15 +24,17 @@ parent's or guardian's.
 The software names the interviewer on an export only on their credit grant
 (the desk's `taker_credit`); without it the record says *a volunteer
 interviewer*. For a volunteer under 18 the grant is the parent's or
-guardian's (`--minor`). The GDPR's age for a child's own consent online is
-16, lower in some countries (13 at the least); a society outside the EU can
-simply use 18.
+guardian's (`--minor`), and it ends the day they come of age
+(`--of-age`): from then their name appears only on their own word, asked
+anew. The GDPR's age for a child's own consent online is 16, lower in some
+countries (13 at the least); a society outside the EU can simply use the
+age of majority where it is (18 in most states, 19 in Nebraska).
 
 ---
 
 **Volunteer permission: [society name] oral history project**
 
-Volunteer: ______________________  Age: ____  School: ______________
+Volunteer: ______________________  Date of birth: __________  School: ______________
 
 Parent or guardian: ______________________  Contact: ______________
 
@@ -40,9 +42,12 @@ Parent or guardian: ______________________  Contact: ______________
    always with another volunteer or an adult present.
 2. Credit: [ ] My child's name may appear with the interviews they took.
    [ ] Name them only as "a volunteer interviewer".
-3. I can change either answer at any time by telling [contact].
+3. I can change either answer at any time by telling [contact]. When my
+   child comes of age, the society asks them, not me.
 
 Signed (parent or guardian): ______________________  Date: __________
 
 **For the keeper.** If 2 says their name may appear, record it:
-`python app.py consent grant-credit --taker ID --minor --by "parent: NAME"`.
+`python app.py consent grant-credit --taker ID --minor --by "parent: NAME" --of-age DATE`,
+the DATE their birthday in the year they come of age. Put that day in the
+society's calendar: on it, ask the volunteer themselves.

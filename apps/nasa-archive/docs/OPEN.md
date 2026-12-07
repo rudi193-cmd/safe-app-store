@@ -2,7 +2,8 @@
 
 What NASA, the North America Scootering Archive, doesn't do yet, what is
 wrong in it now, and what waits on a decision. Each is a question for the
-owner before it is built. Gathered 2026-12-02 from the store's issues,
+owner before it is built. Ideas no house has taken up yet are in the
+store's [ideas](../../../docs/ideas.md). Gathered 2026-12-02 from the store's issues,
 [README.md](../README.md), [SPEC.md](../SPEC.md), and the rebuild from
 Willow pieces mapped in [box/README.md](../box/README.md), whose Gaps
 section keeps the rebuild's own and isn't copied here.
@@ -82,6 +83,22 @@ correct, through its own corrections (claim, seal), not by a quiet edit.
   grant; no one has sat down to it. Other people's stories in the owner's
   notes (who died and how, who left the club and why) wait on their own
   narrators, or their families, and a grant.
+- **A recorded interview, and what it still lacks** (2026-12-06; how it
+  came about, and the test on public oral histories, are in the store's
+  [ideas](../../../docs/ideas.md#voice-input)). A recording is transcribed
+  on the member's machine (`transcripts`, on the allowed list) and a
+  transcript read by `turns`, the narrator's turns alone, waiting on their
+  grant. Since 2026-12-06 the narrator corrects their own transcript
+  (`narrator-review`, in the base): one line's words each, made only once
+  they seal it in a box over their own folder, the original kept; each
+  is salted and asked about by its file, never its words, and `forget
+  --file` lists what to delete when a narrator asks to go. A child's
+  grant is given by a parent or guardian until the day they come of age
+  (consent-register's `--of-age`). Still open: a one-track recording's lines have no speaker until someone marks
+  them, and a correction is typed at a command line, not yet a page the
+  narrator reads and taps; a speaker's label typed wrong is
+  said, never joined, until `--as` joins it; the small Whisper model
+  mishears ("join an 80" for the Navy), and a larger one isn't tried.
 - **Nicknames and names.** Willow's nicknames add-on reads the scene's
   way now (2026-12-02): a nickname in quotes beside a name, only where a
   file writes the two together. What it writes is a words list, kept

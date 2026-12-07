@@ -75,6 +75,51 @@ the elder has said which models may (`interview models --to
 memoir's own list goes on, and what their grant keeps from machines holds
 too.
 
+**Hazel, Aunt Hazel and Hazel Acorn.** `run fuzzy-people find --to FILE`
+says which names in the tree, the stash, the journal and what was dropped
+in may be one person, and why, the births beside them weighed with their
+doubt (born 1902 fits "born about 1900"; 1951 doesn't, and those two are
+never joined). FILE is consent-register's `known --from` listing: the
+keeper cuts what isn't so and seals it, and a grant, a death or a hold
+under one name is the person's under all. No birth year goes in for
+them: a listing born 110 years back counts as one who has died, so that
+is the keeper's to add from a record they trust. `fuzzy-people apart`
+seals two names as two people, and the elder's interview asks about the
+ones still open.
+
+**An elder's interview, recorded.** Willow's `transcripts` (on the allowed
+list: it needs faster-whisper and a Whisper model folder already on the
+keeper's machine, and fetches and sends nothing) writes a recording as
+lines by time, a track a speaker when each had a mic; `--words` with the
+fuzzy-people file spells the family's names as the tree does. `bring
+--reader turns --as narrators --option --questions --option
+questions.txt --option --as --option "SPEAKER_01=Gran Acorn" --option
+--only --option "Gran Acorn"` brings in the elder's turns alone, the
+family's questions saying who asked them, and they wait on the elder's
+grant like a written story. Name the elder's label by their name: a
+label "Narrator" is one more person named, held back for their say.
+
+**The elder corrects their own words.** The machine mishears: a name, a
+town, a word in an accent. Read the transcript back to the elder, and
+each line they want changed is a correction (`narrator-review fix`:
+that line's words, what they should say, who asked, why), proposed in a
+box laid over the transcript's folder with the elder's own key, so each
+stands only by their seal, from their seal page. `narrator-review
+mirror` writes the corrected copy beside the original, which is never
+written; `bring` reads the corrected copy. A correction whose words a
+new transcript no longer holds is said, never guessed.
+
+**What the keeper drops in becomes an elder's questions on their seal.**
+Start with `--from dropped=FOLDER` and the letters, clippings and photos
+in it are read where they are kept. `run interview-prep draft --narrator
+"Aunt Fern" --to FILE` writes questions from them and the tree (each
+photo, the places and people named most, where dates disagree); the
+keeper cuts what isn't so ("Mother" read as a name), `propose --from
+FILE`, and seals it. `interview ask --questions
+BOX/written/interview-prep/aunt-fern/questions.txt` then adds the new
+questions after the Squirrel's own, once each; a list not sealed is
+refused.
+
 **An elder's words come in only by their grant.** memoir keeps their
 answers in their own folder; the box reads them only through `bring
 --reader markdown --as narrators`, and osier lets in only the files a

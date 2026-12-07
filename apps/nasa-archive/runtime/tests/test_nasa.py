@@ -126,3 +126,124 @@ def test_the_roster_marks_a_death_a_member_sealed_and_no_other(member):
     assert wren.endswith(", died 2025-06-01"), got.stdout
     got = rt("run", "--box", member["box"], "people", "wren halloway")
     assert got.stdout.splitlines()[0].endswith("died, as the Larkfield club said")
+
+
+def test_what_a_member_drops_in_becomes_questions_on_their_own_seal(member):
+    """A letter and a photo dropped in, read where they are kept: interview-prep
+    drafts from them, nothing is asked until the member seals the list, and
+    then its new questions join NASA's at the end."""
+    tmp, kernel = member["tmp"], addons.WILLOW / "kernel.py"
+    drop = tmp / "dropped"
+    drop.mkdir()
+    (drop / "letter.md").write_text(
+        "We rode out to Ashby Falls that summer.\nTomas said the clutch went at the bridge.\n"
+    )
+    (drop / "rally-1998.jpg").write_bytes(b"\xff\xd8\xff\xe0\x00\x10JFIF\x00")
+    box = tmp / "boxes" / "kit"
+    got = rt("start", "--box", box, "--key", tmp / "kit.key", "--archive",
+             member["archive"], "--policy", member["pol"], "--registrar",
+             member["key"], "--from", f"dropped={drop}")  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    folder = tmp / "kit-story"
+    folder.mkdir()
+    assert rt("interview", "ask", "--box", box, "--to", folder).returncode == 42
+    nasa = (folder / "questions.txt").read_text()
+
+    got = rt("run", "--box", box, "interview-prep", "propose", "--narrator", "Kit")
+    assert got.returncode == 42, got.stderr
+    subj = next(w for w in got.stdout.split() if w.startswith("proposal:"))
+    written = box / "written" / "interview-prep" / "kit" / "questions.txt"
+    got = rt("interview", "ask", "--box", box, "--to", folder, "--questions", written)
+    assert got.returncode == 2, "not asked before the member's seal"
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+
+    got = rt("interview", "ask", "--box", box, "--to", folder, "--questions", written)
+    assert got.returncode == 42, got.stderr
+    assert "5 added from the sealed list" in got.stdout
+    now = (folder / "questions.txt").read_text()
+    assert now.startswith(nasa.rstrip("\n")), "NASA's own list stays as it was"
+    assert "every: 3 days" in now and now.count("every:") == 1
+    assert "question 1 of 18: What was your first scooter" in got.stdout
+    # what was dropped in, and what the archive names most, its notes' email never
+    assert now.split("# added from the list sealed in kit\n")[1].splitlines() == [
+        "Tell me about this photo, dropped/rally-1998.jpg: who is in it, where, and when?",
+        "What do you remember of Harmon Ridge?",
+        "What do you remember of Larkfield?",
+        "What can you tell me about Tomas?",
+        "What can you tell me about Wren Halloway?",
+    ]
+    assert "@" not in written.read_text()
+
+
+def test_wren_and_wren_halloway_become_one_by_the_member_s_seal(member):
+    """fuzzy-people finds that a dropped letter's Wren may be the archive's
+    Wren Halloway; the member seals it as consent-register's listing, and it
+    is not suggested again."""
+    import re
+
+    tmp, kernel = member["tmp"], addons.WILLOW / "kernel.py"
+    drop = tmp / "dropped"
+    drop.mkdir()
+    (drop / "letter.md").write_text("Wren said the ferry was late.\n")
+    box = tmp / "boxes" / "kit"
+    got = rt("start", "--box", box, "--key", tmp / "kit.key", "--archive",
+             member["archive"], "--policy", member["pol"], "--registrar",
+             member["key"], "--from", f"dropped={drop}")  # fmt: skip
+    assert got.returncode == 0, got.stderr
+    got = rt("run", "--box", box, "fuzzy-people", "find", "--to", tmp / "known.txt")
+    assert got.returncode == 0, got.stderr
+    assert got.stdout.splitlines()[:2] == [
+        "maybe one  Wren Halloway; Wren",
+        "           Wren: only Wren Halloway has that first name"
+        " (nasa-archive/site/web/rallies.html.window._RALLY_DATA.txt:6)",
+    ]
+    got = rt("run", "--box", box, "consent-register", "known", "--from",
+             tmp / "known.txt", "--said-by", "the member")  # fmt: skip
+    assert got.returncode == 42, got.stderr
+    (subj,) = re.findall(r"proposal:[0-9a-f]{64}", got.stdout)
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+    got = rt("run", "--box", box, "consent-register", "about", "--person", "Wren")
+    assert (
+        "Wren Halloway, also Wren, in the whole box, as the member said" in got.stdout
+    )
+    got = rt("run", "--box", box, "fuzzy-people", "find")
+    assert got.returncode == 42 and "nothing to suggest" in got.stderr
+
+
+def test_a_recorded_interview_comes_in_as_the_narrator_s_words_alone(member):
+    """Kit's interview, transcribed with a speaker label a turn: turns names
+    the interviewer by NASA's own questions and Kit's label by Kit's name,
+    and --only keeps Kit's words; they come in by Kit's grant, the
+    questions put to Kit never."""
+    import re
+
+    tmp, box, kernel = member["tmp"], member["box"], addons.WILLOW / "kernel.py"
+    consent = addons.WILLOW / "adapters/stdlib/consent-register/consent_register.py"
+    kit = tmp / "recorded" / "kit"
+    kit.mkdir(parents=True)
+    (kit / "2026-12-06-first-scooter.txt").write_text(
+        "S00: What was your first scooter, and how did you come by it?\n"
+        "S01: A rusty one off my uncle,\n  bought for the price of a tank of petrol.\n"
+        "S00: Where did it take you first?\nS01: To the coast, and it seized halfway.\n"
+    )
+    folder = "brought-in/turns-narrators/kit"
+    got = rt("bring", "--box", box, "--reader", "turns", "--as", "narrators",
+             "--from", kit, "--option", "--questions", "--option", HERE / "questions.txt",
+             "--option", "--as", "--option", "S01=Kit", "--option", "--only",
+             "--option", "Kit")  # fmt: skip
+    assert "no standing grant" in got.stdout, got.stdout + got.stderr
+
+    got = run(consent, "grant", "--box", box, "--narrator", "Kit", "--files", folder,
+              "--may", "named", "--held-by", "NASA")  # fmt: skip
+    (subj,) = re.findall(r"proposal:[0-9a-f]{64}", got.stdout)
+    assert run(kernel, "seal", "--box", box, subj).returncode == 0
+    got = rt("refresh", "--box", box)
+    assert got.returncode == 0, got.stdout + got.stderr
+    doc = json.loads(rt("ask", "--box", box, "price of a tank of petrol").stdout)
+    (said,) = [s for s in doc["served"] if "petrol" in s["text"]]
+    assert said["where"] == folder + "/2026-12-06-first-scooter.txt.txt:1"
+    mirrored = box.with_name("sam-files") / folder / "2026-12-06-first-scooter.txt.txt"
+    assert mirrored.read_text() == (
+        "Kit: A rusty one off my uncle, bought for the price of a tank of petrol.\n"
+        "Kit: To the coast, and it seized halfway.\n"
+    )

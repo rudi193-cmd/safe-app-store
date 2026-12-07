@@ -123,13 +123,22 @@ each in only when everyone it names has had theirs, in Willow's
 consent-register, holding that one claim back and not the narrator's rest.
 The desk stays free of Willow; the register is one record for every house.
 
+**A revocation reaches the reader's box.** A folders export carries
+`.standing.json`, the claims that may still leave by every grant the desk
+holds. A revocation makes the next export refuse and write no claim, but it
+still rewrites that list, so a reader's box (osier's `refresh`) drops the
+narrator's claims at once, without waiting for anyone's seal there.
+
 **The taker is a subject too.** A historical society's interviews are often
 taken by school volunteers, and a student's name is theirs to give, not the
 desk's. An export names the taker only on a `taker_credit` grant; without
 one it says *a volunteer interviewer*, in the JSON and the markdown alike,
 and the taker's id never leaves. For a minor the grant is a parent's or
 guardian's: `--minor` refuses a grant the taker gives themselves, and the
-chain keeps who gave it. A credited export appends to the taker's own
+chain keeps who gave it. It stands until the day they come of age
+(`--of-age DATE`, needed with `--minor`; the age is the law's where they
+live, 19 in Nebraska) and ends then: from that day an export names the
+role again until they give their own credit. A credited export appends to the taker's own
 disclosure chain (`credited`), as it does to the narrator's. The export
 still fails closed only on the narrators' grants: a missing credit
 changes a name to a role, it never stops the record leaving.
@@ -150,6 +159,24 @@ refuses to open without a recorded grant; the interviewer never corrects the
 narrator mid-session (a person being fact-checked in real time stops talking);
 contradiction is a docket entry, surfaced later.
 
+### Before the session: the curator's sheet
+
+Whoever gathers material before an interview (letters, a clipping, a box of
+photos, a tape) lays a box of their own over that folder in the desk's
+runtime, and Willow's `interview-prep` drafts the questions it raises: each
+photo and recording, the places and people it names most, and where its
+papers disagree, each beside the file it came from. The curator edits the
+list and seals it; nothing is asked from a list they haven't sealed, and the
+interviewer's sheet is made only from a sealed one
+([runtime/README.md](runtime/README.md#the-curators-box)).
+
+    python app.py brief --name riggs --prep sheet.md
+
+carries that sheet after the profile's rules, under a line that says what
+it is: the curator's folder, not the narrator's word, to ask from and never
+to correct them with. The folder stays the curator's: none of it is filed
+as testimony, and none of it reaches a reader's box.
+
 ## Running it
 
 ```bash
@@ -164,7 +191,7 @@ python app.py rule --claim <id> --by wrench --confidence conflicting
 python app.py correct --claim <id> --by slappy --text "It was five miles, not four."
 python app.py queue
 python app.py consent grant-publication --narrator slappy --by operator
-python app.py consent grant-credit --taker penny --minor --by "parent: jo penny"
+python app.py consent grant-credit --taker penny --minor --by "parent: jo penny" --of-age 2029-05-01
 python app.py export --format markdown --out testimony.md
 python app.py export --format folders --out testimony   # a file a claim, for a reader's box
 ```

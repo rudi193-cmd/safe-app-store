@@ -15,11 +15,14 @@
   "fixity": "The family's files hashed again now and then, the hashes on the record, so a file changed with no edit of the keeper's is caught.",
   "format-rot": "Files in formats that may stop opening flagged while they can still be converted: old scans and documents read in fifty years.",
   "fuzzy-dates": "Dates kept with their doubt (about 1880, before 1902), never made into a day nobody wrote.",
+  "fuzzy-people": "Says which names in the tree, the stash and what the keeper drops in may be one person (Hazel, Aunt Hazel, Hazel Acorn), births weighed with their doubt, for the keeper to seal as a listing or as two people.",
   "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a question doesn't wait on reading the tree; start and ask use it.",
+  "interview-prep": "Drafts an elder's questions from the letters, photos and clippings the keeper drops in, asked only once the keeper seals the list.",
   "json-paths": "Each row of the stash, sources, events and media as dotted lines, a passage a record, so a question finds the fragment, not the file.",
   "kept-clash": "Two relatives' answers that disagree, both kept side by side, neither overwritten.",
   "markdown": "The keeper's journal as the text it shows: what was found, and when.",
   "memoir": "Asks an elder a question at a time and keeps their answers in their own folder: the oral history.",
+  "narrator-review": "A relative's corrections to their own transcript, one line's words each, made only once they seal them in a box over their own folder; the transcript the machine wrote stays as it was.",
   "nicknames": "A nickname in quotes beside a name, as a words list kept outside the box: a search for one finds the other, nothing published.",
   "on-this-day": "What happened on this date in earlier years: who was born, married or buried.",
   "parallel-read": "Runs a reader over many folders at once, one worker a core, the same bytes as one at a time; bring uses it.",
@@ -37,12 +40,16 @@
   "three-two-one": "How many verified copies of the box exist and where, held to three copies on two kinds of storage, one away from home: the tree outlives a house fire.",
   "timeline": "One person, or one branch, as a dated timeline, every line cited.",
   "tip-pin": "Where the record ends, written where Willow can't reach, so rows cut off the end are caught; a chain alone catches an edit, not a cut.",
+  "turns": "A recorded interview with a relative, transcribed, as turns, each line cited by speaker and time; the interviewer named by the sealed question list, and --only keeps the relative's words apart from the questions.",
   "what-changed": "What's new, edited or gone in the box's files since the last check, as fingerprint rows.",
   "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up to fill the gap."
  },
  "allow": {
+  "accents": "An ancestor's name typed without its accent read as the old records write it, with the words-list lines that make it last.",
+  "bibtex": "A .bib file of the family's sources, each reference a passage, so a question names the book that said it.",
   "calendar": "A relative's .ics calendar and .vcf contacts as dated lines: the birthdays and addresses.",
   "chats": "WhatsApp and Telegram exports, a dated line a message: the family group chat.",
+  "claim-check": "A family story checked part by part against the tree and the stash: which passages hold all of it, and which names or dates no file has.",
   "in-process": "A model on the keeper's machine suggests an answer from the passages served, which waits for their seal like any other; needs its weights and a package installed.",
   "local-model": "A model on the keeper's own machine (Ollama, LM Studio, llama.cpp's server) suggests an answer in Jeles's voice, for their seal; nothing leaves the machine. suggest asks it first.",
   "mail": "A relative's .eml and .mbox exports, sender, date and subject kept: the letters, as they're written now.",
@@ -53,9 +60,14 @@
   "pdf": "Text out of PDFs: certificates, obituaries and a society's newsletters; needs pypdf installed.",
   "photos": "Photos' dates, places and captions from their own metadata; needs Pillow installed, so it is the keeper's to install.",
   "places": "KML and GeoJSON files, a place a passage: where the family lived, on a map.",
+  "quotes": "Every quote in a write-up checked against the family's files: as written, almost (and what changed), or not there.",
+  "ris": "A RIS citation export of the family's sources: each reference a passage that opens with its citation.",
   "sent-log": "Which passages went to an online model, and where: what a keeper's cloud suggestions sent.",
   "sms": "Text messages exported from a phone, a dated line each.",
-  "subtitles": "Subtitles and transcripts of a recorded interview, a line each with its time."
+  "subtitles": "Subtitles and transcripts of a recorded interview, a line each with its time.",
+  "transcripts": "A keeper's recording of a relative transcribed on their own machine, with a Whisper model folder they already have; a mic a speaker gives each line its speaker. Needs faster-whisper installed.",
+  "webarchive": "Pages a relative saved in Safari as .webarchive, a county history or an old obituary, as the words they show and the address they came from.",
+  "zotero": "The family's Zotero library, from a copy of zotero.sqlite: items, notes and PDF annotations, each with its citation."
  },
  "house": {
   "mirror": {

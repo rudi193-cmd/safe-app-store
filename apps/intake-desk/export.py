@@ -29,6 +29,14 @@ from desk import quoted
 #: what marks a folder an earlier to_folders wrote, so the next may replace it
 MARK = ".intake-desk-export"
 
+#: which of a folders export's files still stand ({"files": [NARRATOR/CLAIM.md,
+#: ...]}), written with every export and rewritten at every refusal, so a
+#: reader's box (osier's bring --as narrators, and its refresh) lets in only
+#: those: a narrator who revokes here is gone from it at its next refresh,
+#: though the export that names them refused and the reader's own grant
+#: still stands. One consent record, this desk's, read on both sides.
+STANDING = ".standing.json"
+
 
 class ExportRefused(Exception):
     """Fail-closed. The desk declines the whole export rather than part of it."""
@@ -220,6 +228,30 @@ def to_markdown(conn: sqlite3.Connection, *, consent_store: Path | str, path: Pa
     return dest
 
 
+def _write_standing(folder: Path, files: list[str]) -> None:
+    """The standing list, swapped in whole, so a reader never reads half."""
+    tmp = folder / (STANDING + ".tmp")
+    tmp.write_text(json.dumps({"files": sorted(files)}, indent=1) + "\n", encoding="utf-8")
+    tmp.replace(folder / STANDING)
+
+
+def _still_standing(conn: sqlite3.Connection, consent_store, folder: Path) -> list[str]:
+    """Which files of the last folders export may still leave, asked again
+    now: each a claim still published, whose narrator and every narrator its
+    docket names still hold a verified publication grant (a chain that
+    doesn't verify answers no). A file this can't place doesn't stand."""
+    published = {r["id"]: r["narrator_id"] for r in _publishable(conn)}
+    out = []
+    for f in sorted(folder.glob("*/*.md")):
+        narrator, cid = f.parent.name, f.stem
+        if published.get(cid) != narrator:
+            continue
+        everyone = {narrator} | _docket_subjects(conn, cid)
+        if all(consent_mod.may_publish(consent_store, s) for s in everyone):
+            out.append(f"{narrator}/{f.name}")
+    return out
+
+
 def to_folders(conn: sqlite3.Connection, *, consent_store: Path | str, path: Path | str) -> Path:
     """One file a claim, in a folder a narrator: PATH/NARRATOR/CLAIM.md.
 
@@ -230,16 +262,27 @@ def to_folders(conn: sqlite3.Connection, *, consent_store: Path | str, path: Pat
     with it. Fails closed as every export does, before anything is written;
     written whole beside PATH and swapped in, so a claim withheld since the
     last export, and a narrator with nothing left to show, are gone from it.
+
+    A refusal writes no claim, but over the last export it rewrites
+    STANDING: which of its files may still leave, so a narrator who revoked
+    since is gone from a reader's box at its next refresh, not kept there
+    by the export their revocation refused.
     """
     dest = Path(path)
     if dest.exists() and not (dest / MARK).is_file():
         raise ExportRefused(f"{dest} is there and isn't an export of this desk's; "
                             "nothing was written")
-    records = gather(conn, consent_store=consent_store)
+    try:
+        records = gather(conn, consent_store=consent_store)
+    except ExportRefused:
+        if (dest / MARK).is_file():
+            _write_standing(dest, _still_standing(conn, consent_store, dest))
+        raise
     new = dest.with_name(dest.name + ".new")
     shutil.rmtree(new, ignore_errors=True)
     new.mkdir(parents=True)
     (new / MARK).write_text("written by the Intake Desk's export; replaced whole by the next\n")
+    written = []
     for rec in records:
         if "_note" in rec:
             continue  # a count of the withheld is the desk's, not a narrator's file
@@ -248,6 +291,8 @@ def to_folders(conn: sqlite3.Connection, *, consent_store: Path | str, path: Pat
         (folder / f"{rec['claim_id']}.md").write_text(
             "\n".join(_claim_lines(rec)), encoding="utf-8"
         )
+        written.append(f"{rec['narrator']}/{rec['claim_id']}.md")
+    _write_standing(new, written)
     shutil.rmtree(dest, ignore_errors=True)
     new.rename(dest)
     _note_export(conn, consent_store, records)

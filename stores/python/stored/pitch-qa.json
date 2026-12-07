@@ -1,0 +1,13 @@
+{
+  "app_id": "pitch-qa",
+  "majors": [
+    "python"
+  ],
+  "relation": null,
+  "anchor": null,
+  "location": "apps/pitch-qa",
+  "maker": "USER",
+  "lane": null,
+  "state": "seeded",
+  "notes": "The spec for a Willow add-on that checks a Hollywood Pitches package, and a first trial of Willow's existing add-ons on the Franklin pitch (FINDINGS.md). The add-on belongs in Willow; this folder becomes its house."
+}
