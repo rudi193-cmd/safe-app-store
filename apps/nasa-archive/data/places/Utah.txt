@@ -1,6 +1,6 @@
 Utah, in Rocky Mountains, United States, North America: Moab - 2003, by “state_province: Utah”  (nasa-archive/archive/data/rallies/2003-04-moab/meta.json.txt:10)
 
-Utah, in Rocky Mountains, United States, North America: Scoot Moab - 2004, by “description: A scooter rally held in 2004 in Moab, UT, possibly organized by scooter enthusiasts or a local scooter club”  (nasa-archive/archive/data/rallies/2004-04-moab/meta.json.txt:9)
+Utah, in Rocky Mountains, United States, North America: Scoot Moab - 2004, by “state_province: Utah”  (nasa-archive/archive/data/rallies/2004-04-moab/meta.json.txt:11)
 
 Utah, in Rocky Mountains, United States, North America: Scoot Moab  (nasa-archive/archive/data/rallies/2005-04-moab/meta.json.txt:9)
 

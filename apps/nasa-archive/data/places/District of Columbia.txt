@@ -2,6 +2,4 @@ District of Columbia, in Mid-Atlantic, United States, North America: Amerivespa 
 
 District of Columbia, in Mid-Atlantic, United States, North America: District of Columbia  (nasa-archive/site/data/geo.json.txt:1076)
 
-District of Columbia, in Mid-Atlantic, United States, North America: Washington D.C.  (nasa-archive/site/data/geo.json.txt:1075)
-
 District of Columbia, in Mid-Atlantic, United States, North America: Held in the nation's capital, Washington D.C.  (nasa-archive/archive/data/rallies/2004-06-amerivespa/meta.json.txt:21)

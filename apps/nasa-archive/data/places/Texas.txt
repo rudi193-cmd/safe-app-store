@@ -16,7 +16,7 @@ Texas, in South Central, United States, North America: Y'all can go to hell, I'm
 
 Texas, in South Central, United States, North America: Yall can go to Hell, Im goin to Texas  (nasa-archive/archive/data/rallies/2008-11-gointotexas/meta.json.txt:3)
 
-Texas, in South Central, United States, North America: Rockers vs Mods III, by “description: The rally appears to be a gathering of scooter enthusiasts, likely centered around vintage and custom scooters, hosted by Scoot.net in the Texan desert.”  (nasa-archive/archive/data/rallies/2009-03-rockersvsmodstx/meta.json.txt:9)
+Texas, in South Central, United States, North America: Rockers vs Mods III, by “city: Texas desert area (exact location unclear)”  (nasa-archive/archive/data/rallies/2009-03-rockersvsmodstx/meta.json.txt:10)
 
 Texas, in South Central, United States, North America: Y'all Can to to Hell, I'm going to Texas  (nasa-archive/archive/data/rallies/2009-11-gointotexas/meta.json.txt:3)
 
