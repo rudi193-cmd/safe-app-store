@@ -1,10 +1,10 @@
-Motor City, in Michigan, Midwest, United States, North America: Motor City Shakedown  (nasa-archive/archive/data/index.json.txt:4452)
+Motor City, in Michigan, Midwest, United States, North America: Motor City Shakedown, by “description: A scooter rally held in Motor City, likely a reference to Detroit, Michigan, with scooters and scooter enthusiasts gathering in the area.”  (nasa-archive/archive/data/rallies/2005-08-motorcityshakedown/meta.json.txt:9)
 
 Motor City, in Michigan, Midwest, United States, North America: Motor City Shakedown, in 3D  (nasa-archive/archive/data/index.json.txt:7378)
 
 Motor City, in Michigan, Midwest, United States, North America: Motor City Shakedown 6  (nasa-archive/archive/data/index.json.txt:11536)
 
-Motor City, in Michigan, Midwest, United States, North America: Motor City Shakedown 7; Rally in New Detroit  (nasa-archive/archive/data/index.json.txt:12053)
+Motor City, in Michigan, Midwest, United States, North America: Motor City Shakedown 7; Rally in New Detroit  (nasa-archive/archive/data/rallies/2011-08-shakedown/meta.json.txt:3)
 
 Motor City, in Michigan, Midwest, United States, North America: A scooter rally held in Motor City, likely a reference to Detroit, Michigan, with scooters and scooter enthusiasts gathering in the area. 777 photos.  (nasa-archive/site/data/rallies.json.txt:2363)
 

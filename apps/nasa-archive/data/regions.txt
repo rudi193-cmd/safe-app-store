@@ -2,7 +2,8 @@
 # inside it indented under it, its other names after =. Made 2026-12-08
 # from the places the archive names; California's parts as SweetPea agreed
 # them that day, "good enough". A place not here is still a place; it just
-# has no region until someone adds it.
+# has no region until someone adds it. A town of the same name in two
+# places goes under each; a record's own state or country says which.
 
 North America
   United States = US = USA = United States of America = U.S.
@@ -41,6 +42,7 @@ North America
         Tacoma
         Bellingham
         Lake Easton State Park
+        Centralia
       Oregon = OR
         Portland
         Bend
@@ -67,6 +69,7 @@ North America
         Ogden
         Provo
         Salt Lake City
+        Syracuse
         Garden City
         Springdale
       Colorado = CO
@@ -138,7 +141,7 @@ North America
         White's Ferry
       Delaware = DE
         Lewes
-      District of Columbia = DC
+      District of Columbia = DC = Washington D.C. = Washington DC
     New England
       Massachusetts = MA
         Boston
@@ -152,6 +155,8 @@ North America
       Toronto
       Guelph
       Port Burwell
+      Niagara Falls
+      Whitby
     British Columbia = BC
       Vancouver
       Salt Spring Island = Salt Spring
@@ -169,8 +174,8 @@ Europe
     Whitby
     Margate
     London
-    Colchester
     Essex
+      Colchester
   France
     Paris
   Italy

@@ -1,7 +1,7 @@
-Paris, in France, Europe: 9th Paris Scooter Show  (nasa-archive/archive/data/index.json.txt:4969)
+Paris, in France, Europe: 9th Paris Scooter Show  (nasa-archive/archive/data/rallies/2005-11-parisscootershow/meta.json.txt:3)
 
-Paris, in France, Europe: 10th Paris Scooter Show  (nasa-archive/archive/data/index.json.txt:6619)
+Paris, in France, Europe: 10th Paris Scooter Show  (nasa-archive/archive/data/rallies/2006-11-parisscootershow/meta.json.txt:3)
 
-Paris, in France, Europe: 11th Paris Scooter Show  (nasa-archive/archive/data/index.json.txt:7939)
+Paris, in France, Europe: 11th Paris Scooter Show, by “description: Organized scooter event held in Paris featuring a show of various scooters.”  (nasa-archive/archive/data/rallies/2007-10-parisscootershow/meta.json.txt:9)
 
 Paris, in France, Europe: Organized scooter event held in Paris featuring a show of various scooters. 308 photos.  (nasa-archive/site/data/rallies.json.txt:3629)

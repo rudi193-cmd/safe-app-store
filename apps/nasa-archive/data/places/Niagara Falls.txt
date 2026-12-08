@@ -1,5 +1,5 @@
-Niagara Falls, in New York, Mid-Atlantic, United States, North America: Niagara Falls - 2003  (nasa-archive/archive/data/index.json.txt:1438)
+Niagara Falls, in Ontario, Canada, North America: Niagara Falls - 2003  (nasa-archive/archive/data/rallies/2003-05-niagara/meta.json.txt:3)
 
-Niagara Falls, in New York, Mid-Atlantic, United States, North America: Niagara  (nasa-archive/archive/data/rallies/2006-05-niagara/meta.json.txt:9)
+Niagara Falls, in Ontario, Canada, North America: Niagara  (nasa-archive/archive/data/rallies/2006-05-niagara/meta.json.txt:9)
 
-Niagara Falls, in New York, Mid-Atlantic, United States, North America: Niagara Falls  (nasa-archive/site/data/geo.json.txt:1663)
+Niagara Falls, in New York or Ontario: Niagara Falls  (nasa-archive/site/data/geo.json.txt:1663)

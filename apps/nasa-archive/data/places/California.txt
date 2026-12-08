@@ -20,8 +20,6 @@ California, in West Coast, United States, North America: Santa Cruz Classic - 20
 
 California, in West Coast, United States, North America: Oak Glen Apple Ride - 2004, by “state_province: California”  (nasa-archive/archive/data/rallies/2004-11-appleride/meta.json.txt:12)
 
-California, in West Coast, United States, North America: So. Cal. Slow Ride, by “description: A scooter rally held in Southern California”  (nasa-archive/archive/data/rallies/2005-05-socalslowride/meta.json.txt:9)
-
 California, in West Coast, United States, North America: Temecula Wine Country Ride, by “state_province: California”  (nasa-archive/archive/data/rallies/2005-07-wineride/meta.json.txt:11)
 
 California, in West Coast, United States, North America: Rally in the Valley  (nasa-archive/archive/data/rallies/2005-08-rallyinthevalley/meta.json.txt:9)
@@ -102,8 +100,6 @@ California, in West Coast, United States, North America: Annual ride through win
 
 California, in West Coast, United States, North America: The Rally in the Valley was a scooter gathering of diverse scooter enthusiasts and clubs, held in a valley region of California, allowing participants to come and share their passion for motor scooters in a scenic setting. 302 photos.  (nasa-archive/site/data/rallies.json.txt:2459)
 
-California, in West Coast, United States, North America: A scooter rally held in Southern California 64 photos.  (nasa-archive/site/data/rallies.json.txt:2615)
-
 California, in West Coast, United States, North America: A scooter ride through wine country in Temecula, California. 593 photos.  (nasa-archive/site/data/rallies.json.txt:3545)
 
 California, in West Coast, United States, North America: Description not found, but this appears to be a scooter ride or loop event in the area around the Kern River in California. 333 photos.  (nasa-archive/site/data/rallies.json.txt:3557)
@@ -113,3 +109,7 @@ California, in West Coast, United States, North America: The Killer Kern Loop is
 California, in West Coast, United States, North America: The 2008 San Francisco Classic was a meeting of scooter enthusiasts in San Francisco, California. 896 photos.  (nasa-archive/site/data/rallies.json.txt:4949)
 
 California, in West Coast, United States, North America: Location was possibly Barra Lake near Sacramento, CA.  (nasa-archive/archive/data/rallies/2008-07-barrelofmonkeys/meta.json.txt:21)
+
+California, in West Coast, United States, North America: So. Cal. Slow Ride, by “description: A scooter rally held in Southern California”  (nasa-archive/archive/data/rallies/2005-05-socalslowride/meta.json.txt:9)
+
+California, in West Coast, United States, North America: A scooter rally held in Southern California 64 photos.  (nasa-archive/site/data/rallies.json.txt:2615)

@@ -1,10 +1,10 @@
-Tucson, in Arizona, Southwest, United States, North America: Tucson to Nogales Fall Classic - 2002  (nasa-archive/archive/data/index.json.txt:1053)
+Tucson, in Arizona, Southwest, United States, North America: Tucson to Nogales Fall Classic - 2002  (nasa-archive/archive/data/rallies/tucsonnogales2002/meta.json.txt:3)
 
-Tucson, in Arizona, Southwest, United States, North America: Tucson-Nogales Fall Classic - 2003  (nasa-archive/archive/data/index.json.txt:2230)
+Tucson, in Arizona, Southwest, United States, North America: Tucson-Nogales Fall Classic - 2003, by “description: A scooter rally held in the fall, covering a distance between Tucson and Nogales.”  (nasa-archive/archive/data/rallies/2003-11-fallclassic/meta.json.txt:9)
 
-Tucson, in Arizona, Southwest, United States, North America: Tucson/Nogales Fall Classic - 2004  (nasa-archive/archive/data/index.json.txt:3594)
+Tucson, in Arizona, Southwest, United States, North America: Tucson/Nogales Fall Classic - 2004, by “city: Tucson”  (nasa-archive/archive/data/rallies/2004-11-fallclassic/meta.json.txt:10)
 
-Tucson, in Arizona, Southwest, United States, North America: Tucson-Nogales Fall Classic  (nasa-archive/archive/data/index.json.txt:4958)
+Tucson, in Arizona, Southwest, United States, North America: Tucson-Nogales Fall Classic  (nasa-archive/archive/data/rallies/2005-11-fallclassic/meta.json.txt:9)
 
 Tucson, in Arizona, Southwest, United States, North America: Tucson's May Day Rally  (nasa-archive/archive/data/index.json.txt:11118)
 

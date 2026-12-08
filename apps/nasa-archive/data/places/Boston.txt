@@ -1,24 +1,24 @@
-Boston, in Massachusetts, New England, United States, North America: Boston Stranglers Wicked Pissah 2001  (nasa-archive/archive/data/index.json.txt:228)
+Boston, in Massachusetts, New England, United States, North America: Boston Stranglers Wicked Pissah 2001  (nasa-archive/archive/data/rallies/bswickedpissah2001/meta.json.txt:3)
 
-Boston, in Massachusetts, New England, United States, North America: Boston Stranglers "Notice of Eviction" Run 2002  (nasa-archive/archive/data/index.json.txt:437)
+Boston, in Massachusetts, New England, United States, North America: Boston Stranglers "Notice of Eviction" Run 2002  (nasa-archive/archive/data/rallies/bsnoer2002/meta.json.txt:3)
 
-Boston, in Massachusetts, New England, United States, North America: Boston Stranglers Midnight Ride - 2003  (nasa-archive/archive/data/index.json.txt:1592)
+Boston, in Massachusetts, New England, United States, North America: Boston Stranglers Midnight Ride - 2003  (nasa-archive/archive/data/rallies/2003-06-midnightride/meta.json.txt:3)
 
-Boston, in Massachusetts, New England, United States, North America: Boston Stranglers Scooter-Addict National Convention - 2004  (nasa-archive/archive/data/index.json.txt:2758)
+Boston, in Massachusetts, New England, United States, North America: Boston Stranglers Scooter-Addict National Convention - 2004  (nasa-archive/archive/data/rallies/2004-06-bssanc/meta.json.txt:3)
 
-Boston, in Massachusetts, New England, United States, North America: Boston Stranglers - Tits & Ashby  (nasa-archive/archive/data/index.json.txt:4199)
+Boston, in Massachusetts, New England, United States, North America: Boston Stranglers - Tits & Ashby  (nasa-archive/archive/data/rallies/2005-06-stranglers/meta.json.txt:3)
 
-Boston, in Massachusetts, New England, United States, North America: Not a Happy Campah! - Boston Stranglers  (nasa-archive/archive/data/index.json.txt:5706)
+Boston, in Massachusetts, New England, United States, North America: Not a Happy Campah! - Boston Stranglers  (nasa-archive/archive/data/rallies/2006-06-stranglers/meta.json.txt:3)
 
 Boston, in Massachusetts, New England, United States, North America: Boston Stranglers, Doomed From The Start  (nasa-archive/archive/data/index.json.txt:7246)
 
-Boston, in Massachusetts, New England, United States, North America: Boston Stranglers - Up in Smoke, Down in Flames  (nasa-archive/archive/data/index.json.txt:8665)
+Boston, in Massachusetts, New England, United States, North America: Boston Stranglers - Up in Smoke, Down in Flames, by “description: Boston Stranglers Up in Smoke Down in Flames was a scooter rally held in 2008.”  (nasa-archive/archive/data/rallies/2008-06-stranglers/meta.json.txt:9)
 
 Boston, in Massachusetts, New England, United States, North America: Boston Stranglers - The Other Side of the Boot  (nasa-archive/archive/data/index.json.txt:10106)
 
 Boston, in Massachusetts, New England, United States, North America: Boston Strangers: One Too Many  (nasa-archive/archive/data/index.json.txt:11349)
 
-Boston, in Massachusetts, New England, United States, North America: Another Nail in the Coffin - Boston Stranglers  (nasa-archive/archive/data/index.json.txt:11965)
+Boston, in Massachusetts, New England, United States, North America: Another Nail in the Coffin - Boston Stranglers  (nasa-archive/archive/data/rallies/2011-07-stranglers/meta.json.txt:3)
 
 Boston, in Massachusetts, New England, United States, North America: Held in 2011 by the Boston Stranglers scooter club  (nasa-archive/archive/data/rallies/2011-07-stranglers/meta.json.txt:19)
 

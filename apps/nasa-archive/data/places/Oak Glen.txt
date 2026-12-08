@@ -1,8 +1,8 @@
-Oak Glen, in Inland Empire, California, West Coast, United States, North America: Oak Glen Apple Ride - 2003  (nasa-archive/archive/data/index.json.txt:2219)
+Oak Glen, in Inland Empire, California, West Coast, United States, North America: Oak Glen Apple Ride - 2003, by “description: November 2003 scooter rally in Oak Glen, California.”  (nasa-archive/archive/data/rallies/2003-11-appleride/meta.json.txt:9)
 
-Oak Glen, in Inland Empire, California, West Coast, United States, North America: Oak Glen Apple Ride - 2004  (nasa-archive/archive/data/index.json.txt:3572)
+Oak Glen, in Inland Empire, California, West Coast, United States, North America: Oak Glen Apple Ride - 2004, by “description: Details about 2004 Oak Glen Apple Ride scooter rally available on Scoot.net.”  (nasa-archive/archive/data/rallies/2004-11-appleride/meta.json.txt:9)
 
-Oak Glen, in Inland Empire, California, West Coast, United States, North America: Oak Glen Apple Ride  (nasa-archive/archive/data/index.json.txt:4914)
+Oak Glen, in Inland Empire, California, West Coast, United States, North America: Oak Glen Apple Ride  (nasa-archive/archive/data/rallies/2005-11-appleride/meta.json.txt:3)
 
 Oak Glen, in Inland Empire, California, West Coast, United States, North America: Details about 2004 Oak Glen Apple Ride scooter rally available on Scoot.net. 200 photos.  (nasa-archive/site/data/rallies.json.txt:1631)
 

@@ -1,6 +1,6 @@
-Pikes Peak, in Colorado, Rocky Mountains, United States, North America: 2nd Annual PSC Pikes Peak Summit Ride  (nasa-archive/archive/data/index.json.txt:4650)
+Pikes Peak, in Colorado, Rocky Mountains, United States, North America: 2nd Annual PSC Pikes Peak Summit Ride  (nasa-archive/archive/data/rallies/2005-09-pikespeak/meta.json.txt:9)
 
-Pikes Peak, in Colorado, Rocky Mountains, United States, North America: Pikes Peak Run  (nasa-archive/archive/data/index.json.txt:6014)
+Pikes Peak, in Colorado, Rocky Mountains, United States, North America: Pikes Peak Run  (nasa-archive/archive/data/rallies/2006-08-pikespeak/meta.json.txt:3)
 
 Pikes Peak, in Colorado, Rocky Mountains, United States, North America: Held at the Pikes Peak summit  (nasa-archive/archive/data/rallies/2005-09-pikespeak/meta.json.txt:22)
 

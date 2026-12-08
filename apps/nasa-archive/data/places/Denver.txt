@@ -1,14 +1,14 @@
-Denver, in Colorado, Rocky Mountains, United States, North America: Saint Patricks Day, Denver - 2003  (nasa-archive/archive/data/index.json.txt:1207)
+Denver, in Colorado, Rocky Mountains, United States, North America: Saint Patricks Day, Denver - 2003, by “description: A Saint Patrick's Day scooter rally held in Denver.”  (nasa-archive/archive/data/rallies/2003-03-stpatsdcd/meta.json.txt:9)
 
-Denver, in Colorado, Rocky Mountains, United States, North America: Pam & Daniels wedding reception in Denver - 2004  (nasa-archive/archive/data/index.json.txt:2527)
+Denver, in Colorado, Rocky Mountains, United States, North America: Pam & Daniels wedding reception in Denver - 2004  (nasa-archive/archive/data/rallies/2004-04-pamdaniel/meta.json.txt:3)
 
-Denver, in Colorado, Rocky Mountains, United States, North America: Denver Saint Patricks Day Parade - 2005  (nasa-archive/archive/data/index.json.txt:3715)
+Denver, in Colorado, Rocky Mountains, United States, North America: Denver Saint Patricks Day Parade - 2005, by “description: Scoot.net coverage of scooters attending the Denver Saint Patrick's Day Parade in 2005.”  (nasa-archive/archive/data/rallies/2005-03-stpatsdcd/meta.json.txt:9)
 
-Denver, in Colorado, Rocky Mountains, United States, North America: Denver Saint Patricks Day Parade  (nasa-archive/archive/data/index.json.txt:5101)
+Denver, in Colorado, Rocky Mountains, United States, North America: Denver Saint Patricks Day Parade  (nasa-archive/archive/data/rallies/2006-03-dcdstpats/meta.json.txt:9)
 
-Denver, in Colorado, Rocky Mountains, United States, North America: Beats of Denver, Jack Kerouac ride  (nasa-archive/archive/data/index.json.txt:5178)
+Denver, in Colorado, Rocky Mountains, United States, North America: Beats of Denver, Jack Kerouac ride  (nasa-archive/archive/data/rallies/2006-04-beatsofdenver/meta.json.txt:3)
 
-Denver, in Colorado, Rocky Mountains, United States, North America: Denver City Denver  (nasa-archive/archive/data/index.json.txt:7301)
+Denver, in Colorado, Rocky Mountains, United States, North America: Denver City Denver  (nasa-archive/archive/data/rallies/2007-07-denvercitydenver/meta.json.txt:3)
 
 Denver, in Colorado, Rocky Mountains, United States, North America: Mile High Mayhem - 2004, by “city: Denver”  (nasa-archive/archive/data/rallies/2004-07-mayhem/meta.json.txt:9)
 

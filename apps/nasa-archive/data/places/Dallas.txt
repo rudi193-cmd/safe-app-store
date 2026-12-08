@@ -1,4 +1,4 @@
-Dallas, in North Texas, Texas, South Central, United States, North America: Dallas Classic  (nasa-archive/archive/data/index.json.txt:12086)
+Dallas, in North Texas, Texas, South Central, United States, North America: Dallas Classic  (nasa-archive/archive/data/rallies/2011-09-dallasclassic/meta.json.txt:3)
 
 Dallas, in North Texas, Texas, South Central, United States, North America: Dallas Classic Rally  (nasa-archive/archive/data/index.json.txt:12526)
 

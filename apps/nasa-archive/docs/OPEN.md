@@ -279,7 +279,43 @@ contradictions), a question a week (memoir), a narrator's grant
   data/places`, from a box laid of this archive) on a branch not yet in
   Willow's main; until it is and osier is repinned, `data/places/` is made
   again by hand when the archive or the list changes. A place the list
-  lacks has no region: adding it is a line in `regions.txt`.
+  lacks has no region: adding it is a line in `regions.txt`. A town of the
+  same name in two places is under each (Syracuse in New York and Utah,
+  Niagara Falls and Whitby in Ontario as well, Centralia in Washington and
+  Illinois), and a record's own state or country says which; where none
+  does, the line says both. Where a record's state contradicts the list,
+  the line says both and neither is taken (below).
+- **Waiting on a member who was there** (what pulling the data apart for
+  a member in Ohio found, 2026-12-08; SweetPea, in New Mexico, couldn't
+  say, and no answer is recorded):
+  - **Where the record and the list disagree**, each a model's guess in
+    the record (`source_confidence: low`) or a name read wrong:
+    the Gambier mini-rallies, 2002 and 2003 (the records say Ontario,
+    Canada; the list has Gambier, Ohio, Kenyon College's town); ESRA at
+    Beaver Run 2003 (the record says Colorado; the other ESRA years are
+    Pennsylvania's Beaver Run); Your Scooter Sucks III (New Jersey, for
+    Elm City, New Haven's name); Elm City Presents: You Asked For It
+    (Baltimore); San Francisco Fall Classic and VoW White's Ferry Ride,
+    where a club's name ("Golden Gate", "Virginia Vintage") was read as a
+    place. And where the record doesn't settle which of two: Whitby
+    Pre-Season 2005 (England or Ontario), Centralia Rally 2, Niagara
+    (geo.json's line). `place-names --regions data/regions.txt` lists
+    them all: "lines the record puts elsewhere", and "or".
+  - **705 of 1,158 rallies have no place at all**, the biggest High
+    Rollers Weekend 2009 (6,337 photos), Gotham 2004 and 2005, WKRP 2005,
+    Amerivespa 2005, Mile High Mayhem 2002 and Down & Dirty 2003 and 2004.
+    A member who was there says where; nothing guesses it from the name.
+  - **Ohio**: eleven rallies, seven in Cleveland, the Gambier two,
+    Circleville Race Day 2003, the Amish Country Campout 2004; none has a
+    club but Pride of Cleveland's, which is a shop. Ohio is one region on
+    the list: "central Ohio" or "Mid-Ohio" finds Cleveland first, and
+    where Mid-Ohio's line falls is for a member there to draw, as
+    SweetPea drew California's. "Columbus" finds the Chicago Columbus Day
+    Parade: no rally here was in Columbus, Ohio.
+  - **Dates and ranking**, Willow's, not the archive's: every mention
+    reads "undated", since a record's `date_rally: 2003-10` isn't read as
+    a date, and ask's three passages are mostly raw records (url, slug,
+    title), ranked above the place lines that say where.
 - **The archive's own search page** (`archives/index.astro`, which asked a
   Willow server): the runtime's `ask`, on the member's own machine. A page
   of sealed answers anyone can search (static-search, Pagefind) isn't

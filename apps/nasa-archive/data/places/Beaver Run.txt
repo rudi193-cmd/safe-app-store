@@ -1,6 +1,6 @@
-Beaver Run, in Pennsylvania, Mid-Atlantic, United States, North America: ESRA at Beaver Run - 2003  (nasa-archive/archive/data/index.json.txt:1548)
+Beaver Run, in Pennsylvania, Mid-Atlantic, United States, North America by the list, Colorado, United States by the record: ESRA at Beaver Run - 2003  (nasa-archive/archive/data/rallies/2003-06-esrabeaverrun/meta.json.txt:3)
 
-Beaver Run, in Pennsylvania, Mid-Atlantic, United States, North America: ESRA Beaver Run - 2004  (nasa-archive/archive/data/index.json.txt:2604)
+Beaver Run, in Pennsylvania, Mid-Atlantic, United States, North America: ESRA Beaver Run - 2004  (nasa-archive/archive/data/rallies/2004-05-esrabeaverrun/meta.json.txt:3)
 
 Beaver Run, in Pennsylvania, Mid-Atlantic, United States, North America: ESRA Beaver Run  (nasa-archive/archive/data/index.json.txt:3913)
 

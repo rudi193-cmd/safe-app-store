@@ -1,4 +1,4 @@
-Tacoma, in Washington, Pacific Northwest, United States, North America: Seattle, Tacoma, and Back  (nasa-archive/archive/data/index.json.txt:6113)
+Tacoma, in Washington, Pacific Northwest, United States, North America: Seattle, Tacoma, and Back  (nasa-archive/archive/data/rallies/2006-08-stab/meta.json.txt:3)
 
 Tacoma, in Washington, Pacific Northwest, United States, North America: The Big Wet One, by “city: Tacoma”  (nasa-archive/archive/data/rallies/2007-01-bigwetone/meta.json.txt:10)
 

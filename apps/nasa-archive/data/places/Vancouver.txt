@@ -1,6 +1,6 @@
-Vancouver, in British Columbia, Canada, North America: Vancouver Rally - 2003  (nasa-archive/archive/data/index.json.txt:1911)
+Vancouver, in British Columbia, Canada, North America: Vancouver Rally - 2003, by “description: A scooter rally held in Vancouver, details vary, with photo evidence available at the given URL.”  (nasa-archive/archive/data/rallies/2003-08-vancouver/meta.json.txt:9)
 
-Vancouver, in British Columbia, Canada, North America: Keep It Clean - Vancouver Rally - 2004  (nasa-archive/archive/data/index.json.txt:3286)
+Vancouver, in British Columbia, Canada, North America: Keep It Clean - Vancouver Rally - 2004, by “hosting_club: Vancouver-based scooter club is not specified”  (nasa-archive/archive/data/rallies/2004-09-keepitclean/meta.json.txt:11)
 
 Vancouver, in British Columbia, Canada, North America: Seize the Day, Not Your Scooter Vancouver Rally 2013  (nasa-archive/archive/data/index.json.txt:12592)
 

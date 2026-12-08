@@ -1,3 +1,3 @@
-Spokane, in Washington, Pacific Northwest, United States, North America: Spokane Scoot  (nasa-archive/archive/data/index.json.txt:5849)
+Spokane, in Washington, Pacific Northwest, United States, North America: Spokane Scoot  (nasa-archive/archive/data/rallies/2006-07-spokanescoot/meta.json.txt:3)
 
 Spokane, in Washington, Pacific Northwest, United States, North America: The Spokane Scoot was a scooter rally held in September 2008. 189 photos.  (nasa-archive/site/data/rallies.json.txt:5088)

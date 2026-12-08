@@ -1,12 +1,8 @@
 Washington, in Pacific Northwest, United States, North America: Vespa of Washington Classic Vespa Show - 2003  (nasa-archive/archive/data/index.json.txt:1526)
 
-Washington, in Pacific Northwest, United States, North America: Vespa Washington Classic Vespa Show - 2004  (nasa-archive/archive/data/index.json.txt:2736)
+Washington, in Pacific Northwest, United States, North America: Vespa Washington Classic Vespa Show - 2004, by “description: A Vespa rally and show in Washington state, showcasing Vespa scooters.”  (nasa-archive/archive/data/rallies/2004-05-vwcvs/meta.json.txt:9)
 
 Washington, in Pacific Northwest, United States, North America: Vespa Retrospective at Boffi - 2003, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2003-05-vespaboffi/meta.json.txt:11)
-
-Washington, in Pacific Northwest, United States, North America: Amerivespa - 2004, by “city: Washington D.C.”  (nasa-archive/archive/data/rallies/2004-06-amerivespa/meta.json.txt:10)
-
-Washington, in Pacific Northwest, United States, North America: Held in the nation's capital, Washington D.C.  (nasa-archive/archive/data/rallies/2004-06-amerivespa/meta.json.txt:21)
 
 Washington, in Pacific Northwest, United States, North America: Mods vs Rockers Seattle, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2006-06-modsvsrockersseattle/meta.json.txt:11)
 
@@ -29,8 +25,6 @@ Washington, in Pacific Northwest, United States, North America: Pandora's Carniv
 Washington, in Pacific Northwest, United States, North America: Vespa Washington Classic Vespa Show 2004 was a Vespa Washington rally, by its name.  (nasa-archive/club-links/2004-05 its name ad82171562.txt:1)
 
 Washington, in Pacific Northwest, United States, North America: Washington  (nasa-archive/site/data/clubs.json.txt:437)
-
-Washington, in Pacific Northwest, United States, North America: Washington D.C.  (nasa-archive/site/data/geo.json.txt:1075)
 
 Washington, in Pacific Northwest, United States, North America: Manson, Washington, state close is likely near or on a shore of Columbia River  (nasa-archive/site/data/geo.json.txt:2573)
 

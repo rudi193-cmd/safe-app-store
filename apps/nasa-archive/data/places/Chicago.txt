@@ -1,18 +1,18 @@
 Chicago, in Illinois, Midwest, United States, North America: Chicago DeathScoot 2000  (nasa-archive/archive/data/index.json.txt:151)
 
-Chicago, in Illinois, Midwest, United States, North America: Chicago Columbus Day Parade - 2002  (nasa-archive/archive/data/index.json.txt:470)
+Chicago, in Illinois, Midwest, United States, North America: Chicago Columbus Day Parade - 2002  (nasa-archive/archive/data/rallies/chicolumbusday2002/meta.json.txt:3)
 
-Chicago, in Illinois, Midwest, United States, North America: JKSC Haunted Chicago Ride - 2002  (nasa-archive/archive/data/index.json.txt:613)
+Chicago, in Illinois, Midwest, United States, North America: JKSC Haunted Chicago Ride - 2002  (nasa-archive/archive/data/rallies/hauntedchicago2002/meta.json.txt:3)
 
-Chicago, in Illinois, Midwest, United States, North America: Haunted Chicago Ride - 2003  (nasa-archive/archive/data/index.json.txt:2120)
+Chicago, in Illinois, Midwest, United States, North America: Haunted Chicago Ride - 2003, by “description: Scooter rally in Chicago during the month of October in 2003.”  (nasa-archive/archive/data/rallies/2003-10-hauntedchicago/meta.json.txt:9)
 
-Chicago, in Illinois, Midwest, United States, North America: Chicago Mod Weekender - 2004  (nasa-archive/archive/data/index.json.txt:2791)
+Chicago, in Illinois, Midwest, United States, North America: Chicago Mod Weekender - 2004, by “description: A weekend-long scooter rally held in Chicago, focusing on modded scooters.”  (nasa-archive/archive/data/rallies/2004-06-modweekender/meta.json.txt:10)
 
-Chicago, in Illinois, Midwest, United States, North America: Haunted Chicago Ride - 2004  (nasa-archive/archive/data/index.json.txt:3451)
+Chicago, in Illinois, Midwest, United States, North America: Haunted Chicago Ride - 2004  (nasa-archive/archive/data/rallies/2004-10-hauntedchicago/meta.json.txt:3)
 
-Chicago, in Illinois, Midwest, United States, North America: Mod Chicago  (nasa-archive/archive/data/index.json.txt:5596)
+Chicago, in Illinois, Midwest, United States, North America: Mod Chicago  (nasa-archive/archive/data/rallies/2006-06-modchicago/meta.json.txt:3)
 
-Chicago, in Illinois, Midwest, United States, North America: Mods vs. Rockers, Chicago  (nasa-archive/archive/data/index.json.txt:5607)
+Chicago, in Illinois, Midwest, United States, North America: Mods vs. Rockers, Chicago, by “description: The Mods vs. Rockers rally was a scooter rally in Chicago, where scooterists gathered to express their unique styles and community spirit.”  (nasa-archive/archive/data/rallies/2006-06-modsvsrockerschicago/meta.json.txt:9)
 
 Chicago, in Illinois, Midwest, United States, North America: JKSC Haunted Chicago Ride 2002 was a JKSC rally, by its name.  (nasa-archive/club-links/2002 its name c570d400ec.txt:1)
 

@@ -1,4 +1,4 @@
-Portland, in Oregon, Pacific Northwest, United States, North America: Rally In Portland  (nasa-archive/archive/data/index.json.txt:5816)
+Portland, in Oregon, Pacific Northwest, United States, North America: Rally In Portland  (nasa-archive/archive/data/rallies/2006-07-rallyinportland/meta.json.txt:3)
 
 Portland, in Oregon, Pacific Northwest, United States, North America: Stumptown Classic, by “city: Portland”  (nasa-archive/archive/data/rallies/2007-07-stumptown/meta.json.txt:9)
 

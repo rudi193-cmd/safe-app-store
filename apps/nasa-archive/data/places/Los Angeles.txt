@@ -1,8 +1,8 @@
-Los Angeles, in Los Angeles area, California, West Coast, United States, North America: Mod vs. Rockers Campout, Los Angeles  (nasa-archive/archive/data/index.json.txt:7081)
+Los Angeles, in Los Angeles area, California, West Coast, United States, North America: Mod vs. Rockers Campout, Los Angeles, by “description: The Mod vs. Rockers Campout was a scooter rally held in June 2007 in Los Angeles, featuring scooters from various styles and eras.”  (nasa-archive/archive/data/rallies/2007-06-bigwheellittlewheel/meta.json.txt:9)
 
-Los Angeles, in Los Angeles area, California, West Coast, United States, North America: Mods vs Rockers Campout, Los Angeles  (nasa-archive/archive/data/index.json.txt:8533)
+Los Angeles, in Los Angeles area, California, West Coast, United States, North America: Mods vs Rockers Campout, Los Angeles  (nasa-archive/archive/data/rallies/2008-06-modsvsrockersla/meta.json.txt:3)
 
-Los Angeles, in Los Angeles area, California, West Coast, United States, North America: Lambretta Club Los Angeles Winter Ride  (nasa-archive/archive/data/index.json.txt:9622)
+Los Angeles, in Los Angeles area, California, West Coast, United States, North America: Lambretta Club Los Angeles Winter Ride, by “description: Winter ride event organized by the Lambretta Club Los Angeles”  (nasa-archive/archive/data/rallies/2009-01-lclawinterride/meta.json.txt:9)
 
 Los Angeles, in Los Angeles area, California, West Coast, United States, North America: Los Angeles Mods vs Rockers Camp Out  (nasa-archive/archive/data/index.json.txt:10249)
 

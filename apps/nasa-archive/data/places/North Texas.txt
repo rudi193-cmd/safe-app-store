@@ -1,4 +1,4 @@
-North Texas, in Texas, South Central, United States, North America: North Texas Lakes Rally  (nasa-archive/archive/data/index.json.txt:5486)
+North Texas, in Texas, South Central, United States, North America: North Texas Lakes Rally  (nasa-archive/archive/data/rallies/2006-05-texaslakes/meta.json.txt:3)
 
 North Texas, in Texas, South Central, United States, North America: Photos and information about the 2007 North Texas Lakes Rally can be found on Scoot.net 208 photos.  (nasa-archive/site/data/rallies.json.txt:4025)
 

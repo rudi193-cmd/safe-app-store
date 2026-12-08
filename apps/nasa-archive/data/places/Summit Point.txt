@@ -1,20 +1,20 @@
-Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 2000  (nasa-archive/archive/data/index.json.txt:184)
+Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 2000  (nasa-archive/archive/data/rallies/summitpoint2000/meta.json.txt:3)
 
-Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 2001  (nasa-archive/archive/data/index.json.txt:360)
+Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 2001  (nasa-archive/archive/data/rallies/summitpoint2001/meta.json.txt:3)
 
 Summit Point, in West Virginia, Southeast, United States, North America: Summit Point - 2002  (nasa-archive/archive/data/index.json.txt:1031)
 
 Summit Point, in West Virginia, Southeast, United States, North America: (NOT) Summit Point - 2003  (nasa-archive/archive/data/index.json.txt:2175)
 
-Summit Point, in West Virginia, Southeast, United States, North America: Summit Point - 2004  (nasa-archive/archive/data/index.json.txt:3352)
+Summit Point, in West Virginia, Southeast, United States, North America: Summit Point - 2004, by “description: The Summit Point rally was a motor scooter event held in 2004.”  (nasa-archive/archive/data/rallies/2004-09-summitpoint/meta.json.txt:9)
 
-Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 14:  Death Spares Not the Tiger  (nasa-archive/archive/data/index.json.txt:4771)
+Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 14:  Death Spares Not the Tiger  (nasa-archive/archive/data/rallies/2005-09-summitpoint/meta.json.txt:3)
 
-Summit Point, in West Virginia, Southeast, United States, North America: Not) Summit Point  (nasa-archive/archive/data/index.json.txt:6399)
+Summit Point, in West Virginia, Southeast, United States, North America: Not) Summit Point  (nasa-archive/archive/data/rallies/2006-09-summitpoint/meta.json.txt:9)
 
-Summit Point, in West Virginia, Southeast, United States, North America: not) Summit Point 16:  Half Assed Full Blast!  (nasa-archive/archive/data/index.json.txt:7752)
+Summit Point, in West Virginia, Southeast, United States, North America: not) Summit Point 16:  Half Assed Full Blast!, by “description: Half Assed Full Blast! was a scooter rally held at Summit Point”  (nasa-archive/archive/data/rallies/2007-08-summitpoint/meta.json.txt:9)
 
-Summit Point, in West Virginia, Southeast, United States, North America: Not Summit Point 17  (nasa-archive/archive/data/index.json.txt:9369)
+Summit Point, in West Virginia, Southeast, United States, North America: Not Summit Point 17  (nasa-archive/archive/data/rallies/2008-10-notsummitpoint/meta.json.txt:3)
 
 Summit Point, in West Virginia, Southeast, United States, North America: Not Summit Point  (nasa-archive/archive/data/index.json.txt:10678)
 

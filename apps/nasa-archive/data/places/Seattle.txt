@@ -1,10 +1,10 @@
-Seattle, in Washington, Pacific Northwest, United States, North America: Mods vs Rockers Seattle  (nasa-archive/archive/data/index.json.txt:5618)
+Seattle, in Washington, Pacific Northwest, United States, North America: Mods vs Rockers Seattle  (nasa-archive/archive/data/rallies/2006-06-modsvsrockersseattle/meta.json.txt:9)
 
-Seattle, in Washington, Pacific Northwest, United States, North America: Seattle, Tacoma, and Back  (nasa-archive/archive/data/index.json.txt:6113)
+Seattle, in Washington, Pacific Northwest, United States, North America: Seattle, Tacoma, and Back  (nasa-archive/archive/data/rallies/2006-08-stab/meta.json.txt:3)
 
-Seattle, in Washington, Pacific Northwest, United States, North America: Mods vs. Rockers, Seattle  (nasa-archive/archive/data/index.json.txt:7136)
+Seattle, in Washington, Pacific Northwest, United States, North America: Mods vs. Rockers, Seattle  (nasa-archive/archive/data/rallies/2007-06-modsvsrockersseattle/meta.json.txt:3)
 
-Seattle, in Washington, Pacific Northwest, United States, North America: Mods vs Rockers, Seattle  (nasa-archive/archive/data/index.json.txt:8544)
+Seattle, in Washington, Pacific Northwest, United States, North America: Mods vs Rockers, Seattle  (nasa-archive/archive/data/rallies/2008-06-modsvsrockersseattle/meta.json.txt:3)
 
 Seattle, in Washington, Pacific Northwest, United States, North America: Seattle All City Scooter Community Day  (nasa-archive/archive/data/index.json.txt:10095)
 

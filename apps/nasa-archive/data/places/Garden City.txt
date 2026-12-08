@@ -1,10 +1,10 @@
-Garden City, in Utah, Rocky Mountains, United States, North America: Garden City Scooter Rally - 2003  (nasa-archive/archive/data/index.json.txt:1372)
+Garden City, in Utah, Rocky Mountains, United States, North America: Garden City Scooter Rally - 2003, by “description: Information about the Garden City Scooter Rally in 2003.”  (nasa-archive/archive/data/rallies/2003-05-gardencity/meta.json.txt:9)
 
-Garden City, in Utah, Rocky Mountains, United States, North America: Garden City - 2004  (nasa-archive/archive/data/index.json.txt:2637)
+Garden City, in Utah, Rocky Mountains, United States, North America: Garden City - 2004  (nasa-archive/archive/data/rallies/2004-05-gardencity/meta.json.txt:3)
 
 Garden City, in Utah, Rocky Mountains, United States, North America: Garden City  (nasa-archive/archive/data/index.json.txt:3935)
 
-Garden City, in Utah, Rocky Mountains, United States, North America: Garden City Scooter Rally  (nasa-archive/archive/data/index.json.txt:5398)
+Garden City, in Utah, Rocky Mountains, United States, North America: Garden City Scooter Rally  (nasa-archive/archive/data/rallies/2006-05-gardencity/meta.json.txt:3)
 
 Garden City, in Utah, Rocky Mountains, United States, North America: Garden City Moustache Ride  (nasa-archive/archive/data/index.json.txt:8357)
 

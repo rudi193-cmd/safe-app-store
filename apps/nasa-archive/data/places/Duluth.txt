@@ -1,4 +1,4 @@
-Duluth, in Minnesota, Midwest, United States, North America: Duluth Blister Run  (nasa-archive/archive/data/index.json.txt:4617)
+Duluth, in Minnesota, Midwest, United States, North America: Duluth Blister Run  (nasa-archive/archive/data/rallies/2005-09-duluthblisterrun/meta.json.txt:9)
 
 Duluth, in Minnesota, Midwest, United States, North America: Duluth Blister Run information not provided 69 photos.  (nasa-archive/site/data/rallies.json.txt:2159)
 

@@ -1,10 +1,10 @@
-Temecula, in Inland Empire, California, West Coast, United States, North America: Temecula Ride - 2003  (nasa-archive/archive/data/index.json.txt:1691)
+Temecula, in Inland Empire, California, West Coast, United States, North America: Temecula Ride - 2003  (nasa-archive/archive/data/rallies/2003-06-temecula/meta.json.txt:3)
 
-Temecula, in Inland Empire, California, West Coast, United States, North America: Temecula Wine Country Ride - 2004  (nasa-archive/archive/data/index.json.txt:2868)
+Temecula, in Inland Empire, California, West Coast, United States, North America: Temecula Wine Country Ride - 2004, by “description: Annual ride through wine country in Temecula, California.”  (nasa-archive/archive/data/rallies/2004-06-wineride/meta.json.txt:8)
 
-Temecula, in Inland Empire, California, West Coast, United States, North America: Temecula Wine Country Ride  (nasa-archive/archive/data/index.json.txt:4309)
+Temecula, in Inland Empire, California, West Coast, United States, North America: Temecula Wine Country Ride  (nasa-archive/archive/data/rallies/2005-07-wineride/meta.json.txt:9)
 
-Temecula, in Inland Empire, California, West Coast, United States, North America: Temecula Wine Ride  (nasa-archive/archive/data/index.json.txt:5893)
+Temecula, in Inland Empire, California, West Coast, United States, North America: Temecula Wine Ride, by “description: A scooter ride through wine country in Temecula, California.”  (nasa-archive/archive/data/rallies/2006-07-wineride/meta.json.txt:9)
 
 Temecula, in Inland Empire, California, West Coast, United States, North America: Inland Invasion, by “city: Temecula”  (nasa-archive/archive/data/rallies/2008-06-inlandinvasion/meta.json.txt:9)
 

@@ -1,3 +1,3 @@
-Syracuse, in New York, Mid-Atlantic, United States, North America: Antelope Island 1999 ride, by “city: Syracuse”  (nasa-archive/archive/data/rallies/antelopeisland99/meta.json.txt:10)
+Syracuse, in Utah, Rocky Mountains, United States, North America: Antelope Island 1999 ride, by “city: Syracuse”  (nasa-archive/archive/data/rallies/antelopeisland99/meta.json.txt:10)
 
-Syracuse, in New York, Mid-Atlantic, United States, North America: Syracuse  (nasa-archive/site/data/geo.json.txt:65)
+Syracuse, in Utah or New York: Syracuse  (nasa-archive/site/data/geo.json.txt:65)
