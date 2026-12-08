@@ -1,0 +1,6 @@
+Secret Society 25 year Anniversary 2008 was a Secret Society rally, by its name.
+group: Secret Society
+event: Secret Society 25 year Anniversary
+when: 2008-08
+on record: nasa-archive/archive/data/rallies/2008-08-secretsociety25/meta.json.txt:1
+from: its name

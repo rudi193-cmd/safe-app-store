@@ -1,0 +1,6 @@
+Boston Stranglers - The Other Side of the Boot 2009 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Boston Stranglers - The Other Side of the Boot
+when: 2009-06
+on record: nasa-archive/archive/data/rallies/2009-06-stranglers/meta.json.txt:1
+from: its name

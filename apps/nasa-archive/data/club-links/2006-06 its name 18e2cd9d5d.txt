@@ -1,0 +1,6 @@
+Not a Happy Campah! - Boston Stranglers 2006 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Not a Happy Campah! - Boston Stranglers
+when: 2006-06
+on record: nasa-archive/archive/data/rallies/2006-06-stranglers/meta.json.txt:1
+from: its name

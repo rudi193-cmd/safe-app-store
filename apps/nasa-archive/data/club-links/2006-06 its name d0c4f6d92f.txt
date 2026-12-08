@@ -1,0 +1,6 @@
+ESRA Race 3 2006 was an ESRA rally, by its name.
+group: ESRA
+event: ESRA Race 3
+when: 2006-06
+on record: nasa-archive/archive/data/rallies/2006-06-esrarace3/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+Negative Image Scooter Club S&M Rally 7 2010 was a Negative Image Scooter Club rally, by its name.
+group: Negative Image Scooter Club
+event: Negative Image Scooter Club S&M Rally 7
+when: 2010-08
+on record: nasa-archive/archive/data/rallies/2010-08-nisc/meta.json.txt:1
+from: its name

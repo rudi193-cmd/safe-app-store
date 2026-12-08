@@ -1,0 +1,6 @@
+ESRA Beaver Run 2004 was an ESRA rally, by its name.
+group: ESRA
+event: ESRA Beaver Run
+when: 2004-06
+on record: nasa-archive/archive/data/rallies/2004-06-esrabeaverrun/meta.json.txt:1
+from: its name

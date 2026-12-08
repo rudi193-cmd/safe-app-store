@@ -1,0 +1,6 @@
+PVSC City Rally 2004 was a PVSC rally, by its name.
+group: PVSC
+event: PVSC City Rally
+when: 2004-08
+on record: nasa-archive/archive/data/rallies/2004-08-pvsc/meta.json.txt:1
+from: its name

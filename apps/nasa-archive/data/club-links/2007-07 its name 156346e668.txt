@@ -1,0 +1,6 @@
+Westside SC Beach Invasion II 2007 was a Westside Scooters rally, by its name.
+group: Westside Scooters
+event: Westside SC Beach Invasion II
+when: 2007-07
+on record: nasa-archive/archive/data/rallies/2007-07-beachinvasion/meta.json.txt:1
+from: its name

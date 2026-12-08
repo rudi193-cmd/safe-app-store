@@ -1,0 +1,6 @@
+ASRA Willow 2005 was an ASRA rally, by its name.
+group: ASRA
+event: ASRA Willow
+when: 2005-06
+on record: nasa-archive/archive/data/rallies/2005-06-asrawillow/meta.json.txt:1
+from: its name

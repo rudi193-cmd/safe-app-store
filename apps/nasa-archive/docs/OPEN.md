@@ -246,14 +246,23 @@ contradictions), a question a week (memoir), a narrator's grant
 - **The clubs page** (`web/clubs.html`, `clubs.json`): the clubs are
   passages, and the people add-on drops a club credited beside a person;
   there is no clubs roster. Since 2026-12-08 `data/club-links/` holds which
-  club put on which rally, one file a link, each with the member who said it
-  and the day, written by Willow's `hosted-by link` and mirrored in at start:
-  ask finds "Pharaohs rallies" or "Atomic SC rallies" there, and `hosted-by
-  list` gives each club's rallies. A link no member has said is not in it;
-  the scraped `hosting_club` and `related_clubs` fields are a model's
-  guesses (`source_confidence: low`) and stay where they are. Still
-  lacking: hosted-by isn't in the base until Willow has it and osier is
-  repinned, so a member links their own club by Willow's command line, not
+  club put on which rally, one file a link, made by Willow's `hosted-by` and
+  mirrored in at start: 15 said by a member (SweetPea: the Pharaohs'
+  anniversaries, Camp Scoot's Atomic SC and Pharaohs years), and 97 seeded
+  from the rallies' own names by `hosted-by seed` with `data/clubs.txt`,
+  each marked "by its name", never as anyone's word. Ask finds "Atomic SC
+  rallies" there; `hosted-by list` gives each club's rallies, and `hosted-by
+  series --kind rally --waiting` the 168 of 178 rally series no one has
+  given a club yet: what members are asked to say. `data/clubs.txt` was
+  made from `clubs.json` and the SC names in the titles; three of
+  clubs.json's are left out, each with its reason, and some on it may be a
+  rally's name, not a club's (Bella Classic, No Border Limits): a member's
+  word beside a seed is listed both ways when they differ. The scraped
+  `hosting_club` and `related_clubs` fields, and descriptions saying a
+  rally was "hosted by Scoot.net", are a model's guesses
+  (`source_confidence: low`; scoot.net kept the galleries) and seed
+  nothing. Still lacking: hosted-by isn't in the base until Willow has it
+  and osier is repinned, so a member links by Willow's command line, not
   yet `runtime.py run`; the clubs page doesn't read the links; and the
   kernel's rank takes "put" for "Putt" ("which club put on Camp Scoot
   2007" finds King Tut Putt first; "which club ran" finds the link).

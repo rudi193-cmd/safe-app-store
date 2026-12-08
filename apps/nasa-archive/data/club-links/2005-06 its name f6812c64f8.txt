@@ -1,0 +1,6 @@
+PVSC Harrys Back 2005 was a PVSC rally, by its name.
+group: PVSC
+event: PVSC Harrys Back
+when: 2005-06
+on record: nasa-archive/archive/data/rallies/2005-06-pvsc/meta.json.txt:1
+from: its name

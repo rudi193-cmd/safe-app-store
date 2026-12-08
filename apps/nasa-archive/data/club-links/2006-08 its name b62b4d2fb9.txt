@@ -1,0 +1,6 @@
+Vespa Club Piceno 6th national Rally 2006 was a Vespa Club Piceno rally, by its name.
+group: Vespa Club Piceno
+event: Vespa Club Piceno 6th national Rally
+when: 2006-08
+on record: nasa-archive/archive/data/rallies/2006-08-vespaclubpiceno/meta.json.txt:1
+from: its name

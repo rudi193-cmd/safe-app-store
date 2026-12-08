@@ -1,0 +1,6 @@
+Boston Stranglers Wicked Pissah 2001 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Boston Stranglers Wicked Pissah 2001
+when: 2001
+on record: nasa-archive/archive/data/rallies/bswickedpissah2001/meta.json.txt:1
+from: its name

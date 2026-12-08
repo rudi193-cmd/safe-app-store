@@ -1,0 +1,6 @@
+ASRA Races at Grange 2004 was an ASRA rally, by its name.
+group: ASRA
+event: ASRA Races at Grange
+when: 2004-09
+on record: nasa-archive/archive/data/rallies/2004-09-asragrange/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+Checkered Demons Sweet 16 2004 was a Checkered Demons rally, by its name.
+group: Checkered Demons
+event: Checkered Demons Sweet 16
+when: 2004-09
+on record: nasa-archive/archive/data/rallies/2004-09-demons/meta.json.txt:1
+from: its name

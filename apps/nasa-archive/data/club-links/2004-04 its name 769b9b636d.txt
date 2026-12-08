@@ -1,0 +1,6 @@
+Cute Bunnies and Kitties SC Annual Easter Party 2004 was a Cute Bunnies & Kitties SC rally, by its name.
+group: Cute Bunnies & Kitties SC
+event: Cute Bunnies and Kitties SC Annual Easter Party
+when: 2004-04
+on record: nasa-archive/archive/data/rallies/2004-04-cbakeaster/meta.json.txt:1
+from: its name

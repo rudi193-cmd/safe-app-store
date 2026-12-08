@@ -1,0 +1,6 @@
+JKSC XXX 2005 was a JKSC rally, by its name.
+group: JKSC
+event: JKSC XXX
+when: 2005-07
+on record: nasa-archive/archive/data/rallies/2005-07-jkscxxx/meta.json.txt:1
+from: its name

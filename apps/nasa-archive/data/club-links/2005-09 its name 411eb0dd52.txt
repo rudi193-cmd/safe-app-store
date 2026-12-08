@@ -1,0 +1,6 @@
+Secret Society SF XX anniversary celebration 2005 was a Secret Society rally, by its name.
+group: Secret Society
+event: Secret Society SF XX anniversary celebration
+when: 2005-09
+on record: nasa-archive/archive/data/rallies/2005-09-secretsociety/meta.json.txt:1
+from: its name

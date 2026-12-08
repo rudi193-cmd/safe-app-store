@@ -1,0 +1,6 @@
+PVSC City Rally 9 2009 was a PVSC rally, by its name.
+group: PVSC
+event: PVSC City Rally 9
+when: 2009-04
+on record: nasa-archive/archive/data/rallies/2009-04-pvsc/meta.json.txt:1
+from: its name

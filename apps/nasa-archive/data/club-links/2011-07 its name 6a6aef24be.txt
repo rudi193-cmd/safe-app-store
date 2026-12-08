@@ -1,0 +1,6 @@
+Another Nail in the Coffin - Boston Stranglers 2011 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Another Nail in the Coffin - Boston Stranglers
+when: 2011-07
+on record: nasa-archive/archive/data/rallies/2011-07-stranglers/meta.json.txt:1
+from: its name

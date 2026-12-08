@@ -1,0 +1,6 @@
+ACE SC Easter Ride 2003 was an ACE SC rally, by its name.
+group: ACE SC
+event: ACE SC Easter Ride
+when: 2003-04
+on record: nasa-archive/archive/data/rallies/2003-04-aceeaster/meta.json.txt:1
+from: its name

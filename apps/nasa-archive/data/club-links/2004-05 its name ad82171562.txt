@@ -1,0 +1,6 @@
+Vespa Washington Classic Vespa Show 2004 was a Vespa Washington rally, by its name.
+group: Vespa Washington
+event: Vespa Washington Classic Vespa Show
+when: 2004-05
+on record: nasa-archive/archive/data/rallies/2004-05-vwcvs/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+No Border Limits 3 2007 was a No Border Limits rally, by its name.
+group: No Border Limits
+event: No Border Limits 3
+when: 2007-08
+on record: nasa-archive/archive/data/rallies/2007-08-noborderlimits/meta.json.txt:1
+from: its name

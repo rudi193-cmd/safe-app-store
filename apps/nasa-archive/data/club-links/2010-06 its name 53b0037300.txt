@@ -1,0 +1,6 @@
+The Usual Suspects: Sloppy Seconds 2010 was a The Usual Suspects rally, by its name.
+group: The Usual Suspects
+event: The Usual Suspects: Sloppy Seconds
+when: 2010-06
+on record: nasa-archive/archive/data/rallies/2010-06-usualsuspects/meta.json.txt:1
+from: its name

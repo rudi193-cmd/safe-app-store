@@ -1,0 +1,6 @@
+Secret Society 2003 was a Secret Society rally, by its name.
+group: Secret Society
+event: Secret Society
+when: 2003-09
+on record: nasa-archive/archive/data/rallies/2003-09-secretsociety/meta.json.txt:1
+from: its name

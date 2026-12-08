@@ -1,0 +1,6 @@
+Pittsburg Vintage Scooter Club Rally 2002 was a Pittsburg Vintage Scooter Club rally, by its name.
+group: Pittsburg Vintage Scooter Club
+event: Pittsburg Vintage Scooter Club Rally
+when: 2002
+on record: nasa-archive/archive/data/rallies/pvscrally2002/meta.json.txt:1
+from: its name

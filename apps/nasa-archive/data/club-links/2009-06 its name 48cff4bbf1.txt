@@ -1,0 +1,6 @@
+Top Dead Center SC 10 Year Anniversary Rally 4 2009 was a Top Dead Center SC rally, by its name.
+group: Top Dead Center SC
+event: Top Dead Center SC 10 Year Anniversary Rally 4
+when: 2009-06
+on record: nasa-archive/archive/data/rallies/2009-06-tdc10year/meta.json.txt:1
+from: its name

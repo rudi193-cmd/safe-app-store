@@ -1,0 +1,6 @@
+PVSC It's a City Rally 2005 was a PVSC rally, by its name.
+group: PVSC
+event: PVSC It's a City Rally
+when: 2005-09
+on record: nasa-archive/archive/data/rallies/2005-09-pvsccityrally/meta.json.txt:1
+from: its name

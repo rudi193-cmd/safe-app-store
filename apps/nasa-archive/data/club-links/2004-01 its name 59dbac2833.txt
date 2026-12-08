@@ -1,0 +1,6 @@
+ASRA Streets of Willow 2004 was an ASRA rally, by its name.
+group: ASRA
+event: ASRA Streets of Willow
+when: 2004-01
+on record: nasa-archive/archive/data/rallies/2004-01-asrawillow/meta.json.txt:1
+from: its name

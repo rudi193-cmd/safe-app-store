@@ -1,0 +1,6 @@
+2nd Annual PSC Pikes Peak Summit Ride 2005 was a Pacific Scooter Club rally, by its name.
+group: Pacific Scooter Club
+event: 2nd Annual PSC Pikes Peak Summit Ride
+when: 2005-09
+on record: nasa-archive/archive/data/rallies/2005-09-pikespeak/meta.json.txt:1
+from: its name

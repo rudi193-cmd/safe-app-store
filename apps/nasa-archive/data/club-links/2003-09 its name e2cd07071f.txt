@@ -1,0 +1,6 @@
+Checkered Demons 2003 was a Checkered Demons rally, by its name.
+group: Checkered Demons
+event: Checkered Demons
+when: 2003-09
+on record: nasa-archive/archive/data/rallies/2003-09-demons/meta.json.txt:1
+from: its name

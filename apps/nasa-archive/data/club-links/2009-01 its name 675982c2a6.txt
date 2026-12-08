@@ -1,0 +1,6 @@
+Lambretta Club Los Angeles Winter Ride 2009 was a Lambretta Club Los Angeles rally, by its name.
+group: Lambretta Club Los Angeles
+event: Lambretta Club Los Angeles Winter Ride
+when: 2009-01
+on record: nasa-archive/archive/data/rallies/2009-01-lclawinterride/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+MASS/ESRA Season Opener 2004 was an ESRA rally, by its name.
+group: ESRA
+event: MASS/ESRA Season Opener
+when: 2004-04
+on record: nasa-archive/archive/data/rallies/2004-04-esra4-04/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+Hostile City SC Philly Rally 2002 was a Hostile City SC rally, by its name.
+group: Hostile City SC
+event: Hostile City SC Philly Rally 2002
+when: 2002
+on record: nasa-archive/archive/data/rallies/hostilecitysc2002/meta.json.txt:1
+from: its name

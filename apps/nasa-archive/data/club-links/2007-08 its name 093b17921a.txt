@@ -1,0 +1,6 @@
+Colchester DVLC, Mersea Island Rally 2007 was a DVLC rally, by its name.
+group: DVLC
+event: Colchester DVLC, Mersea Island Rally
+when: 2007-08
+on record: nasa-archive/archive/data/rallies/2007-08-mersea/meta.json.txt:1
+from: its name

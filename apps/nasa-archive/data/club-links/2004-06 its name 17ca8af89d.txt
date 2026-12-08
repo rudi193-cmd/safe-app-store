@@ -1,0 +1,6 @@
+PVSC's One for the Thumb 2004 was a PVSC rally, by its name.
+group: PVSC
+event: PVSC's One for the Thumb
+when: 2004-06
+on record: nasa-archive/archive/data/rallies/2004-06-pvsc/meta.json.txt:1
+from: its name

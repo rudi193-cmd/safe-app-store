@@ -1,0 +1,6 @@
+Hawaii Vintage Scooter Club Spring Ride 2009 was a Hawaii Vintage Scooter Club rally, by its name.
+group: Hawaii Vintage Scooter Club
+event: Hawaii Vintage Scooter Club Spring Ride
+when: 2009-03
+on record: nasa-archive/archive/data/rallies/2009-03-hvschr/meta.json.txt:1
+from: its name

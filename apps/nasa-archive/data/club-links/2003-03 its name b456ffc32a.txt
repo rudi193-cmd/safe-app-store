@@ -1,0 +1,6 @@
+High Endurance SC Bike Week 2003 was a High Endurance SC rally, by its name.
+group: High Endurance SC
+event: High Endurance SC Bike Week
+when: 2003-03
+on record: nasa-archive/archive/data/rallies/2003-03-hescbikeweek/meta.json.txt:1
+from: its name

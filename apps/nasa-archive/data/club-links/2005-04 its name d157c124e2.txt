@@ -1,0 +1,6 @@
+Sputnik SC Race for Space 2005 was a Sputnik Scooter Club rally, by its name.
+group: Sputnik Scooter Club
+event: Sputnik SC Race for Space
+when: 2005-04
+on record: nasa-archive/archive/data/rallies/2005-04-raceforspace/meta.json.txt:1
+from: its name

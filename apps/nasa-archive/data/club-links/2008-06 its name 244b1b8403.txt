@@ -1,0 +1,6 @@
+PVSC Band Camp 2008 was a PVSC rally, by its name.
+group: PVSC
+event: PVSC Band Camp
+when: 2008-06
+on record: nasa-archive/archive/data/rallies/2008-06-pvsc/meta.json.txt:1
+from: its name

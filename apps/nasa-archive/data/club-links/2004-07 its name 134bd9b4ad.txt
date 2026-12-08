@@ -1,0 +1,6 @@
+JKSC X: A Decade of Debauchery 2004 was a JKSC rally, by its name.
+group: JKSC
+event: JKSC X: A Decade of Debauchery
+when: 2004-07
+on record: nasa-archive/archive/data/rallies/2004-07-jkscx/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+Hellraiser SC France Rally 2005 was a Hellraiser SC rally, by its name.
+group: Hellraiser SC
+event: Hellraiser SC France Rally
+when: 2005-07
+on record: nasa-archive/archive/data/rallies/2005-07-hellraiserfrance/meta.json.txt:1
+from: its name

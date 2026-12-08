@@ -1,0 +1,6 @@
+Boston Stranglers - Up in Smoke, Down in Flames 2008 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Boston Stranglers - Up in Smoke, Down in Flames
+when: 2008-06
+on record: nasa-archive/archive/data/rallies/2008-06-stranglers/meta.json.txt:1
+from: its name

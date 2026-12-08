@@ -1,0 +1,6 @@
+Pushstart SC's Big Sur Campout 2002 was a Pushstart SC rally, by its name.
+group: Pushstart SC
+event: Pushstart SC's Big Sur Campout
+when: 2002
+on record: nasa-archive/archive/data/rallies/pushstartbigsur2002/meta.json.txt:1
+from: its name

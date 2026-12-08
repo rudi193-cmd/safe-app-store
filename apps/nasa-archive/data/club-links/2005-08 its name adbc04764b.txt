@@ -1,0 +1,6 @@
+ESRA Race 4 2005 was an ESRA rally, by its name.
+group: ESRA
+event: ESRA Race 4
+when: 2005-08
+on record: nasa-archive/archive/data/rallies/2005-08-esrarace4/meta.json.txt:1
+from: its name

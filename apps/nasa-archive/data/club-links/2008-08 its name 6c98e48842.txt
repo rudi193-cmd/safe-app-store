@@ -1,0 +1,6 @@
+PVSC City Rally #8 2008 was a PVSC rally, by its name.
+group: PVSC
+event: PVSC City Rally #8
+when: 2008-08
+on record: nasa-archive/archive/data/rallies/2008-08-pvsc/meta.json.txt:1
+from: its name

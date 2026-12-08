@@ -1,0 +1,6 @@
+Pride of Cleveland Scooter Shops 5th Birthday party and rally 2006 was a Pride of Cleveland rally, by its name.
+group: Pride of Cleveland
+event: Pride of Cleveland Scooter Shops 5th Birthday party and rally
+when: 2006-06
+on record: nasa-archive/archive/data/rallies/2006-06-poc/meta.json.txt:1
+from: its name

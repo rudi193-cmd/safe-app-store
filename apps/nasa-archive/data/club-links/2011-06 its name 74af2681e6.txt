@@ -1,0 +1,6 @@
+SCOOTALOT - PVSC Band Camp XII 2011 was a PVSC rally, by its name.
+group: PVSC
+event: SCOOTALOT - PVSC Band Camp XII
+when: 2011-06
+on record: nasa-archive/archive/data/rallies/2011-06-pvsc/meta.json.txt:1
+from: its name

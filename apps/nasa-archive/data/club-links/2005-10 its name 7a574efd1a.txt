@@ -1,0 +1,6 @@
+Bridlington LGCB and VFM rally 2005 was a LGCB and VFM rally, by its name.
+group: LGCB and VFM
+event: Bridlington LGCB and VFM rally
+when: 2005-10
+on record: nasa-archive/archive/data/rallies/2005-10-bridlington/meta.json.txt:1
+from: its name

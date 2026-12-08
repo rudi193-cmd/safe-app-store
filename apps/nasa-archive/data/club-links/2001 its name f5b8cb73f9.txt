@@ -1,0 +1,6 @@
+Rick Nifty SC 2001 was a Rick Nifty SC rally, by its name.
+group: Rick Nifty SC
+event: Rick Nifty SC 2001
+when: 2001
+on record: nasa-archive/archive/data/rallies/ricknifty2001/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+Pride of Cleveland Scooter night at Capsule 2002 was a Pride of Cleveland rally, by its name.
+group: Pride of Cleveland
+event: Pride of Cleveland Scooter night at Capsule 2002
+when: 2002
+on record: nasa-archive/archive/data/rallies/pocnac2002/meta.json.txt:1
+from: its name

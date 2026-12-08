@@ -1,0 +1,6 @@
+ASRA races at Prarie City 2004 was an ASRA rally, by its name.
+group: ASRA
+event: ASRA races at Prarie City
+when: 2004-10
+on record: nasa-archive/archive/data/rallies/2004-10-asraprarie/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+Scenic City Scooters Grand Opening 2004 was a Scenic City Scooters rally, by its name.
+group: Scenic City Scooters
+event: Scenic City Scooters Grand Opening
+when: 2004-03
+on record: nasa-archive/archive/data/rallies/2004-03-sceniccityopening/meta.json.txt:1
+from: its name

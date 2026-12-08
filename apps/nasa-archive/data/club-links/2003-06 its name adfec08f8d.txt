@@ -1,0 +1,6 @@
+PVSC 2003 was a PVSC rally, by its name.
+group: PVSC
+event: PVSC
+when: 2003-06
+on record: nasa-archive/archive/data/rallies/2003-06-pvsc/meta.json.txt:1
+from: its name

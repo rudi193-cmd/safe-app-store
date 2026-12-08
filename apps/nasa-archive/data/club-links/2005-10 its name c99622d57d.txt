@@ -1,0 +1,6 @@
+Night of the Vespastics 2005 was a Vespastics rally, by its name.
+group: Vespastics
+event: Night of the Vespastics
+when: 2005-10
+on record: nasa-archive/archive/data/rallies/2005-10-nightofthevespastics/meta.json.txt:1
+from: its name

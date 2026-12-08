@@ -1,0 +1,6 @@
+Solerunners SC Ride-On Weekender III: The Battle for Brunswick 2005 was a Solerunners SC rally, by its name.
+group: Solerunners SC
+event: Solerunners SC Ride-On Weekender III: The Battle for Brunswick
+when: 2005-09
+on record: nasa-archive/archive/data/rallies/2005-09-solerunners/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+PVSC City Rally #7 2007 was a PVSC rally, by its name.
+group: PVSC
+event: PVSC City Rally #7
+when: 2007-09
+on record: nasa-archive/archive/data/rallies/2007-09-pvsc/meta.json.txt:1
+from: its name

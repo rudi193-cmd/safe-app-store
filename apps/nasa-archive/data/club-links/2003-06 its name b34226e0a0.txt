@@ -1,0 +1,6 @@
+Boston Stranglers Midnight Ride 2003 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Boston Stranglers Midnight Ride
+when: 2003-06
+on record: nasa-archive/archive/data/rallies/2003-06-midnightride/meta.json.txt:1
+from: its name

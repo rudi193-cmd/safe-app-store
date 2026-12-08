@@ -1,0 +1,6 @@
+JKSC Haunted Chicago Ride 2002 was a JKSC rally, by its name.
+group: JKSC
+event: JKSC Haunted Chicago Ride
+when: 2002
+on record: nasa-archive/archive/data/rallies/hauntedchicago2002/meta.json.txt:1
+from: its name

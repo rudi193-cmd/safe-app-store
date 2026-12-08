@@ -1,0 +1,6 @@
+Garden City - Shaken Not Stirred 2012 was a Shaken Not Stirred rally, by its name.
+group: Shaken Not Stirred
+event: Garden City - Shaken Not Stirred
+when: 2012-05
+on record: nasa-archive/archive/data/rallies/2012-05-gardencity/meta.json.txt:1
+from: its name

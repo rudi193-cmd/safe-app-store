@@ -1,0 +1,6 @@
+ASRA Round 2 2004 was an ASRA rally, by its name.
+group: ASRA
+event: ASRA Round 2
+when: 2004-02
+on record: nasa-archive/archive/data/rallies/2004-02-asra/meta.json.txt:1
+from: its name

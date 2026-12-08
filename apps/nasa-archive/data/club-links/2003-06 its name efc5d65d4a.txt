@@ -1,0 +1,6 @@
+ESRA at Beaver Run 2003 was an ESRA rally, by its name.
+group: ESRA
+event: ESRA at Beaver Run
+when: 2003-06
+on record: nasa-archive/archive/data/rallies/2003-06-esrabeaverrun/meta.json.txt:1
+from: its name

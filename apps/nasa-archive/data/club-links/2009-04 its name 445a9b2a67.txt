@@ -1,0 +1,6 @@
+The Cute Bunnies And Kitties SC Easter Party 2009 was a Cute Bunnies & Kitties SC rally, by its name.
+group: Cute Bunnies & Kitties SC
+event: The Cute Bunnies And Kitties SC Easter Party
+when: 2009-04
+on record: nasa-archive/archive/data/rallies/2009-04-cbakeaster/meta.json.txt:1
+from: its name

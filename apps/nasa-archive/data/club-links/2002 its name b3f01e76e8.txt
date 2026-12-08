@@ -1,0 +1,6 @@
+Boston Stranglers "Notice of Eviction" Run 2002 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Boston Stranglers "Notice of Eviction" Run 2002
+when: 2002
+on record: nasa-archive/archive/data/rallies/bsnoer2002/meta.json.txt:1
+from: its name

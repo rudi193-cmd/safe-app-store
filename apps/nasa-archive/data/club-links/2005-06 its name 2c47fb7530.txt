@@ -1,0 +1,6 @@
+Boston Stranglers - Tits & Ashby 2005 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Boston Stranglers - Tits & Ashby
+when: 2005-06
+on record: nasa-archive/archive/data/rallies/2005-06-stranglers/meta.json.txt:1
+from: its name

@@ -1,0 +1,6 @@
+ASRA Vegas Shootout 2004 was an ASRA rally, by its name.
+group: ASRA
+event: ASRA Vegas Shootout
+when: 2004-05
+on record: nasa-archive/archive/data/rallies/2004-05-asravegasshootout/meta.json.txt:1
+from: its name

@@ -1,0 +1,72 @@
+# NASA's clubs, for hosted-by seed: one club a line, its other names after =.
+# A rally whose name holds one of these is linked to it, "by its name".
+# Made 2026-12-08 from web/data/clubs.json and the SC and Scooter Club
+# names in the rallies' titles; left out, and why:
+#   Scoot.net: a website: it kept the galleries, it put on no rally
+#   Piaggio North America: a maker, not a club
+#   Run From The Sun: a rally's name; which club ran it is for a member to say
+
+American Free Style Club = AFSC
+American Scooter Association
+Ape Army
+ASRA = American Scooter Racing Association
+Bella Classic
+Boston Stranglers
+California Scooter Enthusiasts
+Checkered Demons
+Cute Bunnies & Kitties SC = Cute Bunnies And Kitties SC = Kitties SC = Kitties Scooter Club
+Demon's Riders
+DVLC
+ESRA
+Golden Gate Rallye Club of California
+Hawaii Vintage Scooter Club
+Hostile City SC
+International Vespa Club = IVC
+JKSC
+Lambretta Club Los Angeles
+Lambretta Club of America = LCA
+LGCB and VFM
+Los Gatos Locos
+Negative Image Scooter Club
+No Border Limits
+North American Lambretta Club
+Northern Scooter Club of Greater Philadelphia
+Pacific Scooter Club = PSC
+Pharaohs
+Pike Street Scooters
+Pride of Cleveland
+Pushstart SC
+PVSC
+RBSC
+Red Baronz Scooter Club
+Red State Riders
+Scenic City Scooters
+Scoot (Rhode Island)
+Seattle Scooter Enthusiasts = SSE
+Shaken Not Stirred
+Solerunners SC
+Sputnik Scooter Club = Sputnik SC
+T-Town Scooter Club
+The Defilers
+The Usual Suspects
+The West Enders
+Tucson Scoot Mob
+US West Coast LAMS
+Vespa Club of America
+Vespa Club Piceno
+Vespa Washington
+Vespa/Piaggio Club of America
+Vespastics
+Virginia Coalition of Scooters = VCoS
+VoW
+Westside Scooters = Westside SC
+Wheels in Time
+ACE SC
+Atomic SC
+Hellraiser SC
+High Endurance SC
+Pittsburg Vintage Scooter Club
+Rick Nifty SC
+Screw City SC
+Secret Society
+Top Dead Center SC

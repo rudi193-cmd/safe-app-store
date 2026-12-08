@@ -1,0 +1,6 @@
+MASS/ESRA Race #1 2003 was an ESRA rally, by its name.
+group: ESRA
+event: MASS/ESRA Race #1
+when: 2003-05
+on record: nasa-archive/archive/data/rallies/2003-05-massesrarace1/meta.json.txt:1
+from: its name

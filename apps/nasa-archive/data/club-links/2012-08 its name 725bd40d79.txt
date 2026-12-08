@@ -1,0 +1,6 @@
+RBSC Cradle of Liberty Camping Rally 2012 was a RBSC rally, by its name.
+group: RBSC
+event: RBSC Cradle of Liberty Camping Rally
+when: 2012-08
+on record: nasa-archive/archive/data/rallies/2012-08-rbsc/meta.json.txt:1
+from: its name

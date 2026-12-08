@@ -1,0 +1,6 @@
+Boston Stranglers, Doomed From The Start 2007 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Boston Stranglers, Doomed From The Start
+when: 2007-06
+on record: nasa-archive/archive/data/rallies/2007-06-stranglers/meta.json.txt:1
+from: its name

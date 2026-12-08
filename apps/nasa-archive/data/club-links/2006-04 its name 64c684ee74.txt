@@ -1,0 +1,6 @@
+AFSC Easter Rideout 2006 was an American Free Style Club rally, by its name.
+group: American Free Style Club
+event: AFSC Easter Rideout
+when: 2006-04
+on record: nasa-archive/archive/data/rallies/2006-04-afsc-easterrideout/meta.json.txt:1
+from: its name

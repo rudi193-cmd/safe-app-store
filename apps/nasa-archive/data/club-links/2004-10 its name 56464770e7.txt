@@ -1,0 +1,6 @@
+Vespastics Pumpkin Ride 2004 was a Vespastics rally, by its name.
+group: Vespastics
+event: Vespastics Pumpkin Ride
+when: 2004-10
+on record: nasa-archive/archive/data/rallies/2004-10-vespasticspumpkinride/meta.json.txt:1
+from: its name

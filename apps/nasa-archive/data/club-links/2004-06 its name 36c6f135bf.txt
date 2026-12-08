@@ -1,0 +1,6 @@
+Boston Stranglers Scooter-Addict National Convention 2004 was a Boston Stranglers rally, by its name.
+group: Boston Stranglers
+event: Boston Stranglers Scooter-Addict National Convention
+when: 2004-06
+on record: nasa-archive/archive/data/rallies/2004-06-bssanc/meta.json.txt:1
+from: its name

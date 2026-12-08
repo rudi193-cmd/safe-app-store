@@ -1,0 +1,6 @@
+VoW White's Ferry Ride 2003 was a VoW rally, by its name.
+group: VoW
+event: VoW White's Ferry Ride
+when: 2003-07
+on record: nasa-archive/archive/data/rallies/2003-07-vowwhitesferry/meta.json.txt:1
+from: its name
