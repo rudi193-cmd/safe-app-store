@@ -1,3 +1,5 @@
 Whitby, in Ontario, Canada, North America: Whitby Pre-Season Rally - 2005, by “description: The Whitby Pre-Season Rally in 2005 was a scooter event held in preparation for the warmer months.”  (nasa-archive/archive/data/rallies/2005-03-whitby/meta.json.txt:9)
 
+Whitby, in Ontario or United Kingdom: Whitby  (nasa-archive/site/data/clubs.json.txt:744)
+
 Whitby, in Ontario or United Kingdom: The Whitby Pre-Season Rally in 2005 was a scooter event held in preparation for the warmer months. 28 photos.  (nasa-archive/site/data/rallies.json.txt:2723)

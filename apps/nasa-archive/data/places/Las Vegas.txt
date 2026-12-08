@@ -1,24 +1,24 @@
-Las Vegas, in Nevada, Southwest, United States, North America: Las Vegas High Rollers Weekend - 2001  (nasa-archive/archive/data/rallies/vegas2001/meta.json.txt:3)
+Las Vegas, in Nevada, Southwest, United States, North America: Vegas - 2003, by “description: A scooter rally held in Las Vegas in February 2003.”  (nasa-archive/archive/data/rallies/2003-02-vegas/meta.json.txt:9)
 
 Las Vegas, in Nevada, Southwest, United States, North America: Beer & Scooting in Las Vegas - 2004, by “description: A scooter rally held in Las Vegas in February 2004.”  (nasa-archive/archive/data/rallies/2004-02-vegas/meta.json.txt:9)
 
-Las Vegas, in Nevada, Southwest, United States, North America: Las Vegas High Rollers Weekend - 2005, by “description: The Las Vegas High Rollers Weekend was a scooter rally held in Las Vegas, where scooter enthusiasts gathered and participated in events, rides, and gatherings.”  (nasa-archive/archive/data/rallies/2005-02-vegas/meta.json.txt:9)
-
-Las Vegas, in Nevada, Southwest, United States, North America: Las Vegas High Rollers Weekend  (nasa-archive/archive/data/rallies/2006-02-vegas/meta.json.txt:3)
-
-Las Vegas, in Nevada, Southwest, United States, North America: Las Vegas - High Rollers Weekend  (nasa-archive/archive/data/rallies/2011-02-vegas/meta.json.txt:3)
-
-Las Vegas, in Nevada, Southwest, United States, North America: Vegas - 2003, by “description: A scooter rally held in Las Vegas in February 2003.”  (nasa-archive/archive/data/rallies/2003-02-vegas/meta.json.txt:9)
-
 Las Vegas, in Nevada, Southwest, United States, North America: ASRA Vegas Shootout - 2004, by “city: Las Vegas”  (nasa-archive/archive/data/rallies/2004-05-asravegasshootout/meta.json.txt:11)
+
+Las Vegas, in Nevada, Southwest, United States, North America: Las Vegas High Rollers Weekend - 2005, by “description: The Las Vegas High Rollers Weekend was a scooter rally held in Las Vegas, where scooter enthusiasts gathered and participated in events, rides, and gatherings.”  (nasa-archive/archive/data/rallies/2005-02-vegas/meta.json.txt:9)
 
 Las Vegas, in Nevada, Southwest, United States, North America: Skutoberfest, by “city: Las Vegas”  (nasa-archive/archive/data/rallies/2005-09-skutoberfest/meta.json.txt:9)
 
-Las Vegas, in Nevada, Southwest, United States, North America: Held in Las Vegas, Nevada  (nasa-archive/archive/data/rallies/2005-09-skutoberfest/meta.json.txt:19)
+Las Vegas, in Nevada, Southwest, United States, North America: Las Vegas High Rollers Weekend  (nasa-archive/archive/data/rallies/2006-02-vegas/meta.json.txt:3)
 
 Las Vegas, in Nevada, Southwest, United States, North America: High Rollers Weekend, by “city: Las Vegas”  (nasa-archive/archive/data/rallies/2008-02-vegas/meta.json.txt:10)
 
+Las Vegas, in Nevada, Southwest, United States, North America: Las Vegas - High Rollers Weekend  (nasa-archive/archive/data/rallies/2011-02-vegas/meta.json.txt:3)
+
+Las Vegas, in Nevada, Southwest, United States, North America: Las Vegas High Rollers Weekend - 2001  (nasa-archive/archive/data/rallies/vegas2001/meta.json.txt:3)
+
 Las Vegas, in Nevada, Southwest, United States, North America: Vegas 2002, by “city: Las Vegas”  (nasa-archive/archive/data/rallies/vegas2002/meta.json.txt:8)
+
+Las Vegas, in Nevada, Southwest, United States, North America: Held in Las Vegas, Nevada  (nasa-archive/archive/data/rallies/2005-09-skutoberfest/meta.json.txt:19)
 
 Las Vegas, in Nevada, Southwest, United States, North America: Las Vegas  (nasa-archive/site/data/clubs.json.txt:20)
 

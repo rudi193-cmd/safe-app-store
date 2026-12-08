@@ -2,4 +2,6 @@ Sleepy Hollow, in New York, Mid-Atlantic, United States, North America: New York
 
 Sleepy Hollow, in New York, Mid-Atlantic, United States, North America: Sleepy Hollow Halloween Ride - 2004, by “description: Sleepy Hollow Halloween Ride was a scooter rally held in October 2004.”  (nasa-archive/archive/data/rallies/2004-10-sleepyhollow/meta.json.txt:9)
 
+Sleepy Hollow, in New York, Mid-Atlantic, United States, North America: Sleepy Hollow  (nasa-archive/site/data/geo.json.txt:891)
+
 Sleepy Hollow, in New York, Mid-Atlantic, United States, North America: Sleepy Hollow Halloween Ride was a scooter rally held in October 2004. 62 photos.  (nasa-archive/site/data/rallies.json.txt:1835)

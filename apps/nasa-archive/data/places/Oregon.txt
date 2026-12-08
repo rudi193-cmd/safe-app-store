@@ -4,23 +4,23 @@ Oregon, in Pacific Northwest, United States, North America: Oregon Scooter Raid 
 
 Oregon, in Pacific Northwest, United States, North America: Oregon Scooter Raid  (nasa-archive/archive/data/rallies/2005-08-oregonscooterraid/meta.json.txt:9)
 
-Oregon, in Pacific Northwest, United States, North America: Oregon Scooter Raid 5  (nasa-archive/archive/data/rallies/2007-08-oregonscooterraid/meta.json.txt:9)
-
-Oregon, in Pacific Northwest, United States, North America: Oregon Scooter Raid 6, by “description: Annual scooter rally held in Oregon.”  (nasa-archive/archive/data/rallies/2008-08-scooterraid/meta.json.txt:9)
-
 Oregon, in Pacific Northwest, United States, North America: Rally In Portland, by “state_province: Oregon”  (nasa-archive/archive/data/rallies/2006-07-rallyinportland/meta.json.txt:10)
 
 Oregon, in Pacific Northwest, United States, North America: Stumptown Classic, by “state_province: Oregon”  (nasa-archive/archive/data/rallies/2007-07-stumptown/meta.json.txt:10)
 
-Oregon, in Pacific Northwest, United States, North America: Held in July 2007 in Portland, Oregon  (nasa-archive/archive/data/rallies/2007-07-stumptown/meta.json.txt:20)
+Oregon, in Pacific Northwest, United States, North America: Oregon Scooter Raid 5  (nasa-archive/archive/data/rallies/2007-08-oregonscooterraid/meta.json.txt:9)
 
 Oregon, in Pacific Northwest, United States, North America: Tallanasty Rally in da Dirrty Dirrty!, by “state_province: Oregon or California (per event photos and narrative)”  (nasa-archive/archive/data/rallies/2007-10-tallanasty/meta.json.txt:11)
 
 Oregon, in Pacific Northwest, United States, North America: Rippin'est Town Rally IV, by “state_province: Oregon but cannot be certain based on the provided city name”  (nasa-archive/archive/data/rallies/2008-07-rippin/meta.json.txt:11)
 
+Oregon, in Pacific Northwest, United States, North America: Oregon Scooter Raid 6, by “description: Annual scooter rally held in Oregon.”  (nasa-archive/archive/data/rallies/2008-08-scooterraid/meta.json.txt:9)
+
 Oregon, in Pacific Northwest, United States, North America: Rose City Rocker: 2 Tone, by “state_province: Oregon”  (nasa-archive/archive/data/rallies/2008-10-rosecity/meta.json.txt:11)
 
-Oregon, in Pacific Northwest, United States, North America: Oregon  (nasa-archive/site/data/geo.json.txt:1806)
+Oregon, in Pacific Northwest, United States, North America: Held in July 2007 in Portland, Oregon  (nasa-archive/archive/data/rallies/2007-07-stumptown/meta.json.txt:20)
+
+Oregon, in Pacific Northwest, United States, North America: Oregon  (nasa-archive/site/data/geo.json.txt:760)
 
 Oregon, in Pacific Northwest, United States, North America: Oregon Scooter Raid was a gathering of scooter enthusiasts 850 photos.  (nasa-archive/site/data/rallies.json.txt:2411)
 

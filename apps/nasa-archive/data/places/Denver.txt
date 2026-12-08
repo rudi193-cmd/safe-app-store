@@ -2,6 +2,8 @@ Denver, in Colorado, Rocky Mountains, United States, North America: Saint Patric
 
 Denver, in Colorado, Rocky Mountains, United States, North America: Pam & Daniels wedding reception in Denver - 2004  (nasa-archive/archive/data/rallies/2004-04-pamdaniel/meta.json.txt:3)
 
+Denver, in Colorado, Rocky Mountains, United States, North America: Mile High Mayhem - 2004, by “city: Denver”  (nasa-archive/archive/data/rallies/2004-07-mayhem/meta.json.txt:9)
+
 Denver, in Colorado, Rocky Mountains, United States, North America: Denver Saint Patricks Day Parade - 2005, by “description: Scoot.net coverage of scooters attending the Denver Saint Patrick's Day Parade in 2005.”  (nasa-archive/archive/data/rallies/2005-03-stpatsdcd/meta.json.txt:9)
 
 Denver, in Colorado, Rocky Mountains, United States, North America: Denver Saint Patricks Day Parade  (nasa-archive/archive/data/rallies/2006-03-dcdstpats/meta.json.txt:9)
@@ -10,9 +12,7 @@ Denver, in Colorado, Rocky Mountains, United States, North America: Beats of Den
 
 Denver, in Colorado, Rocky Mountains, United States, North America: Denver City Denver  (nasa-archive/archive/data/rallies/2007-07-denvercitydenver/meta.json.txt:3)
 
-Denver, in Colorado, Rocky Mountains, United States, North America: Mile High Mayhem - 2004, by “city: Denver”  (nasa-archive/archive/data/rallies/2004-07-mayhem/meta.json.txt:9)
-
-Denver, in Colorado, Rocky Mountains, United States, North America: Denver  (nasa-archive/site/data/geo.json.txt:1150)
+Denver, in Colorado, Rocky Mountains, United States, North America: Denver  (nasa-archive/site/data/geo.json.txt:622)
 
 Denver, in Colorado, Rocky Mountains, United States, North America: Scoot.net coverage of scooters attending the Denver Saint Patrick's Day Parade in 2005. 114 photos.  (nasa-archive/site/data/rallies.json.txt:2135)
 

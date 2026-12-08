@@ -4,4 +4,6 @@ Santa Cruz, in Central Coast, California, West Coast, United States, North Ameri
 
 Santa Cruz, in Central Coast, California, West Coast, United States, North America: Santa Cruz Classic  (nasa-archive/archive/data/rallies/2005-08-santacruzclassic/meta.json.txt:9)
 
+Santa Cruz, in Central Coast, California, West Coast, United States, North America: Santa Cruz  (nasa-archive/site/data/geo.json.txt:803)
+
 Santa Cruz, in Central Coast, California, West Coast, United States, North America: The Santa Cruz Classic was a scooter rally, description not available. 111 photos.  (nasa-archive/site/data/rallies.json.txt:2519)

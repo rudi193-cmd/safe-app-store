@@ -1,3 +1,5 @@
+Seattle, in Washington, Pacific Northwest, United States, North America: Vespa Washington Classic Vespa Show - 2004, by “city: Seattle”  (nasa-archive/archive/data/rallies/2004-05-vwcvs/meta.json.txt:11)
+
 Seattle, in Washington, Pacific Northwest, United States, North America: Mods vs Rockers Seattle  (nasa-archive/archive/data/rallies/2006-06-modsvsrockersseattle/meta.json.txt:9)
 
 Seattle, in Washington, Pacific Northwest, United States, North America: Seattle, Tacoma, and Back  (nasa-archive/archive/data/rallies/2006-08-stab/meta.json.txt:3)
@@ -6,17 +8,17 @@ Seattle, in Washington, Pacific Northwest, United States, North America: Mods vs
 
 Seattle, in Washington, Pacific Northwest, United States, North America: Mods vs Rockers, Seattle  (nasa-archive/archive/data/rallies/2008-06-modsvsrockersseattle/meta.json.txt:3)
 
-Seattle, in Washington, Pacific Northwest, United States, North America: Seattle All City Scooter Community Day  (nasa-archive/archive/data/index.json.txt:10095)
-
-Seattle, in Washington, Pacific Northwest, United States, North America: Vespa Washington Classic Vespa Show - 2004, by “city: Seattle”  (nasa-archive/archive/data/rallies/2004-05-vwcvs/meta.json.txt:11)
-
 Seattle, in Washington, Pacific Northwest, United States, North America: Monkey Run XI  (nasa-archive/archive/data/rallies/2008-08-monkeyrun/meta.json.txt:9)
+
+Seattle, in Washington, Pacific Northwest, United States, North America: Seattle All City Scooter Community Day  (nasa-archive/archive/data/rallies/2009-06-seattleallcity/meta.json.txt:3)
 
 Seattle, in Washington, Pacific Northwest, United States, North America: Seattle Scooter Enthusiasts  (nasa-archive/site/data/calendar.json.txt:7127)
 
 Seattle, in Washington, Pacific Northwest, United States, North America: ["Seattle Scooter Enthusiasts"]  (nasa-archive/site/data/clubs.json.txt:571)
 
 Seattle, in Washington, Pacific Northwest, United States, North America: Seattle  (nasa-archive/site/data/clubs.json.txt:684)
+
+Seattle, in Washington, Pacific Northwest, United States, North America: Seattle and Tacoma  (nasa-archive/site/data/geo.json.txt:1891)
 
 Seattle, in Washington, Pacific Northwest, United States, North America: Pike Street, a part of greater Seattle area appears to be the rally area  (nasa-archive/site/data/geo.json.txt:2840)
 

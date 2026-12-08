@@ -1,9 +1,5 @@
 San Francisco, in Bay Area, California, West Coast, United States, North America: San Francisco Fall Classic  (nasa-archive/archive/data/rallies/2005-08-sffallclassic/meta.json.txt:3)
 
-San Francisco, in Bay Area, California, West Coast, United States, North America: San Francisco Classic  (nasa-archive/archive/data/rallies/2008-08-sfclassic/meta.json.txt:9)
-
-San Francisco, in Bay Area, California, West Coast, United States, North America: So Far So Good II: The Streets of San Francisco  (nasa-archive/archive/data/rallies/2008-09-sofarsogood/meta.json.txt:3)
-
 San Francisco, in Bay Area, California, West Coast, United States, North America: Secret Society SF XX anniversary celebration, by “city: San Francisco”  (nasa-archive/archive/data/rallies/2005-09-secretsociety/meta.json.txt:9)
 
 San Francisco, in Bay Area, California, West Coast, United States, North America: Mods vs. Rockers, by “city: San Francisco”  (nasa-archive/archive/data/rallies/2006-05-modsvsrockerssf/meta.json.txt:9)
@@ -11,6 +7,10 @@ San Francisco, in Bay Area, California, West Coast, United States, North America
 San Francisco, in Bay Area, California, West Coast, United States, North America: Amerivespa, by “city: San Francisco”  (nasa-archive/archive/data/rallies/2006-07-amerivespa/meta.json.txt:11)
 
 San Francisco, in Bay Area, California, West Coast, United States, North America: SF Classic, by “city: San Francisco”  (nasa-archive/archive/data/rallies/2006-08-sfclassic/meta.json.txt:9)
+
+San Francisco, in Bay Area, California, West Coast, United States, North America: San Francisco Classic  (nasa-archive/archive/data/rallies/2008-08-sfclassic/meta.json.txt:9)
+
+San Francisco, in Bay Area, California, West Coast, United States, North America: So Far So Good II: The Streets of San Francisco  (nasa-archive/archive/data/rallies/2008-09-sofarsogood/meta.json.txt:3)
 
 San Francisco, in Bay Area, California, West Coast, United States, North America: San Francisco  (nasa-archive/site/data/clubs.json.txt:217)
 

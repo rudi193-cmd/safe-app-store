@@ -1,3 +1,5 @@
 Idaho, in Pacific Northwest, United States, North America: Idaho Yellowjackets - Lava Hot Springs 2000  (nasa-archive/archive/data/rallies/lava2000/meta.json.txt:3)
 
 Idaho, in Pacific Northwest, United States, North America: Location is confirmed as Boise, Idaho, USA  (nasa-archive/archive/data/rallies/2009-08-modsvsrockersboise/meta.json.txt:23)
+
+Idaho, in Pacific Northwest, United States, North America: Idaho  (nasa-archive/site/data/geo.json.txt:113)

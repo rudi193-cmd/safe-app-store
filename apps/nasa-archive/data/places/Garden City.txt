@@ -2,17 +2,17 @@ Garden City, in Utah, Rocky Mountains, United States, North America: Garden City
 
 Garden City, in Utah, Rocky Mountains, United States, North America: Garden City - 2004  (nasa-archive/archive/data/rallies/2004-05-gardencity/meta.json.txt:3)
 
-Garden City, in Utah, Rocky Mountains, United States, North America: Garden City  (nasa-archive/archive/data/index.json.txt:3935)
+Garden City, in Utah, Rocky Mountains, United States, North America: Garden City  (nasa-archive/archive/data/rallies/2005-05-gardencity/meta.json.txt:3)
 
 Garden City, in Utah, Rocky Mountains, United States, North America: Garden City Scooter Rally  (nasa-archive/archive/data/rallies/2006-05-gardencity/meta.json.txt:3)
 
-Garden City, in Utah, Rocky Mountains, United States, North America: Garden City Moustache Ride  (nasa-archive/archive/data/index.json.txt:8357)
-
-Garden City, in Utah, Rocky Mountains, United States, North America: 25th Garden City Scooter Rally  (nasa-archive/archive/data/index.json.txt:9886)
-
-Garden City, in Utah, Rocky Mountains, United States, North America: Garden City - Shaken Not Stirred  (nasa-archive/archive/data/index.json.txt:12306)
-
 Garden City, in Utah, Rocky Mountains, United States, North America: Cool Hand Rally, by “city: Garden City”  (nasa-archive/archive/data/rallies/2007-05-gardencity/meta.json.txt:10)
+
+Garden City, in Utah, Rocky Mountains, United States, North America: Garden City Moustache Ride  (nasa-archive/archive/data/rallies/2008-05-gardencity/meta.json.txt:3)
+
+Garden City, in Utah, Rocky Mountains, United States, North America: 25th Garden City Scooter Rally  (nasa-archive/archive/data/rallies/2009-05-gardencity/meta.json.txt:3)
+
+Garden City, in Utah, Rocky Mountains, United States, North America: Garden City - Shaken Not Stirred  (nasa-archive/archive/data/rallies/2012-05-gardencity/meta.json.txt:3)
 
 Garden City, in Utah, Rocky Mountains, United States, North America: Garden City - Shaken Not Stirred 2012 was a Shaken Not Stirred rally, by its name.  (nasa-archive/club-links/2012-05 its name 121885e063.txt:1)
 

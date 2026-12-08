@@ -1,8 +1,8 @@
 Lake Tahoe, in Far North and the Sierra, California, West Coast, United States, North America: Lake Tahoe Rally, by “description: A scooter rally held at Lake Tahoe”  (nasa-archive/archive/data/rallies/2007-07-tahoe/meta.json.txt:9)
 
-Lake Tahoe, in Far North and the Sierra, California, West Coast, United States, North America: Lake Tahoe II: Blazing Saddles, by “description: A scooter rally held at Lake Tahoe, likely featuring various scooter models and attendees.”  (nasa-archive/archive/data/rallies/2008-07-tahoe/meta.json.txt:9)
-
 Lake Tahoe, in Far North and the Sierra, California, West Coast, United States, North America: Tallanasty Rally in da Dirrty Dirrty!, by “city: near Bend or possibly around Lake Tahoe (per event photos and narrative)”  (nasa-archive/archive/data/rallies/2007-10-tallanasty/meta.json.txt:10)
+
+Lake Tahoe, in Far North and the Sierra, California, West Coast, United States, North America: Lake Tahoe II: Blazing Saddles, by “description: A scooter rally held at Lake Tahoe, likely featuring various scooter models and attendees.”  (nasa-archive/archive/data/rallies/2008-07-tahoe/meta.json.txt:9)
 
 Lake Tahoe, in Far North and the Sierra, California, West Coast, United States, North America: A scooter rally held at Lake Tahoe 578 photos.  (nasa-archive/site/data/rallies.json.txt:3923)
 

@@ -1,8 +1,8 @@
-Golden, in Colorado, Rocky Mountains, United States, North America by the list, California, United States by the record: San Francisco Fall Classic, by “hosting_club: Golden Gate Rallye Club of California”  (nasa-archive/archive/data/rallies/2005-08-sffallclassic/meta.json.txt:9)
-
-Golden, in Colorado, Rocky Mountains, United States, North America: organized by the Golden Gate Rallye Club  (nasa-archive/archive/data/rallies/2005-08-sffallclassic/meta.json.txt:22)
+Golden, in Colorado, Rocky Mountains, United States, North America: San Francisco Fall Classic, by “hosting_club: Golden Gate Rallye Club of California”  (nasa-archive/archive/data/rallies/2005-08-sffallclassic/meta.json.txt:9)
 
 Golden, in Colorado, Rocky Mountains, United States, North America: Colorado Chaos, by “city: Golden”  (nasa-archive/archive/data/rallies/2007-05-coloradochaos/meta.json.txt:10)
+
+Golden, in Colorado, Rocky Mountains, United States, North America: organized by the Golden Gate Rallye Club  (nasa-archive/archive/data/rallies/2005-08-sffallclassic/meta.json.txt:22)
 
 Golden, in Colorado, Rocky Mountains, United States, North America: Golden Gate Rallye Club of California  (nasa-archive/site/data/calendar.json.txt:3770)
 

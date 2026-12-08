@@ -1,1 +1,5 @@
 Rhode Island, in New England, United States, North America: Rhode Island of Misfit Toys  (nasa-archive/archive/data/rallies/2006-07-rimisfittoys/meta.json.txt:3)
+
+Rhode Island, in New England, United States, North America: ["Scoot (Rhode Island)"]  (nasa-archive/site/data/clubs.json.txt:507)
+
+Rhode Island, in New England, United States, North America: Rhode Island  (nasa-archive/site/data/clubs.json.txt:513)

@@ -30,8 +30,6 @@ California, in West Coast, United States, North America: San Francisco Fall Clas
 
 California, in West Coast, United States, North America: Run from the Sun, by “state_province: California”  (nasa-archive/archive/data/rallies/2005-09-runfromthesun/meta.json.txt:11)
 
-California, in West Coast, United States, North America: Held in Big Bear Lake, California  (nasa-archive/archive/data/rallies/2005-09-runfromthesun/meta.json.txt:21)
-
 California, in West Coast, United States, North America: Secret Society SF XX anniversary celebration, by “state_province: California”  (nasa-archive/archive/data/rallies/2005-09-secretsociety/meta.json.txt:10)
 
 California, in West Coast, United States, North America: Oak Glen Apple Ride, by “state_province: California”  (nasa-archive/archive/data/rallies/2005-11-appleride/meta.json.txt:11)
@@ -84,15 +82,19 @@ California, in West Coast, United States, North America: San Diego scooter rally
 
 California, in West Coast, United States, North America: Pasadena Scoot Expo 2002, by “state_province: California”  (nasa-archive/archive/data/rallies/scootexpo2002/meta.json.txt:10)
 
+California, in West Coast, United States, North America: So. Cal. Slow Ride, by “description: A scooter rally held in Southern California”  (nasa-archive/archive/data/rallies/2005-05-socalslowride/meta.json.txt:9)
+
+California, in West Coast, United States, North America: Held in Big Bear Lake, California  (nasa-archive/archive/data/rallies/2005-09-runfromthesun/meta.json.txt:21)
+
 California, in West Coast, United States, North America: Golden Gate Rallye Club of California  (nasa-archive/site/data/calendar.json.txt:3770)
 
 California, in West Coast, United States, North America: California Scooter Enthusiasts (CSE) with American Scooter Association (ASA)  (nasa-archive/site/data/calendar.json.txt:9053)
 
 California, in West Coast, United States, North America: ["California Scooter Enthusiasts"]  (nasa-archive/site/data/clubs.json.txt:111)
 
-California, in West Coast, United States, North America: ["Golden Gate Rallye Club of California"]  (nasa-archive/site/data/clubs.json.txt:207)
+California, in West Coast, United States, North America: California  (nasa-archive/site/data/clubs.json.txt:117)
 
-California, in West Coast, United States, North America: California  (nasa-archive/site/data/clubs.json.txt:246)
+California, in West Coast, United States, North America: ["Golden Gate Rallye Club of California"]  (nasa-archive/site/data/clubs.json.txt:207)
 
 California, in West Coast, United States, North America: Kings, California  (nasa-archive/site/data/geo.json.txt:825)
 
@@ -109,7 +111,5 @@ California, in West Coast, United States, North America: The Killer Kern Loop is
 California, in West Coast, United States, North America: The 2008 San Francisco Classic was a meeting of scooter enthusiasts in San Francisco, California. 896 photos.  (nasa-archive/site/data/rallies.json.txt:4949)
 
 California, in West Coast, United States, North America: Location was possibly Barra Lake near Sacramento, CA.  (nasa-archive/archive/data/rallies/2008-07-barrelofmonkeys/meta.json.txt:21)
-
-California, in West Coast, United States, North America: So. Cal. Slow Ride, by “description: A scooter rally held in Southern California”  (nasa-archive/archive/data/rallies/2005-05-socalslowride/meta.json.txt:9)
 
 California, in West Coast, United States, North America: A scooter rally held in Southern California 64 photos.  (nasa-archive/site/data/rallies.json.txt:2615)

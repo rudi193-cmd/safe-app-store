@@ -2,4 +2,10 @@ Hawaii, in United States, North America: Hawaii Vintage Scooter Club Spring Ride
 
 Hawaii, in United States, North America: Hawaii Vintage Scooter Club Spring Ride 2009 was a Hawaii Vintage Scooter Club rally, by its name.  (nasa-archive/club-links/2009-03 its name 636852e493.txt:1)
 
+Hawaii, in United States, North America: Hawaii Vintage Scooter Club  (nasa-archive/site/data/calendar.json.txt:8144)
+
+Hawaii, in United States, North America: ["Hawaii Vintage Scooter Club"]  (nasa-archive/site/data/clubs.json.txt:222)
+
+Hawaii, in United States, North America: Hawaii  (nasa-archive/site/data/clubs.json.txt:228)
+
 Hawaii, in United States, North America: Annual scooter ride event organized by the Hawaii Vintage Scooter Club, featuring scooters of various vintages. 51 photos.  (nasa-archive/site/data/rallies.json.txt:5430)

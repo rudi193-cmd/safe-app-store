@@ -1,3 +1,5 @@
 Colchester, in Essex, United Kingdom, Europe: Colchester DVLC, Mersea Island Rally  (nasa-archive/archive/data/rallies/2007-08-mersea/meta.json.txt:3)
 
 Colchester, in Essex, United Kingdom, Europe: Colchester DVLC, Mersea Island Rally 2007 was a DVLC rally, by its name.  (nasa-archive/club-links/2007-08 its name 093b17921a.txt:1)
+
+Colchester, in Essex, United Kingdom, Europe: Colchester  (nasa-archive/site/data/clubs.json.txt:157)

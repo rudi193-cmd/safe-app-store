@@ -1,10 +1,4 @@
-Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 2000  (nasa-archive/archive/data/rallies/summitpoint2000/meta.json.txt:3)
-
-Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 2001  (nasa-archive/archive/data/rallies/summitpoint2001/meta.json.txt:3)
-
-Summit Point, in West Virginia, Southeast, United States, North America: Summit Point - 2002  (nasa-archive/archive/data/index.json.txt:1031)
-
-Summit Point, in West Virginia, Southeast, United States, North America: (NOT) Summit Point - 2003  (nasa-archive/archive/data/index.json.txt:2175)
+Summit Point, in West Virginia, Southeast, United States, North America: (NOT) Summit Point - 2003  (nasa-archive/archive/data/rallies/2003-10-notsummitpoint/meta.json.txt:3)
 
 Summit Point, in West Virginia, Southeast, United States, North America: Summit Point - 2004, by “description: The Summit Point rally was a motor scooter event held in 2004.”  (nasa-archive/archive/data/rallies/2004-09-summitpoint/meta.json.txt:9)
 
@@ -16,7 +10,15 @@ Summit Point, in West Virginia, Southeast, United States, North America: not) Su
 
 Summit Point, in West Virginia, Southeast, United States, North America: Not Summit Point 17  (nasa-archive/archive/data/rallies/2008-10-notsummitpoint/meta.json.txt:3)
 
-Summit Point, in West Virginia, Southeast, United States, North America: Not Summit Point  (nasa-archive/archive/data/index.json.txt:10678)
+Summit Point, in West Virginia, Southeast, United States, North America: Not Summit Point  (nasa-archive/archive/data/rallies/2009-10-notsummitpoint/meta.json.txt:3)
+
+Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 2000  (nasa-archive/archive/data/rallies/summitpoint2000/meta.json.txt:3)
+
+Summit Point, in West Virginia, Southeast, United States, North America: Summit Point 2001  (nasa-archive/archive/data/rallies/summitpoint2001/meta.json.txt:3)
+
+Summit Point, in West Virginia, Southeast, United States, North America: Summit Point - 2002  (nasa-archive/archive/data/rallies/summitpoint2002/meta.json.txt:3)
+
+Summit Point, in West Virginia, Southeast, United States, North America: Summit Point  (nasa-archive/site/data/geo.json.txt:134)
 
 Summit Point, in West Virginia, Southeast, United States, North America: The Summit Point rally was a motor scooter event held in 2004. 344 photos.  (nasa-archive/site/data/rallies.json.txt:1883)
 

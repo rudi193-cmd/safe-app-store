@@ -4,7 +4,7 @@ Baltimore, in Maryland, Mid-Atlantic, United States, North America: Charm City  
 
 Baltimore, in Maryland, Mid-Atlantic, United States, North America: Elm City Presents: You Asked For It, by “city: Baltimore”  (nasa-archive/archive/data/rallies/2006-10-elmcity/meta.json.txt:10)
 
-Baltimore, in Maryland, Mid-Atlantic, United States, North America: Baltimore  (nasa-archive/site/data/geo.json.txt:1610)
+Baltimore, in Maryland, Mid-Atlantic, United States, North America: Baltimore  (nasa-archive/site/data/geo.json.txt:957)
 
 Baltimore, in Maryland, Mid-Atlantic, United States, North America: Scoot.net gallery of scooters participating in the 2004 Baltimore St. Patrick's Day Parade 49 photos.  (nasa-archive/site/data/rallies.json.txt:1295)
 

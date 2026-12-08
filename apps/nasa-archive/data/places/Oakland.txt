@@ -1,1 +1,3 @@
 Oakland, in Bay Area, California, West Coast, United States, North America: Plastico Fantistico Oakland  (nasa-archive/archive/data/rallies/2007-08-plasticofantistico/meta.json.txt:3)
+
+Oakland, in Bay Area, California, West Coast, United States, North America: Oakland  (nasa-archive/site/data/geo.json.txt:2236)

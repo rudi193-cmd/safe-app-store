@@ -1,7 +1,3 @@
-Moab, in Utah, Rocky Mountains, United States, North America: Moab 2001  (nasa-archive/archive/data/rallies/moab2001/meta.json.txt:3)
-
-Moab, in Utah, Rocky Mountains, United States, North America: Moab 2002  (nasa-archive/archive/data/rallies/moab2002/meta.json.txt:3)
-
 Moab, in Utah, Rocky Mountains, United States, North America: Moab - 2003  (nasa-archive/archive/data/rallies/2003-04-moab/meta.json.txt:3)
 
 Moab, in Utah, Rocky Mountains, United States, North America: Scoot Moab - 2004, by “description: A scooter rally held in 2004 in Moab, UT, possibly organized by scooter enthusiasts or a local scooter club”  (nasa-archive/archive/data/rallies/2004-04-moab/meta.json.txt:9)
@@ -9,6 +5,10 @@ Moab, in Utah, Rocky Mountains, United States, North America: Scoot Moab - 2004,
 Moab, in Utah, Rocky Mountains, United States, North America: Scoot Moab  (nasa-archive/archive/data/rallies/2005-04-moab/meta.json.txt:9)
 
 Moab, in Utah, Rocky Mountains, United States, North America: Moab  (nasa-archive/archive/data/rallies/2007-04-moab/meta.json.txt:9)
+
+Moab, in Utah, Rocky Mountains, United States, North America: Moab 2001  (nasa-archive/archive/data/rallies/moab2001/meta.json.txt:3)
+
+Moab, in Utah, Rocky Mountains, United States, North America: Moab 2002  (nasa-archive/archive/data/rallies/moab2002/meta.json.txt:3)
 
 Moab, in Utah, Rocky Mountains, United States, North America: A scooter rally held in 2004 in Moab, UT, possibly organized by scooter enthusiasts or a local scooter club 789 photos.  (nasa-archive/site/data/rallies.json.txt:1775)
 

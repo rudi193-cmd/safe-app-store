@@ -1,7 +1,9 @@
-Bridlington, in United Kingdom, Europe: Bridlington Run to the Sun 1999  (nasa-archive/archive/data/index.json.txt:118)
+Bridlington, in United Kingdom, Europe: Bridlington Run to the Sun 1999  (nasa-archive/archive/data/rallies/1999-05-bridlington/meta.json.txt:3)
 
 Bridlington, in United Kingdom, Europe: Bridlington LGCB and VFM rally  (nasa-archive/archive/data/rallies/2005-10-bridlington/meta.json.txt:3)
 
+Bridlington, in United Kingdom, Europe: Bridlington LGCB and VFM rally 2005 was a LGCB and VFM rally, by its name.  (nasa-archive/club-links/2005-10 its name 7a574efd1a.txt:1)
+
 Bridlington, in United Kingdom, Europe: Rally name: Bridlington Run to the Sun  (nasa-archive/archive/data/rallies/1999-05-bridlington/meta.json.txt:18)
 
-Bridlington, in United Kingdom, Europe: Bridlington LGCB and VFM rally 2005 was a LGCB and VFM rally, by its name.  (nasa-archive/club-links/2005-10 its name 7a574efd1a.txt:1)
+Bridlington, in United Kingdom, Europe: Bridlington  (nasa-archive/site/data/clubs.json.txt:267)

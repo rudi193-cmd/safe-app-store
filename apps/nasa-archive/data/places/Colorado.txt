@@ -1,5 +1,3 @@
-Colorado, in Rocky Mountains, United States, North America: Colorado Chaos  (nasa-archive/archive/data/rallies/2007-05-coloradochaos/meta.json.txt:9)
-
 Colorado, in Rocky Mountains, United States, North America: Saint Patricks Day, Denver - 2003, by “state_province: Colorado”  (nasa-archive/archive/data/rallies/2003-03-stpatsdcd/meta.json.txt:11)
 
 Colorado, in Rocky Mountains, United States, North America: ESRA at Beaver Run - 2003, by “state_province: Colorado”  (nasa-archive/archive/data/rallies/2003-06-esrabeaverrun/meta.json.txt:10)
@@ -20,10 +18,12 @@ Colorado, in Rocky Mountains, United States, North America: Denver Saint Patrick
 
 Colorado, in Rocky Mountains, United States, North America: Beats of Denver, Jack Kerouac ride, by “state_province: Colorado”  (nasa-archive/archive/data/rallies/2006-04-beatsofdenver/meta.json.txt:10)
 
+Colorado, in Rocky Mountains, United States, North America: Colorado Chaos  (nasa-archive/archive/data/rallies/2007-05-coloradochaos/meta.json.txt:9)
+
 Colorado, in Rocky Mountains, United States, North America: Denver City Denver, by “state_province: Colorado”  (nasa-archive/archive/data/rallies/2007-07-denvercitydenver/meta.json.txt:12)
+
+Colorado, in Rocky Mountains, United States, North America: Pikes Peak Run, by “state_province: CO”  (nasa-archive/archive/data/rallies/2006-08-pikespeak/meta.json.txt:10)
 
 Colorado, in Rocky Mountains, United States, North America: Colorado  (nasa-archive/site/data/clubs.json.txt:410)
 
 Colorado, in Rocky Mountains, United States, North America: The Colorado Chaos scooter rally took place in May 2007. 93 photos.  (nasa-archive/site/data/rallies.json.txt:3743)
-
-Colorado, in Rocky Mountains, United States, North America: Pikes Peak Run, by “state_province: CO”  (nasa-archive/archive/data/rallies/2006-08-pikespeak/meta.json.txt:10)

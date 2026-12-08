@@ -1,5 +1,5 @@
-Sacramento, in Sacramento and the Central Valley, California, West Coast, United States, North America: Monkeys for Nothing, Chimps for Free, by “city: Barrelo of Monkeys not specified, but likely near Sacramento, as 'barrelo' is a nearby lake.”  (nasa-archive/archive/data/rallies/2008-07-barrelofmonkeys/meta.json.txt:10)
+Sacramento (not sure), in Sacramento and the Central Valley, California, West Coast, United States, North America: Monkeys for Nothing, Chimps for Free, by “city: Barrelo of Monkeys not specified, but likely near Sacramento, as 'barrelo' is a nearby lake.”  (nasa-archive/archive/data/rallies/2008-07-barrelofmonkeys/meta.json.txt:10)
 
-Sacramento, in Sacramento and the Central Valley, California, West Coast, United States, North America: Location was possibly Barra Lake near Sacramento, CA.  (nasa-archive/archive/data/rallies/2008-07-barrelofmonkeys/meta.json.txt:21)
+Sacramento (not sure), in Sacramento and the Central Valley, California, West Coast, United States, North America: Location was possibly Barra Lake near Sacramento, CA.  (nasa-archive/archive/data/rallies/2008-07-barrelofmonkeys/meta.json.txt:21)
 
-Sacramento, in Sacramento and the Central Valley, California, West Coast, United States, North America: Barrelo of Monkeys not specified, but likely near Sacramento, as 'barrelo' is a nearby lake.  (nasa-archive/site/data/geo.json.txt:2485)
+Sacramento (not sure), in Sacramento and the Central Valley, California, West Coast, United States, North America: Barrelo of Monkeys not specified, but likely near Sacramento, as 'barrelo' is a nearby lake.  (nasa-archive/site/data/geo.json.txt:2485)

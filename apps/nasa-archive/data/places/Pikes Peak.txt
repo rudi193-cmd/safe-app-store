@@ -2,8 +2,8 @@ Pikes Peak, in Colorado, Rocky Mountains, United States, North America: 2nd Annu
 
 Pikes Peak, in Colorado, Rocky Mountains, United States, North America: Pikes Peak Run  (nasa-archive/archive/data/rallies/2006-08-pikespeak/meta.json.txt:3)
 
-Pikes Peak, in Colorado, Rocky Mountains, United States, North America: Held at the Pikes Peak summit  (nasa-archive/archive/data/rallies/2005-09-pikespeak/meta.json.txt:22)
-
 Pikes Peak, in Colorado, Rocky Mountains, United States, North America: 2nd Annual PSC Pikes Peak Summit Ride 2005 was a Pacific Scooter Club rally, by its name.  (nasa-archive/club-links/2005-09 its name 3e5c47be48.txt:1)
+
+Pikes Peak, in Colorado, Rocky Mountains, United States, North America: Held at the Pikes Peak summit  (nasa-archive/archive/data/rallies/2005-09-pikespeak/meta.json.txt:22)
 
 Pikes Peak, in Colorado, Rocky Mountains, United States, North America: Riders gathered for the 2nd Annual PSC Pikes Peak Summit Ride. 25 photos.  (nasa-archive/site/data/rallies.json.txt:1961)

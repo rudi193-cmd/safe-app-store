@@ -1,9 +1,9 @@
-Elm City, in Connecticut, New England, United States, North America by the list, Maryland, United States by the record: Elm City Presents: You Asked For It  (nasa-archive/archive/data/rallies/2006-10-elmcity/meta.json.txt:9)
+Elm City, in Connecticut, New England, United States, North America by the list, Maryland by the record: Elm City Presents: You Asked For It  (nasa-archive/archive/data/rallies/2006-10-elmcity/meta.json.txt:9)
 
-Elm City, in Connecticut, New England, United States, North America by the list, New Jersey, United States by the record: Your Scooter Sucks III  (nasa-archive/archive/data/rallies/2008-09-elmcity/meta.json.txt:9)
-
-Elm City, in Connecticut, New England, United States, North America: Elm City  (nasa-archive/site/data/geo.json.txt:2551)
+Elm City, in Connecticut, New England, United States, North America by the list, New Jersey by the record: Your Scooter Sucks III  (nasa-archive/archive/data/rallies/2008-09-elmcity/meta.json.txt:9)
 
 Elm City, in Connecticut, New England, United States, North America: Info on Elm City Presents: You Asked For It wasn't widely documented; however, it was a scooter rally. 549 photos.  (nasa-archive/site/data/rallies.json.txt:2987)
 
-Elm City, in Connecticut, New England, United States, North America: Your Scooter Sucks III scooter rally images at Elm City, New Jersey, USA. 641 photos.  (nasa-archive/site/data/rallies.json.txt:5232)
+Elm City, in Connecticut, New England, United States, North America: Elm City  (nasa-archive/site/data/geo.json.txt:2551)
+
+Elm City, in Connecticut, New England, United States, North America by the list, New Jersey by the record: Your Scooter Sucks III scooter rally images at Elm City, New Jersey, USA. 641 photos.  (nasa-archive/site/data/rallies.json.txt:5232)

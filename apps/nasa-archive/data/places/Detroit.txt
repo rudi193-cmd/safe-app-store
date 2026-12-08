@@ -1,6 +1,6 @@
-Detroit, in Michigan, Midwest, United States, North America: Motor City Shakedown 7; Rally in New Detroit  (nasa-archive/archive/data/rallies/2011-08-shakedown/meta.json.txt:3)
-
 Detroit, in Michigan, Midwest, United States, North America: Motor City Shakedown, by “description: A scooter rally held in Motor City, likely a reference to Detroit, Michigan, with scooters and scooter enthusiasts gathering in the area.”  (nasa-archive/archive/data/rallies/2005-08-motorcityshakedown/meta.json.txt:9)
+
+Detroit, in Michigan, Midwest, United States, North America: Motor City Shakedown 7; Rally in New Detroit  (nasa-archive/archive/data/rallies/2011-08-shakedown/meta.json.txt:3)
 
 Detroit, in Michigan, Midwest, United States, North America: Detroit  (nasa-archive/site/data/geo.json.txt:1384)
 

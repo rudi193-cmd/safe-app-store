@@ -1,3 +1,5 @@
 Manila, in Philippines, Asia: Manila - La Union - Vigan ride - 2003, by “description: Photos and write-up from the Manila - La Union - Vigan ride in February 2003”  (nasa-archive/archive/data/rallies/2003-02-manilavigan/meta.json.txt:9)
 
 Manila, in Philippines, Asia: Attendees toured Manila, La Union, and Vigan  (nasa-archive/archive/data/rallies/2003-02-manilavigan/meta.json.txt:19)
+
+Manila, in Philippines, Asia: Manila  (nasa-archive/site/data/geo.json.txt:601)

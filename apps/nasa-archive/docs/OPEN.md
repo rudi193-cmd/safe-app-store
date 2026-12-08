@@ -301,6 +301,14 @@ contradictions), a question a week (memoir), a narrator's grant
     Pre-Season 2005 (England or Ontario), Centralia Rally 2, Niagara
     (geo.json's line). `place-names --regions data/regions.txt` lists
     them all: "lines the record puts elsewhere", and "or".
+  - **Names seen as places that no list holds** (`place-names --regions
+    data/regions.txt --draft`): Bella, Dam and Grange (a model's `city:`
+    guessed from a rally's name), Boffi Scooters (a shop), Brunswick, East
+    London, Fist City and National; and Metropolitan Park, in Chile. Each
+    is a member's to place, or to say is no place.
+  - **Not sure, by the record's own word**: Sacramento ("likely near
+    Sacramento", for Barrel of Monkeys) and Bend ("near Bend or possibly
+    around Lake Tahoe", for Tallanasty), a model's hedges kept as hedges.
   - **705 of 1,158 rallies have no place at all**, the biggest High
     Rollers Weekend 2009 (6,337 photos), Gotham 2004 and 2005, WKRP 2005,
     Amerivespa 2005, Mile High Mayhem 2002 and Down & Dirty 2003 and 2004.

@@ -1,7 +1,7 @@
-Galewood, in Illinois, Midwest, United States, North America: Galewood 2002  (nasa-archive/archive/data/rallies/galewood2002/meta.json.txt:3)
-
-Galewood, in Illinois, Midwest, United States, North America: Galewood - 2003  (nasa-archive/archive/data/index.json.txt:1361)
+Galewood, in Illinois, Midwest, United States, North America: Galewood - 2003, by “description: Scooter rally in Galewood”  (nasa-archive/archive/data/rallies/2003-05-galewood/meta.json.txt:9)
 
 Galewood, in Illinois, Midwest, United States, North America: Galewood - 2004  (nasa-archive/archive/data/rallies/2004-05-galewood/meta.json.txt:3)
 
 Galewood, in Illinois, Midwest, United States, North America: Galewood  (nasa-archive/archive/data/rallies/2006-05-galewood/meta.json.txt:3)
+
+Galewood, in Illinois, Midwest, United States, North America: Galewood 2002  (nasa-archive/archive/data/rallies/galewood2002/meta.json.txt:3)

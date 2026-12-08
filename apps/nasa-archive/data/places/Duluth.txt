@@ -1,5 +1,7 @@
 Duluth, in Minnesota, Midwest, United States, North America: Duluth Blister Run  (nasa-archive/archive/data/rallies/2005-09-duluthblisterrun/meta.json.txt:9)
 
+Duluth, in Minnesota, Midwest, United States, North America: Duluth  (nasa-archive/site/data/geo.json.txt:1438)
+
 Duluth, in Minnesota, Midwest, United States, North America: Duluth Blister Run information not provided 69 photos.  (nasa-archive/site/data/rallies.json.txt:2159)
 
 Duluth, in Minnesota, Midwest, United States, North America: The Duluth Blister Run was a scooter event held in 2007. 131 photos.  (nasa-archive/site/data/rallies.json.txt:3815)

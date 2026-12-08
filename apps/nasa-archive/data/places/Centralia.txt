@@ -1,1 +1,3 @@
 Centralia, in Washington, Pacific Northwest, United States, North America: Centralia Rally 2  (nasa-archive/archive/data/rallies/2006-08-centralia/meta.json.txt:3)
+
+Centralia, in Washington or Illinois: Centralia  (nasa-archive/site/data/geo.json.txt:1849)

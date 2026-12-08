@@ -1,18 +1,22 @@
-Tucson, in Arizona, Southwest, United States, North America: Tucson to Nogales Fall Classic - 2002  (nasa-archive/archive/data/rallies/tucsonnogales2002/meta.json.txt:3)
-
 Tucson, in Arizona, Southwest, United States, North America: Tucson-Nogales Fall Classic - 2003, by “description: A scooter rally held in the fall, covering a distance between Tucson and Nogales.”  (nasa-archive/archive/data/rallies/2003-11-fallclassic/meta.json.txt:9)
 
 Tucson, in Arizona, Southwest, United States, North America: Tucson/Nogales Fall Classic - 2004, by “city: Tucson”  (nasa-archive/archive/data/rallies/2004-11-fallclassic/meta.json.txt:10)
 
-Tucson, in Arizona, Southwest, United States, North America: Tucson-Nogales Fall Classic  (nasa-archive/archive/data/rallies/2005-11-fallclassic/meta.json.txt:9)
+Tucson, in Arizona, Southwest, United States, North America: Tucson-Nogales Fall Classic  (nasa-archive/archive/data/rallies/2008-11-fallclassic/meta.json.txt:3)
 
-Tucson, in Arizona, Southwest, United States, North America: Tucson's May Day Rally  (nasa-archive/archive/data/index.json.txt:11118)
+Tucson, in Arizona, Southwest, United States, North America: Tucson's May Day Rally  (nasa-archive/archive/data/rallies/2010-05-maydaytucson/meta.json.txt:3)
 
 Tucson, in Arizona, Southwest, United States, North America: Tucson/Nogales rallies, by “city: Tucson and Nogales”  (nasa-archive/archive/data/rallies/tucson-nogales-rallies/meta.json.txt:5)
 
-Tucson, in Arizona, Southwest, United States, North America: Tucson and Nogales  (nasa-archive/site/data/geo.json.txt:568)
+Tucson, in Arizona, Southwest, United States, North America: Tucson to Nogales Fall Classic - 2002  (nasa-archive/archive/data/rallies/tucsonnogales2002/meta.json.txt:3)
 
-Tucson, in Arizona, Southwest, United States, North America: Tucson  (nasa-archive/site/data/geo.json.txt:1245)
+Tucson, in Arizona, Southwest, United States, North America: Tucson Scoot Mob  (nasa-archive/site/data/calendar.json.txt:9476)
+
+Tucson, in Arizona, Southwest, United States, North America: ["Tucson Scoot Mob"]  (nasa-archive/site/data/clubs.json.txt:643)
+
+Tucson, in Arizona, Southwest, United States, North America: Tucson  (nasa-archive/site/data/clubs.json.txt:648)
+
+Tucson, in Arizona, Southwest, United States, North America: Tucson and Nogales  (nasa-archive/site/data/geo.json.txt:568)
 
 Tucson, in Arizona, Southwest, United States, North America: A scooter rally held in the fall, covering a distance between Tucson and Nogales. 502 photos.  (nasa-archive/site/data/rallies.json.txt:1169)
 

@@ -1,12 +1,12 @@
-Philippines, in Asia: Philippines Vespa Attack 3  (nasa-archive/archive/data/index.json.txt:8126)
-
-Philippines, in Asia: Vespa Attack Philippines  (nasa-archive/archive/data/index.json.txt:10799)
-
 Philippines, in Asia: Manila - La Union - Vigan ride - 2003, by “country: Philippines”  (nasa-archive/archive/data/rallies/2003-02-manilavigan/meta.json.txt:11)
 
 Philippines, in Asia: Vespa Attack Phillippines, by “description: A Vespa scooter rally held in the Philippines in December 2005.”  (nasa-archive/archive/data/rallies/2005-12-vespaattackphilippines/meta.json.txt:9)
 
+Philippines, in Asia: Philippines Vespa Attack 3  (nasa-archive/archive/data/rallies/2007-11-vespaattack/meta.json.txt:9)
+
 Philippines, in Asia: Rainy Day Espesyal, by “country: Philippines”  (nasa-archive/archive/data/rallies/2008-06-rainydayespesyal/meta.json.txt:11)
+
+Philippines, in Asia: Vespa Attack Philippines  (nasa-archive/archive/data/rallies/2009-11-vespaattack/meta.json.txt:3)
 
 Philippines, in Asia: A Vespa scooter rally held in the Philippines in December 2005. 12 photos.  (nasa-archive/site/data/rallies.json.txt:2711)
 

@@ -1,4 +1,4 @@
-France, in Europe: Hellraiser SC France Rally  (nasa-archive/archive/data/index.json.txt:4243)
+France, in Europe: Hellraiser SC France Rally  (nasa-archive/archive/data/rallies/2005-07-hellraiserfrance/meta.json.txt:3)
 
 France, in Europe: 9th Paris Scooter Show, by “country: France”  (nasa-archive/archive/data/rallies/2005-11-parisscootershow/meta.json.txt:10)
 

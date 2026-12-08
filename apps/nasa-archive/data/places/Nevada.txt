@@ -10,8 +10,6 @@ Nevada, in Southwest, United States, North America: Las Vegas High Rollers Weeke
 
 Nevada, in Southwest, United States, North America: Skutoberfest, by “state_province: Nevada”  (nasa-archive/archive/data/rallies/2005-09-skutoberfest/meta.json.txt:10)
 
-Nevada, in Southwest, United States, North America: Held in Las Vegas, Nevada  (nasa-archive/archive/data/rallies/2005-09-skutoberfest/meta.json.txt:19)
-
 Nevada, in Southwest, United States, North America: Las Vegas High Rollers Weekend, by “state_province: Nevada”  (nasa-archive/archive/data/rallies/2006-02-vegas/meta.json.txt:10)
 
 Nevada, in Southwest, United States, North America: Lake Tahoe Rally, by “state_province: California/Nevada”  (nasa-archive/archive/data/rallies/2007-07-tahoe/meta.json.txt:10)
@@ -23,5 +21,7 @@ Nevada, in Southwest, United States, North America: Las Vegas - High Rollers Wee
 Nevada, in Southwest, United States, North America: Las Vegas High Rollers Weekend - 2001, by “state_province: Nevada”  (nasa-archive/archive/data/rallies/vegas2001/meta.json.txt:12)
 
 Nevada, in Southwest, United States, North America: Vegas 2002, by “state_province: Nevada”  (nasa-archive/archive/data/rallies/vegas2002/meta.json.txt:9)
+
+Nevada, in Southwest, United States, North America: Held in Las Vegas, Nevada  (nasa-archive/archive/data/rallies/2005-09-skutoberfest/meta.json.txt:19)
 
 Nevada, in Southwest, United States, North America: Nevada  (nasa-archive/site/data/clubs.json.txt:24)
