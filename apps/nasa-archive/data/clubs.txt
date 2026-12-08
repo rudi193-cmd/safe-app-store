@@ -5,6 +5,7 @@
 #   Scoot.net: a website: it kept the galleries, it put on no rally
 #   Piaggio North America: a maker, not a club
 #   Run From The Sun: a rally's name; which club ran it is for a member to say
+#   No Border Limits: a rally, San Diego down into Baja (SweetPea, 2026-12-08)
 
 American Free Style Club = AFSC
 American Scooter Association
@@ -28,7 +29,6 @@ Lambretta Club of America = LCA
 LGCB and VFM
 Los Gatos Locos
 Negative Image Scooter Club
-No Border Limits
 North American Lambretta Club
 Northern Scooter Club of Greater Philadelphia
 Pacific Scooter Club = PSC

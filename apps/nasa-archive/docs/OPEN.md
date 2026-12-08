@@ -248,7 +248,7 @@ contradictions), a question a week (memoir), a narrator's grant
   there is no clubs roster. Since 2026-12-08 `data/club-links/` holds which
   club put on which rally, one file a link, made by Willow's `hosted-by` and
   mirrored in at start: 15 said by a member (SweetPea: the Pharaohs'
-  anniversaries, Camp Scoot's Atomic SC and Pharaohs years), and 97 seeded
+  anniversaries, Camp Scoot's Atomic SC and Pharaohs years), and 90 seeded
   from the rallies' own names by `hosted-by seed` with `data/clubs.txt`,
   each marked "by its name", never as anyone's word. Ask finds "Atomic SC
   rallies" there; `hosted-by list` gives each club's rallies, and `hosted-by
@@ -256,7 +256,8 @@ contradictions), a question a week (memoir), a narrator's grant
   given a club yet: what members are asked to say. `data/clubs.txt` was
   made from `clubs.json` and the SC names in the titles; three of
   clubs.json's are left out, each with its reason, and some on it may be a
-  rally's name, not a club's (Bella Classic, No Border Limits): a member's
+  rally's name, not a club's (Bella Classic; No Border Limits was one, and
+  is out): a member's
   word beside a seed is listed both ways when they differ. The scraped
   `hosting_club` and `related_clubs` fields, and descriptions saying a
   rally was "hosted by Scoot.net", are a model's guesses

@@ -1,6 +1,0 @@
-No Border Limits 7 2011 was a No Border Limits rally, by its name.
-group: No Border Limits
-event: No Border Limits 7
-when: 2011-09
-on record: nasa-archive/archive/data/rallies/2011-09-noborderlimits/meta.json.txt:1
-from: its name

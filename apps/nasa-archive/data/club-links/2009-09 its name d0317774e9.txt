@@ -1,6 +1,0 @@
-No Border Limits 2009 was a No Border Limits rally, by its name.
-group: No Border Limits
-event: No Border Limits
-when: 2009-09
-on record: nasa-archive/archive/data/rallies/2009-09-noborderlimits/meta.json.txt:1
-from: its name
