@@ -1,0 +1,7 @@
+Pharaohs 35th Anniversary 2028 was a Pharaohs rally, said by SweetPea on 2026-12-08.
+group: Pharaohs
+event: Pharaohs 35th Anniversary
+when: 2028
+on record: nasa-archive/archive/data/rallies/pharaohs-35th-anniversary/meta.json.txt:1
+said_by: SweetPea
+said_on: 2026-12-08

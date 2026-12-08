@@ -1,0 +1,7 @@
+Pharaohs 25th Anniversary 2018 was a Pharaohs rally, said by SweetPea on 2026-12-08.
+group: Pharaohs
+event: Pharaohs 25th Anniversary
+when: 2018
+on record: nasa-archive/archive/data/rallies/pharaohs-25th-anniversary/meta.json.txt:1
+said_by: SweetPea
+said_on: 2026-12-08

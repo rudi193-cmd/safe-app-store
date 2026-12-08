@@ -1,0 +1,8 @@
+Pharaohs 10 year Anniversary Rally 2003 was a Pharaohs rally, said by SweetPea on 2026-12-08.
+group: Pharaohs
+event: Pharaohs 10 year Anniversary Rally
+when: 2003-12
+on record: nasa-archive/archive/data/rallies/2003-12-pharaohs10year/meta.json.txt:1
+on record: nasa-archive/archive/data/rallies/pharaohs-10-year-anniversary/meta.json.txt:1
+said_by: SweetPea
+said_on: 2026-12-08

@@ -1,0 +1,7 @@
+Camp Scoot 2012 was a Pharaohs rally, said by SweetPea on 2026-12-08.
+group: Pharaohs
+event: Camp Scoot
+when: 2012-08
+on record: nasa-archive/archive/data/rallies/2012-08-campscoot/meta.json.txt:1
+said_by: SweetPea
+said_on: 2026-12-08

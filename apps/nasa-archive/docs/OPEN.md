@@ -245,15 +245,18 @@ contradictions), a question a week (memoir), a narrator's grant
   patch is scanned yet (above).
 - **The clubs page** (`web/clubs.html`, `clubs.json`): the clubs are
   passages, and the people add-on drops a club credited beside a person;
-  there is no clubs roster. Since 2026-12-08 `data/club-rallies.json` links
-  a rally to the club that put it on, one link a record, each with the
-  member who said it and the day: ask finds "Pharaohs rallies" or "Atomic
-  SC rallies" there. A link no member has said is not in it; the scraped
-  `hosting_club` and `related_clubs` fields are a model's guesses
-  (`source_confidence: low`) and stay where they are. Still lacking: the
-  clubs page doesn't read the links, and the kernel's rank takes "put" for
-  "Putt" ("which club put on Camp Scoot 2007" finds King Tut Putt first;
-  "which club ran" finds the link).
+  there is no clubs roster. Since 2026-12-08 `data/club-links/` holds which
+  club put on which rally, one file a link, each with the member who said it
+  and the day, written by Willow's `hosted-by link` and mirrored in at start:
+  ask finds "Pharaohs rallies" or "Atomic SC rallies" there, and `hosted-by
+  list` gives each club's rallies. A link no member has said is not in it;
+  the scraped `hosting_club` and `related_clubs` fields are a model's
+  guesses (`source_confidence: low`) and stay where they are. Still
+  lacking: hosted-by isn't in the base until Willow has it and osier is
+  repinned, so a member links their own club by Willow's command line, not
+  yet `runtime.py run`; the clubs page doesn't read the links; and the
+  kernel's rank takes "put" for "Putt" ("which club put on Camp Scoot
+  2007" finds King Tut Putt first; "which club ran" finds the link).
 - **A drawn map** (`map.astro`, Leaflet): place-names says where each
   place is; nothing draws it. Leaflet's tiles come from the network.
 - **The archive's own search page** (`archives/index.astro`, which asked a

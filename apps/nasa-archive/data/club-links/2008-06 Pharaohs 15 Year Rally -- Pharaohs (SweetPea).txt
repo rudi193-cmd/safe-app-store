@@ -1,0 +1,8 @@
+Pharaohs 15 Year Rally 2008 was a Pharaohs rally, said by SweetPea on 2026-12-08.
+group: Pharaohs
+event: Pharaohs 15 Year Rally
+when: 2008-06
+on record: nasa-archive/archive/data/rallies/2008-06-pharaohs15/meta.json.txt:1
+on record: nasa-archive/archive/data/rallies/pharaohs-15-year/meta.json.txt:1
+said_by: SweetPea
+said_on: 2026-12-08

@@ -122,6 +122,15 @@
      "--to",
      "{to}/site/web",
      "--data"
+    ],
+    [
+     "gather",
+     "--from",
+     "{archive}/data/club-links",
+     "--to",
+     "{to}",
+     "--keep",
+     ".txt"
     ]
    ]
   },
