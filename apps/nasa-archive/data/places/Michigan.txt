@@ -1,0 +1,9 @@
+Michigan, in Midwest, United States, North America: Monkey Run - 2004, by “state_province: Michigan”  (nasa-archive/archive/data/rallies/2004-08-monkeyrun/meta.json.txt:9)
+
+Michigan, in Midwest, United States, North America: Motor City Shakedown, by “description: A scooter rally held in Motor City, likely a reference to Detroit, Michigan, with scooters and scooter enthusiasts gathering in the area.”  (nasa-archive/archive/data/rallies/2005-08-motorcityshakedown/meta.json.txt:9)
+
+Michigan, in Midwest, United States, North America: Motor City Shakedown 7; Rally in New Detroit, by “state_province: Michigan”  (nasa-archive/archive/data/rallies/2011-08-shakedown/meta.json.txt:11)
+
+Michigan, in Midwest, United States, North America: Michigan  (nasa-archive/site/data/geo.json.txt:1181)
+
+Michigan, in Midwest, United States, North America: A scooter rally held in Motor City, likely a reference to Detroit, Michigan, with scooters and scooter enthusiasts gathering in the area. 777 photos.  (nasa-archive/site/data/rallies.json.txt:2363)

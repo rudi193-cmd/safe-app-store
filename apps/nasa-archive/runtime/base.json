@@ -131,6 +131,15 @@
      "{to}",
      "--keep",
      ".txt"
+    ],
+    [
+     "gather",
+     "--from",
+     "{archive}/data/places",
+     "--to",
+     "{to}",
+     "--keep",
+     ".txt"
     ]
    ]
   },

@@ -1,0 +1,5 @@
+Prairie City, in Illinois, Midwest, United States, North America: ASRA races at Prarie City - 2004, by “description: The ASRA (American Scooter Racing Association) held a racing event at Prairie City in 2004.”  (nasa-archive/archive/data/rallies/2004-10-asraprarie/meta.json.txt:9)
+
+Prairie City, in Illinois, Midwest, United States, North America: Prairie City  (nasa-archive/site/data/clubs.json.txt:21)
+
+Prairie City, in Illinois, Midwest, United States, North America: The ASRA (American Scooter Racing Association) held a racing event at Prairie City in 2004. 80 photos.  (nasa-archive/site/data/rallies.json.txt:1259)

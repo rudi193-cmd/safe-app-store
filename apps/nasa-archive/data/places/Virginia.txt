@@ -1,0 +1,29 @@
+Virginia, in Southeast, United States, North America: VoW White's Ferry Ride - 2003, by “hosting_club: VoW (Virginia Vintage Scooter Club)”  (nasa-archive/archive/data/rallies/2003-07-vowwhitesferry/meta.json.txt:10)
+
+Virginia, in Southeast, United States, North America: Dogwood Delirium - 2004, by “city: Virginia Beach”  (nasa-archive/archive/data/rallies/2004-04-dogwood/meta.json.txt:10)
+
+Virginia, in Southeast, United States, North America: Summit Point - 2004, by “state_province: West Virginia”  (nasa-archive/archive/data/rallies/2004-09-summitpoint/meta.json.txt:11)
+
+Virginia, in Southeast, United States, North America: Summit Point 14:  Death Spares Not the Tiger, by “state_province: West Virginia”  (nasa-archive/archive/data/rallies/2005-09-summitpoint/meta.json.txt:12)
+
+Virginia, in Southeast, United States, North America: Not Summit Point 17, by “state_province: West Virginia”  (nasa-archive/archive/data/rallies/2008-10-notsummitpoint/meta.json.txt:11)
+
+Virginia, in Southeast, United States, North America: VCoS Holiday Lights Ride, by “description: A Holiday Lights Ride organized by the VCoS (Virginia Coalition of Scooters) scooter club.”  (nasa-archive/archive/data/rallies/2008-12-vcosholidaylights/meta.json.txt:8)
+
+Virginia, in Southeast, United States, North America: Summit Point 2000, by “state_province: West Virginia”  (nasa-archive/archive/data/rallies/summitpoint2000/meta.json.txt:12)
+
+Virginia, in Southeast, United States, North America: Summit Point 2001, by “state_province: West Virginia”  (nasa-archive/archive/data/rallies/summitpoint2001/meta.json.txt:12)
+
+Virginia, in Southeast, United States, North America: VCoS Holiday Lights Ride 2008 was a Virginia Coalition of Scooters rally, by its name.  (nasa-archive/club-links/2008-12 its name 8f9c1ef211.txt:1)
+
+Virginia, in Southeast, United States, North America: VoW (Virginia Vintage Scooter Club)  (nasa-archive/site/data/calendar.json.txt:1817)
+
+Virginia, in Southeast, United States, North America: Virginia Coalition of Scooters (VCoS)  (nasa-archive/site/data/calendar.json.txt:7748)
+
+Virginia, in Southeast, United States, North America: ["Virginia Coalition of Scooters (VCoS)"]  (nasa-archive/site/data/clubs.json.txt:706)
+
+Virginia, in Southeast, United States, North America: West Virginia  (nasa-archive/site/data/geo.json.txt:135)
+
+Virginia, in Southeast, United States, North America: Virginia Beach  (nasa-archive/site/data/geo.json.txt:968)
+
+Virginia, in Southeast, United States, North America: A Holiday Lights Ride organized by the VCoS (Virginia Coalition of Scooters) scooter club. 0 photos.  (nasa-archive/site/data/rallies.json.txt:5166)

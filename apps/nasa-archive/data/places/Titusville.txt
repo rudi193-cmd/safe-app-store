@@ -1,0 +1,7 @@
+Titusville, in Florida, Southeast, United States, North America: Canaveral Scooter Caper II, by “city: Titusville”  (nasa-archive/archive/data/rallies/2006-06-canaveralcaper/meta.json.txt:10)
+
+Titusville, in Florida, Southeast, United States, North America: Canaveral Scooter Caper IV, by “city: Titusville or nearby area, as the URL suggests the Kennedy Space Center or nearby areas”  (nasa-archive/archive/data/rallies/2008-06-canaveralcaper/meta.json.txt:10)
+
+Titusville, in Florida, Southeast, United States, North America: Titusville  (nasa-archive/site/data/geo.json.txt:1684)
+
+Titusville, in Florida, Southeast, United States, North America: Titusville or nearby area, as the URL suggests the Kennedy Space Center or nearby areas  (nasa-archive/site/data/geo.json.txt:2398)

@@ -1,0 +1,23 @@
+Cleveland, in Ohio, Midwest, United States, North America: Pride of Cleveland Scooter night at Capsule 2002  (nasa-archive/archive/data/index.json.txt:822)
+
+Cleveland, in Ohio, Midwest, United States, North America: Pride of Cleveland Scooter Shops 5th Birthday party and rally  (nasa-archive/archive/data/index.json.txt:5651)
+
+Cleveland, in Ohio, Midwest, United States, North America: Vespa 60th Aniversay Rally, Cleveland  (nasa-archive/archive/data/index.json.txt:5871)
+
+Cleveland, in Ohio, Midwest, United States, North America: Cleveland College-Fall Colors Ride  (nasa-archive/archive/data/index.json.txt:6421)
+
+Cleveland, in Ohio, Midwest, United States, North America: Mods Vs Rockers Cleveland  (nasa-archive/archive/data/index.json.txt:11393)
+
+Cleveland, in Ohio, Midwest, United States, North America: Clevland Vintage Scooter & Motorcycle Show - 2003, by “city: Cleveland”  (nasa-archive/archive/data/rallies/2003-06-clevland/meta.json.txt:9)
+
+Cleveland, in Ohio, Midwest, United States, North America: Rally featured scooter enthusiasts taking in the fall colors around Cleveland.  (nasa-archive/archive/data/rallies/2006-10-clevelandfallcolors/meta.json.txt:20)
+
+Cleveland, in Ohio, Midwest, United States, North America: Pride of Cleveland Scooter night at Capsule 2002 was a Pride of Cleveland rally, by its name.  (nasa-archive/club-links/2002 its name c5e9f47d80.txt:1)
+
+Cleveland, in Ohio, Midwest, United States, North America: Pride of Cleveland Scooter Shops 5th Birthday party and rally 2006 was a Pride of Cleveland rally, by its name.  (nasa-archive/club-links/2006-06 its name a99990c5c9.txt:1)
+
+Cleveland, in Ohio, Midwest, United States, North America: Cleveland  (nasa-archive/site/data/geo.json.txt:726)
+
+Cleveland, in Ohio, Midwest, United States, North America: The Cleveland College Fall Colors Ride was a scooter rally that took place during the fall season, presumably to take in the changing foliage around Cleveland. 82 photos.  (nasa-archive/site/data/rallies.json.txt:2915)
+
+Cleveland, in Ohio, Midwest, United States, North America: The Vespa 60th Anniversary Rally in Cleveland was a celebration of Vespa's 60-year history. 53 photos.  (nasa-archive/site/data/rallies.json.txt:3587)

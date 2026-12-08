@@ -1,0 +1,27 @@
+North America: ESRA Season opener, by “description: The ESRA season opener is a motor scooter rally that marks the beginning of the scooter season in North America.”  (nasa-archive/archive/data/rallies/2005-04-esracrp/meta.json.txt:9)
+
+North America: Scoot 66, by “description: A scooter rally organized to celebrate the freedom of the open road, similar to the iconic motorcycle ride from the classic 1969 movie 'Easy Rider'. The event likely brought together scooter enthusiasts from across North America, showcasing”  (nasa-archive/archive/data/rallies/2008-08-scoot66/meta.json.txt:9)
+
+North America: Bacchus Raucous  (nasa-archive/archive/data/rallies/2008-09-bacchusraucous/meta.json.txt:9)
+
+North America: Third Coast Rally  (nasa-archive/archive/data/rallies/2008-10-thirdcoast/meta.json.txt:9)
+
+North America: ["Piaggio North America"]  (nasa-archive/site/data/clubs.json.txt:422)
+
+North America: The ESRA season opener is a motor scooter rally that marks the beginning of the scooter season in North America. 234 photos.  (nasa-archive/site/data/rallies.json.txt:2195)
+
+North America: The Bacchus Raucous was a scooter rally with attendees from across North America. 449 photos.  (nasa-archive/site/data/rallies.json.txt:4451)
+
+North America: A scooter rally organized to celebrate the freedom of the open road, similar to the iconic motorcycle ride from the classic 1969 movie 'Easy Rider'. The event likely brought together scooter enthusiasts from across North America, showcasing  (nasa-archive/site/data/rallies.json.txt:4967)
+
+North America: Third Coast Rally was a scooter rally that took place on the Gulf Coast of North America in 2008. 93 photos.  (nasa-archive/site/data/rallies.json.txt:5142)
+
+North America: Amerivespa is a Vespa-specific rally in North America 1278 photos.  (nasa-archive/site/data/rallies.json.txt:5250)
+
+North America: archive · est. 1997 · north america  (nasa-archive/site/web/calendar.html.txt:5)
+
+North America: North America  (nasa-archive/site/web/calendar.html.txt:8)
+
+North America: est. 1997 · north america  (nasa-archive/site/web/index.html.txt:5)
+
+North America: North America Scootering Archive  (nasa-archive/site/web/index.html.txt:13)

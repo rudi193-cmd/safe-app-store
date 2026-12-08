@@ -1,0 +1,25 @@
+Tucson, in Arizona, Southwest, United States, North America: Tucson to Nogales Fall Classic - 2002  (nasa-archive/archive/data/index.json.txt:1053)
+
+Tucson, in Arizona, Southwest, United States, North America: Tucson-Nogales Fall Classic - 2003  (nasa-archive/archive/data/index.json.txt:2230)
+
+Tucson, in Arizona, Southwest, United States, North America: Tucson/Nogales Fall Classic - 2004  (nasa-archive/archive/data/index.json.txt:3594)
+
+Tucson, in Arizona, Southwest, United States, North America: Tucson-Nogales Fall Classic  (nasa-archive/archive/data/index.json.txt:4958)
+
+Tucson, in Arizona, Southwest, United States, North America: Tucson's May Day Rally  (nasa-archive/archive/data/index.json.txt:11118)
+
+Tucson, in Arizona, Southwest, United States, North America: Tucson/Nogales rallies, by “city: Tucson and Nogales”  (nasa-archive/archive/data/rallies/tucson-nogales-rallies/meta.json.txt:5)
+
+Tucson, in Arizona, Southwest, United States, North America: Tucson and Nogales  (nasa-archive/site/data/geo.json.txt:568)
+
+Tucson, in Arizona, Southwest, United States, North America: Tucson  (nasa-archive/site/data/geo.json.txt:1245)
+
+Tucson, in Arizona, Southwest, United States, North America: A scooter rally held in the fall, covering a distance between Tucson and Nogales. 502 photos.  (nasa-archive/site/data/rallies.json.txt:1169)
+
+Tucson, in Arizona, Southwest, United States, North America: The Tucson/Nogales Fall Classic was a scooter rally held in the fall. 280 photos.  (nasa-archive/site/data/rallies.json.txt:1931)
+
+Tucson, in Arizona, Southwest, United States, North America: Photos from the Tucson-Nogales Fall Classic scooter rally, held in November 2005 244 photos.  (nasa-archive/site/data/rallies.json.txt:2705)
+
+Tucson, in Arizona, Southwest, United States, North America: Photography and event information from the 2009 Tucson-Nogales Fall Classic scooter rally held in November. 325 photos.  (nasa-archive/site/data/rallies.json.txt:5850)
+
+Tucson, in Arizona, Southwest, United States, North America: The Tucson's May Day Rally is a scooter rally in the US. 145 photos.  (nasa-archive/site/data/rallies.json.txt:6318)

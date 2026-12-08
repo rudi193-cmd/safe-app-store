@@ -1,0 +1,41 @@
+Canada, in North America: Niagara Falls - 2003, by “country: Canada”  (nasa-archive/archive/data/rallies/2003-05-niagara/meta.json.txt:11)
+
+Canada, in North America: Screaming Mimi's Toronto Rally - 2003, by “country: Canada”  (nasa-archive/archive/data/rallies/2003-06-screamingmimis/meta.json.txt:13)
+
+Canada, in North America: Gambier mini-rally - 2003, by “country: Canada”  (nasa-archive/archive/data/rallies/2003-07-gambier/meta.json.txt:10)
+
+Canada, in North America: Vancouver Rally - 2003, by “country: Canada”  (nasa-archive/archive/data/rallies/2003-08-vancouver/meta.json.txt:12)
+
+Canada, in North America: Niagara - 2004, by “country: Canada”  (nasa-archive/archive/data/rallies/2004-05-niagara/meta.json.txt:10)
+
+Canada, in North America: St. Alberts Curd Fest - 2004, by “country: Canada”  (nasa-archive/archive/data/rallies/2004-08-curdfest/meta.json.txt:10)
+
+Canada, in North America: Keep It Clean - Vancouver Rally - 2004, by “country: Canada”  (nasa-archive/archive/data/rallies/2004-09-keepitclean/meta.json.txt:14)
+
+Canada, in North America: Whitby Pre-Season Rally - 2005, by “country: Canada”  (nasa-archive/archive/data/rallies/2005-03-whitby/meta.json.txt:13)
+
+Canada, in North America: Saltslpring Scooter Rally, by “country: Canada”  (nasa-archive/archive/data/rallies/2005-06-saltspring/meta.json.txt:11)
+
+Canada, in North America: Niagara, by “country: Canada”  (nasa-archive/archive/data/rallies/2006-05-niagara/meta.json.txt:11)
+
+Canada, in North America: Saltspring Rally, by “country: Canada”  (nasa-archive/archive/data/rallies/2006-06-saltspring/meta.json.txt:12)
+
+Canada, in North America: Port Burwell Races, by “country: Canada”  (nasa-archive/archive/data/rallies/2006-07-burwellraces/meta.json.txt:12)
+
+Canada, in North America: Montreal Rally Royale, by “country: Canada”  (nasa-archive/archive/data/rallies/2006-07-montrealroyale/meta.json.txt:12)
+
+Canada, in North America: Ottawa Fall Colours Ride, by “country: Canada”  (nasa-archive/archive/data/rallies/2006-09-ottawacolours/meta.json.txt:10)
+
+Canada, in North America: Saltspring, by “country: Canada”  (nasa-archive/archive/data/rallies/2007-06-saltspring/meta.json.txt:12)
+
+Canada, in North America: Port Burwell Race n Run, by “country: Canada”  (nasa-archive/archive/data/rallies/2007-07-burwell/meta.json.txt:12)
+
+Canada, in North America: Toronto's Mods, Rockers and Rebels Classic, by “country: Canada”  (nasa-archive/archive/data/rallies/2007-07-modsrockerstoronto/meta.json.txt:12)
+
+Canada, in North America: Saltspring Scooter Rally, by “country: Canada”  (nasa-archive/archive/data/rallies/2008-06-saltspring/meta.json.txt:11)
+
+Canada, in North America: Dogs Bollocks Port Burwell Rally, by “country: Canada”  (nasa-archive/archive/data/rallies/2011-07-portburwell/meta.json.txt:11)
+
+Canada, in North America: Gambier mini-rally 2002, by “country: Canada”  (nasa-archive/archive/data/rallies/gambier2002/meta.json.txt:11)
+
+Canada, in North America: Guelph Antirally 2001, by “country: Canada”  (nasa-archive/archive/data/rallies/guelphantirally2001/meta.json.txt:15)

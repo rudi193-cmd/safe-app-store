@@ -1,0 +1,5 @@
+Bend, in Oregon, Pacific Northwest, United States, North America: Oregon Scooter Raid - 2003, by “city: Bend”  (nasa-archive/archive/data/rallies/2003-06-oregonscooterraid/meta.json.txt:10)
+
+Bend, in Oregon, Pacific Northwest, United States, North America: Tallanasty Rally in da Dirrty Dirrty!, by “city: near Bend or possibly around Lake Tahoe (per event photos and narrative)”  (nasa-archive/archive/data/rallies/2007-10-tallanasty/meta.json.txt:10)
+
+Bend, in Oregon, Pacific Northwest, United States, North America: Bend  (nasa-archive/site/data/geo.json.txt:759)

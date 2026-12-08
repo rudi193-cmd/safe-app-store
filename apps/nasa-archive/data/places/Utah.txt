@@ -1,0 +1,39 @@
+Utah, in Rocky Mountains, United States, North America: Moab - 2003, by “state_province: Utah”  (nasa-archive/archive/data/rallies/2003-04-moab/meta.json.txt:10)
+
+Utah, in Rocky Mountains, United States, North America: Scoot Moab - 2004, by “description: A scooter rally held in 2004 in Moab, UT, possibly organized by scooter enthusiasts or a local scooter club”  (nasa-archive/archive/data/rallies/2004-04-moab/meta.json.txt:9)
+
+Utah, in Rocky Mountains, United States, North America: Scoot Moab  (nasa-archive/archive/data/rallies/2005-04-moab/meta.json.txt:9)
+
+Utah, in Rocky Mountains, United States, North America: Moab  (nasa-archive/archive/data/rallies/2007-04-moab/meta.json.txt:9)
+
+Utah, in Rocky Mountains, United States, North America: Provophenia, by “state_province: Utah”  (nasa-archive/archive/data/rallies/2011-09-provophenia/meta.json.txt:10)
+
+Utah, in Rocky Mountains, United States, North America: Antelope Island 1999 ride, by “state_province: Utah”  (nasa-archive/archive/data/rallies/antelopeisland99/meta.json.txt:11)
+
+Utah, in Rocky Mountains, United States, North America: Moab 2001, by “state_province: Utah”  (nasa-archive/archive/data/rallies/moab2001/meta.json.txt:12)
+
+Utah, in Rocky Mountains, United States, North America: Moab 2002, by “state_province: Utah”  (nasa-archive/archive/data/rallies/moab2002/meta.json.txt:10)
+
+Utah, in Rocky Mountains, United States, North America: SLC Milcreek canyon ride, September 23, 2001, by “state_province: Utah”  (nasa-archive/archive/data/rallies/sunday092301/meta.json.txt:11)
+
+Utah, in Rocky Mountains, United States, North America: Zion National Park 2000, by “state_province: Utah”  (nasa-archive/archive/data/rallies/zion2000/meta.json.txt:12)
+
+Utah, in Rocky Mountains, United States, North America: Utah  (nasa-archive/site/data/geo.json.txt:66)
+
+Utah, in Rocky Mountains, United States, North America: Scoot Moab was a scooter rally that took place in the deserts of Moab, Utah. 1019 photos.  (nasa-archive/site/data/rallies.json.txt:2531)
+
+Utah, in Rocky Mountains, United States, North America: A 2007 scooter rally likely held in Moab, Utah. 576 photos.  (nasa-archive/site/data/rallies.json.txt:3959)
+
+Utah, in Rocky Mountains, United States, North America: Scoot Moab was an off-road scooter rally in Moab, Utah. 219 photos.  (nasa-archive/site/data/rallies.json.txt:5736)
+
+Utah, in Rocky Mountains, United States, North America: Scoot Moab is a scooter rally held in Moab, Utah, featuring scenic rides and off-road adventures. 67 photos.  (nasa-archive/site/data/rallies.json.txt:6240)
+
+Utah, in Rocky Mountains, United States, North America: The Scoot Moab rally was a scooter rally held in Moab, Utah, showcasing scooter riders' enthusiasm for off-road adventure and scenic natural beauty. 0 photos.  (nasa-archive/site/data/rallies.json.txt:6588)
+
+Utah, in Rocky Mountains, United States, North America: A scooter rally held in Moab, Utah, featuring scooter enthusiasts riding through the scenic area. 10 photos.  (nasa-archive/site/data/rallies.json.txt:6750)
+
+Utah, in Rocky Mountains, United States, North America: Scoot Moab was a scooter rally in Moab, Utah, featuring off-road and scenic rides, as well as social activities. 29 photos.  (nasa-archive/site/data/rallies.json.txt:6876)
+
+Utah, in Rocky Mountains, United States, North America: Hosted by Ogden, Utah, organized by Fat Bastard and Just the Tiph.  (nasa-archive/site/web/rallies.html.window._RALLY_DATA.txt:6937)
+
+Utah, in Rocky Mountains, United States, North America: A scooter rally held in 2004 in Moab, UT, possibly organized by scooter enthusiasts or a local scooter club 789 photos.  (nasa-archive/site/data/rallies.json.txt:1775)

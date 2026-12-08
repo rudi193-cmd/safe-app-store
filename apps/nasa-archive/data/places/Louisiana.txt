@@ -1,0 +1,7 @@
+Louisiana, in South Central, United States, North America: The Big Easy Weekender, by “description: A scooter rally held in New Orleans, Louisiana, hosted by the Scoot.net community”  (nasa-archive/archive/data/rallies/2008-03-bigeasyweekender/meta.json.txt:9)
+
+Louisiana, in South Central, United States, North America: Big Easy Weekender, by “state_province: Louisiana”  (nasa-archive/archive/data/rallies/2009-03-bigeasyweekender/meta.json.txt:10)
+
+Louisiana, in South Central, United States, North America: Louisiana  (nasa-archive/site/data/clubs.json.txt:568)
+
+Louisiana, in South Central, United States, North America: A scooter rally held in New Orleans, Louisiana, hosted by the Scoot.net community 91 photos.  (nasa-archive/site/data/rallies.json.txt:5124)

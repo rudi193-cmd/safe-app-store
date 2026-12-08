@@ -1,0 +1,41 @@
+Washington, in Pacific Northwest, United States, North America: Vespa of Washington Classic Vespa Show - 2003  (nasa-archive/archive/data/index.json.txt:1526)
+
+Washington, in Pacific Northwest, United States, North America: Vespa Washington Classic Vespa Show - 2004  (nasa-archive/archive/data/index.json.txt:2736)
+
+Washington, in Pacific Northwest, United States, North America: Vespa Retrospective at Boffi - 2003, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2003-05-vespaboffi/meta.json.txt:11)
+
+Washington, in Pacific Northwest, United States, North America: Amerivespa - 2004, by “city: Washington D.C.”  (nasa-archive/archive/data/rallies/2004-06-amerivespa/meta.json.txt:10)
+
+Washington, in Pacific Northwest, United States, North America: Held in the nation's capital, Washington D.C.  (nasa-archive/archive/data/rallies/2004-06-amerivespa/meta.json.txt:21)
+
+Washington, in Pacific Northwest, United States, North America: Mods vs Rockers Seattle, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2006-06-modsvsrockersseattle/meta.json.txt:11)
+
+Washington, in Pacific Northwest, United States, North America: Spokane Scoot, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2006-07-spokanescoot/meta.json.txt:11)
+
+Washington, in Pacific Northwest, United States, North America: Centralia Rally 2, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2006-08-centralia/meta.json.txt:11)
+
+Washington, in Pacific Northwest, United States, North America: Seattle, Tacoma, and Back, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2006-08-stab/meta.json.txt:10)
+
+Washington, in Pacific Northwest, United States, North America: The Big Wet One, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2007-01-bigwetone/meta.json.txt:11)
+
+Washington, in Pacific Northwest, United States, North America: Mods vs. Rockers, Seattle, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2007-06-modsvsrockersseattle/meta.json.txt:10)
+
+Washington, in Pacific Northwest, United States, North America: Mods vs Rockers, Seattle, by “state_province: Washington”  (nasa-archive/archive/data/rallies/2008-06-modsvsrockersseattle/meta.json.txt:11)
+
+Washington, in Pacific Northwest, United States, North America: Monkey Run XI  (nasa-archive/archive/data/rallies/2008-08-monkeyrun/meta.json.txt:9)
+
+Washington, in Pacific Northwest, United States, North America: Pandora's Carnival, by “city: Manson, Washington, state close is likely near or on a shore of Columbia River”  (nasa-archive/archive/data/rallies/2008-09-pandora/meta.json.txt:10)
+
+Washington, in Pacific Northwest, United States, North America: Vespa Washington Classic Vespa Show 2004 was a Vespa Washington rally, by its name.  (nasa-archive/club-links/2004-05 its name ad82171562.txt:1)
+
+Washington, in Pacific Northwest, United States, North America: Washington  (nasa-archive/site/data/clubs.json.txt:437)
+
+Washington, in Pacific Northwest, United States, North America: Washington D.C.  (nasa-archive/site/data/geo.json.txt:1075)
+
+Washington, in Pacific Northwest, United States, North America: Manson, Washington, state close is likely near or on a shore of Columbia River  (nasa-archive/site/data/geo.json.txt:2573)
+
+Washington, in Pacific Northwest, United States, North America: The Vespa of Washington Classic Vespa Show was a scooter rally 38 photos.  (nasa-archive/site/data/rallies.json.txt:1193)
+
+Washington, in Pacific Northwest, United States, North America: A Vespa rally and show in Washington state, showcasing Vespa scooters. 128 photos.  (nasa-archive/site/data/rallies.json.txt:1937)
+
+Washington, in Pacific Northwest, United States, North America: Monkey Run XI was a scooter rally hosted by the Seattle Scooter Enthusiasts (SSE) organization in Washington state in 2008. 289 photos.  (nasa-archive/site/data/rallies.json.txt:4751)

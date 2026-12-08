@@ -1,0 +1,15 @@
+Phoenix, in Arizona, Southwest, United States, North America: Rally in the Valley - 2004, by “city: Phoenix, Arizona area or surrounding valley; the exact 'valley' is not specified”  (nasa-archive/archive/data/rallies/2004-02-ritv/meta.json.txt:10)
+
+Phoenix, in Arizona, Southwest, United States, North America: PVSC's One for the Thumb - 2004, by “hosting_club: PVSC (Phoenix Valley Scooter Club)”  (nasa-archive/archive/data/rallies/2004-06-pvsc/meta.json.txt:9)
+
+Phoenix, in Arizona, Southwest, United States, North America: Paseo Con Los Muertos, by “city: Phoenix”  (nasa-archive/archive/data/rallies/2005-10-paseoconlosmuertos/meta.json.txt:11)
+
+Phoenix, in Arizona, Southwest, United States, North America: PVSC (Phoenix Valley Scooter Club)  (nasa-archive/site/data/calendar.json.txt:2528)
+
+Phoenix, in Arizona, Southwest, United States, North America: Phoenix  (nasa-archive/site/data/clubs.json.txt:294)
+
+Phoenix, in Arizona, Southwest, United States, North America: Phoenix, Arizona area or surrounding valley; the exact 'valley' is not specified  (nasa-archive/site/data/geo.json.txt:935)
+
+Phoenix, in Arizona, Southwest, United States, North America: PVSC Phoenix  (nasa-archive/site/data/geo.json.txt:1105)
+
+Phoenix, in Arizona, Southwest, United States, North America: Hosted by Phoenix, Arizona.  (nasa-archive/site/web/rallies.html.window._RALLY_DATA.txt:6931)

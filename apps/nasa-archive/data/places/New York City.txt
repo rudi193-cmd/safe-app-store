@@ -1,0 +1,13 @@
+New York City, in New York, Mid-Atlantic, United States, North America: NYSC Block Party, by “city: New York City”  (nasa-archive/archive/data/rallies/2006-06-nycblockparty/meta.json.txt:9)
+
+New York City, in New York, Mid-Atlantic, United States, North America: Scooter Block Party NYC, by “city: New York City”  (nasa-archive/archive/data/rallies/2007-06-blockpartynyc/meta.json.txt:10)
+
+New York City, in New York, Mid-Atlantic, United States, North America: LammyJammy / Gotham, by “city: New York City”  (nasa-archive/archive/data/rallies/2007-06-lammyjammygotham/meta.json.txt:10)
+
+New York City, in New York, Mid-Atlantic, United States, North America: Scooter BlockParty NYC, by “description: A scooter rally held in New York City.”  (nasa-archive/archive/data/rallies/2008-06-nycblockparty/meta.json.txt:9)
+
+New York City, in New York, Mid-Atlantic, United States, North America: New York Scooter BlockParty 7, by “city: New York City”  (nasa-archive/archive/data/rallies/2012-06-nycblockparty/meta.json.txt:10)
+
+New York City, in New York, Mid-Atlantic, United States, North America: New York City  (nasa-archive/site/data/geo.json.txt:1728)
+
+New York City, in New York, Mid-Atlantic, United States, North America: A scooter rally held in New York City. 75 photos.  (nasa-archive/site/data/rallies.json.txt:4980)

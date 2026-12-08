@@ -1,0 +1,15 @@
+Italy, in Europe: Classico Moto Italia - 2004, by “country: Italy”  (nasa-archive/archive/data/rallies/2004-04-classicomotoitalia/meta.json.txt:9)
+
+Italy, in Europe: 7th Scooter Rally Toscano, by “country: Italy”  (nasa-archive/archive/data/rallies/2006-04-toscanorally/meta.json.txt:10)
+
+Italy, in Europe: Raduno Registro Storico Vespa Interregionale  (nasa-archive/archive/data/rallies/2006-08-radunovespa/meta.json.txt:9)
+
+Italy, in Europe: Vespa Club Piceno 6th national Rally, by “country: Italy”  (nasa-archive/archive/data/rallies/2006-08-vespaclubpiceno/meta.json.txt:10)
+
+Italy, in Europe: Scooter Rally Toscano, by “country: Italy”  (nasa-archive/archive/data/rallies/2007-04-elba/meta.json.txt:10)
+
+Italy, in Europe: Classico Moto Italia, by “country: Italy”  (nasa-archive/archive/data/rallies/2007-05-classicomotoitalia/meta.json.txt:10)
+
+Italy, in Europe: The Raduno Registro Storico Vespa Interregionale is a regional Vespa rally in Italy. 141 photos.  (nasa-archive/site/data/rallies.json.txt:3335)
+
+Italy, in Europe: Scooter owners and fans gathered for a rally in Italy. 457 photos.  (nasa-archive/site/data/rallies.json.txt:5916)

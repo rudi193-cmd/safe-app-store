@@ -1,0 +1,11 @@
+Florida, in Southeast, United States, North America: Canaveral Scooter Caper II, by “description: A scooter rally hosted by several scooterists in Florida.”  (nasa-archive/archive/data/rallies/2006-06-canaveralcaper/meta.json.txt:9)
+
+Florida, in Southeast, United States, North America: Canaveral Scooter Caper III, by “state_province: Florida”  (nasa-archive/archive/data/rallies/2007-05-canaveralcaper/meta.json.txt:12)
+
+Florida, in Southeast, United States, North America: Canaveral Scooter Caper IV, by “state_province: Florida”  (nasa-archive/archive/data/rallies/2008-06-canaveralcaper/meta.json.txt:11)
+
+Florida, in Southeast, United States, North America: Cocoa Beach Scooter Rally, by “state_province: Florida”  (nasa-archive/archive/data/rallies/2011-02-cocoabeach/meta.json.txt:9)
+
+Florida, in Southeast, United States, North America: Florida  (nasa-archive/site/data/geo.json.txt:1685)
+
+Florida, in Southeast, United States, North America: A scooter rally hosted by several scooterists in Florida. 147 photos.  (nasa-archive/site/data/rallies.json.txt:2879)

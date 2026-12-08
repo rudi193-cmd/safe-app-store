@@ -1,0 +1,27 @@
+Arizona, in Southwest, United States, North America: Tucson-Nogales Fall Classic - 2003, by “state_province: Arizona”  (nasa-archive/archive/data/rallies/2003-11-fallclassic/meta.json.txt:11)
+
+Arizona, in Southwest, United States, North America: Rally in the Valley - 2004, by “city: Phoenix, Arizona area or surrounding valley; the exact 'valley' is not specified”  (nasa-archive/archive/data/rallies/2004-02-ritv/meta.json.txt:10)
+
+Arizona, in Southwest, United States, North America: PVSC's One for the Thumb - 2004, by “state_province: Arizona”  (nasa-archive/archive/data/rallies/2004-06-pvsc/meta.json.txt:11)
+
+Arizona, in Southwest, United States, North America: Tucson/Nogales Fall Classic - 2004, by “state_province: Arizona”  (nasa-archive/archive/data/rallies/2004-11-fallclassic/meta.json.txt:11)
+
+Arizona, in Southwest, United States, North America: Paseo Con Los Muertos, by “state_province: Arizona”  (nasa-archive/archive/data/rallies/2005-10-paseoconlosmuertos/meta.json.txt:12)
+
+Arizona, in Southwest, United States, North America: Tucson-Nogales Fall Classic, by “state_province: Arizona”  (nasa-archive/archive/data/rallies/2005-11-fallclassic/meta.json.txt:11)
+
+Arizona, in Southwest, United States, North America: Classic Scooter and Microcar Meet, by “city: Arizona (location based on URL and 'AZ' in the URL)”  (nasa-archive/archive/data/rallies/2008-10-azscootmicrocar/meta.json.txt:9)
+
+Arizona, in Southwest, United States, North America: Tucson/Nogales rallies, by “state_province: Arizona”  (nasa-archive/archive/data/rallies/tucson-nogales-rallies/meta.json.txt:6)
+
+Arizona, in Southwest, United States, North America: Tucson to Nogales Fall Classic - 2002, by “state_province: Arizona”  (nasa-archive/archive/data/rallies/tucsonnogales2002/meta.json.txt:10)
+
+Arizona, in Southwest, United States, North America: Arizona  (nasa-archive/site/data/clubs.json.txt:295)
+
+Arizona, in Southwest, United States, North America: Phoenix, Arizona area or surrounding valley; the exact 'valley' is not specified  (nasa-archive/site/data/geo.json.txt:935)
+
+Arizona, in Southwest, United States, North America: Arizona (location based on URL and 'AZ' in the URL)  (nasa-archive/site/data/geo.json.txt:2606)
+
+Arizona, in Southwest, United States, North America: Hosted by Phoenix, Arizona.  (nasa-archive/site/web/rallies.html.window._RALLY_DATA.txt:6931)
+
+Arizona, in Southwest, United States, North America: TBD, proposed by Dudley to be hosted in Paliza, with Arizona possibly hosting instead.  (nasa-archive/site/web/rallies.html.window._RALLY_DATA.txt:6943)

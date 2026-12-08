@@ -1,0 +1,7 @@
+Wisconsin, in Midwest, United States, North America: Barn Bash, by “description: The Scoot.net gallery provides limited details about this 2007 rally, suggesting it was an annual event in Wisconsin, however I couldn't find any further information.”  (nasa-archive/archive/data/rallies/2007-07-barnbash/meta.json.txt:9)
+
+Wisconsin, in Midwest, United States, North America: Freeze Your Balls Off, by “state_province: Wisconsin”  (nasa-archive/archive/data/rallies/2008-01-fybo/meta.json.txt:11)
+
+Wisconsin, in Midwest, United States, North America: Wisconsin  (nasa-archive/site/data/geo.json.txt:2172)
+
+Wisconsin, in Midwest, United States, North America: The Scoot.net gallery provides limited details about this 2007 rally, suggesting it was an annual event in Wisconsin, however I couldn't find any further information. 112 photos.  (nasa-archive/site/data/rallies.json.txt:3665)

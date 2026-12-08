@@ -1,0 +1,13 @@
+Portland, in Oregon, Pacific Northwest, United States, North America: Rally In Portland  (nasa-archive/archive/data/index.json.txt:5816)
+
+Portland, in Oregon, Pacific Northwest, United States, North America: Stumptown Classic, by “city: Portland”  (nasa-archive/archive/data/rallies/2007-07-stumptown/meta.json.txt:9)
+
+Portland, in Oregon, Pacific Northwest, United States, North America: Held in July 2007 in Portland, Oregon  (nasa-archive/archive/data/rallies/2007-07-stumptown/meta.json.txt:20)
+
+Portland, in Oregon, Pacific Northwest, United States, North America: Rippin'est Town Rally IV, by “city: Portland but cannot be certain based on the provided city name”  (nasa-archive/archive/data/rallies/2008-07-rippin/meta.json.txt:10)
+
+Portland, in Oregon, Pacific Northwest, United States, North America: Rose City Rocker: 2 Tone  (nasa-archive/archive/data/rallies/2008-10-rosecity/meta.json.txt:9)
+
+Portland, in Oregon, Pacific Northwest, United States, North America: Portland  (nasa-archive/site/data/geo.json.txt:2215)
+
+Portland, in Oregon, Pacific Northwest, United States, North America: 2008 Rose City Rocker: 2 Tone was a scooter rally held in Portland 370 photos.  (nasa-archive/site/data/rallies.json.txt:4931)

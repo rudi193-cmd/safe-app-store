@@ -1,0 +1,5 @@
+Big Bear Lake, in Inland Empire, California, West Coast, United States, North America: Run from the Sun, by “city: Big Bear Lake”  (nasa-archive/archive/data/rallies/2005-09-runfromthesun/meta.json.txt:10)
+
+Big Bear Lake, in Inland Empire, California, West Coast, United States, North America: Held in Big Bear Lake, California  (nasa-archive/archive/data/rallies/2005-09-runfromthesun/meta.json.txt:21)
+
+Big Bear Lake, in Inland Empire, California, West Coast, United States, North America: Big Bear Lake  (nasa-archive/site/data/clubs.json.txt:116)

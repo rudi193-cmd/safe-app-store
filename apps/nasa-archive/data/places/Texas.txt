@@ -1,0 +1,43 @@
+Texas, in South Central, United States, North America: Texas River Run  (nasa-archive/archive/data/index.json.txt:1042)
+
+Texas, in South Central, United States, North America: Texas United River Rally - 2003  (nasa-archive/archive/data/index.json.txt:1493)
+
+Texas, in South Central, United States, North America: Texas United River Rally - 2004  (nasa-archive/archive/data/index.json.txt:2725)
+
+Texas, in South Central, United States, North America: Texas United River Rally  (nasa-archive/archive/data/index.json.txt:4023)
+
+Texas, in South Central, United States, North America: North Texas Lakes Rally  (nasa-archive/archive/data/index.json.txt:5486)
+
+Texas, in South Central, United States, North America: Y'all can go to hell, I'm goin' to Texas  (nasa-archive/archive/data/index.json.txt:8104)
+
+Texas, in South Central, United States, North America: Yall can go to Hell, Im goin to Texas  (nasa-archive/archive/data/index.json.txt:9534)
+
+Texas, in South Central, United States, North America: Y'all Can to to Hell, I'm going to Texas  (nasa-archive/archive/data/index.json.txt:10777)
+
+Texas, in South Central, United States, North America: Y'all can go to hell, I'm goin to Texas  (nasa-archive/archive/data/index.json.txt:12207)
+
+Texas, in South Central, United States, North America: Galveston Beach Scooter Rally - 2004, by “state_province: Texas”  (nasa-archive/archive/data/rallies/2004-05-galvestonbeach/meta.json.txt:10)
+
+Texas, in South Central, United States, North America: Third Coast Rally, by “state_province: Texas”  (nasa-archive/archive/data/rallies/2005-11-thirdcoast/meta.json.txt:9)
+
+Texas, in South Central, United States, North America: Amerivespa, by “state_province: Texas”  (nasa-archive/archive/data/rallies/2007-07-amerivespa/meta.json.txt:10)
+
+Texas, in South Central, United States, North America: Rockers vs Mods III, by “description: The rally appears to be a gathering of scooter enthusiasts, likely centered around vintage and custom scooters, hosted by Scoot.net in the Texan desert.”  (nasa-archive/archive/data/rallies/2009-03-rockersvsmodstx/meta.json.txt:9)
+
+Texas, in South Central, United States, North America: Dallas Classic, by “state_province: Texas”  (nasa-archive/archive/data/rallies/2011-09-dallasclassic/meta.json.txt:11)
+
+Texas, in South Central, United States, North America: Texas  (nasa-archive/site/data/geo.json.txt:1034)
+
+Texas, in South Central, United States, North America: Texas desert area (exact location unclear)  (nasa-archive/site/data/geo.json.txt:2705)
+
+Texas, in South Central, United States, North America: Photos and information about the 2007 North Texas Lakes Rally can be found on Scoot.net 208 photos.  (nasa-archive/site/data/rallies.json.txt:4025)
+
+Texas, in South Central, United States, North America: A scooter rally held in North Texas. 204 photos.  (nasa-archive/site/data/rallies.json.txt:4805)
+
+Texas, in South Central, United States, North America: The North Texas Lakes Rally was apparently a scooter gathering organized by the scooter community. 320 photos.  (nasa-archive/site/data/rallies.json.txt:5592)
+
+Texas, in South Central, United States, North America: A scooter rally held in North Texas in March 2010. 17 photos.  (nasa-archive/site/data/rallies.json.txt:6132)
+
+Texas, in South Central, United States, North America: Held in the Texan desert  (nasa-archive/archive/data/rallies/2009-03-rockersvsmodstx/meta.json.txt:21)
+
+Texas, in South Central, United States, North America: The rally appears to be a gathering of scooter enthusiasts, likely centered around vintage and custom scooters, hosted by Scoot.net in the Texan desert. 76 photos.  (nasa-archive/site/data/rallies.json.txt:5688)

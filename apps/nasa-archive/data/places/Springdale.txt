@@ -1,0 +1,3 @@
+Springdale, in Utah, Rocky Mountains, United States, North America: Zion National Park 2000, by “city: Springdale”  (nasa-archive/archive/data/rallies/zion2000/meta.json.txt:11)
+
+Springdale, in Utah, Rocky Mountains, United States, North America: Springdale  (nasa-archive/site/data/geo.json.txt:145)

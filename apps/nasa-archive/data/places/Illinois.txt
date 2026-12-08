@@ -1,0 +1,17 @@
+Illinois, in Midwest, United States, North America: Haunted Chicago Ride - 2003, by “state_province: Illinois”  (nasa-archive/archive/data/rallies/2003-10-hauntedchicago/meta.json.txt:11)
+
+Illinois, in Midwest, United States, North America: Chicago Mod Weekender - 2004, by “state_province: Illinois”  (nasa-archive/archive/data/rallies/2004-06-modweekender/meta.json.txt:12)
+
+Illinois, in Midwest, United States, North America: Haunted Chicago Ride - 2004, by “state_province: Illinois”  (nasa-archive/archive/data/rallies/2004-10-hauntedchicago/meta.json.txt:10)
+
+Illinois, in Midwest, United States, North America: Mod Chicago, by “state_province: Illinois”  (nasa-archive/archive/data/rallies/2006-06-modchicago/meta.json.txt:10)
+
+Illinois, in Midwest, United States, North America: Mods vs. Rockers, Chicago, by “state_province: Illinois”  (nasa-archive/archive/data/rallies/2006-06-modsvsrockerschicago/meta.json.txt:11)
+
+Illinois, in Midwest, United States, North America: Chicago Columbus Day Parade - 2002, by “state_province: Illinois”  (nasa-archive/archive/data/rallies/chicolumbusday2002/meta.json.txt:12)
+
+Illinois, in Midwest, United States, North America: Galewood 2002, by “state_province: Illinois”  (nasa-archive/archive/data/rallies/galewood2002/meta.json.txt:12)
+
+Illinois, in Midwest, United States, North America: JKSC Haunted Chicago Ride - 2002, by “state_province: Illinois”  (nasa-archive/archive/data/rallies/hauntedchicago2002/meta.json.txt:11)
+
+Illinois, in Midwest, United States, North America: Illinois  (nasa-archive/site/data/clubs.json.txt:259)

@@ -1,0 +1,7 @@
+New Mexico, in Southwest, United States, North America: White Sands Mayhem, by “state_province: New Mexico”  (nasa-archive/archive/data/rallies/2011-09-whitesands/meta.json.txt:9)
+
+New Mexico, in Southwest, United States, North America: New Mexico  (nasa-archive/site/data/geo.json.txt:2926)
+
+New Mexico, in Southwest, United States, North America: The White Sands Mayhem was a scooter rally held at White Sands, NM, with an opportunity for scooterists to ride through the dunes and enjoy time with fellow enthusiasts. 102 photos.  (nasa-archive/site/data/rallies.json.txt:6336)
+
+New Mexico, in Southwest, United States, North America: Camp Scoot — Jemez Mountains, NM. Annual rally organized by Sweetpea. Started as Atomic SC event 2003-2005, became Pharaohs after USER patched.  (nasa-archive/site/web/rallies.html.window._RALLY_DATA.txt:679)

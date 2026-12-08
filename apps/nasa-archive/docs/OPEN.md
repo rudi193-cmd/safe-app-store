@@ -269,6 +269,17 @@ contradictions), a question a week (memoir), a narrator's grant
   2007" finds King Tut Putt first; "which club ran" finds the link).
 - **A drawn map** (`map.astro`, Leaflet): place-names says where each
   place is; nothing draws it. Leaflet's tiles come from the network.
+- **Regions** (asking "rallies in the Inland Empire"): since 2026-12-08
+  `data/regions.txt` says which region each place the archive names is in,
+  California in the seven parts SweetPea agreed that day, and
+  `data/places/` holds a file a place, a line a passage saying where it
+  is, mirrored in at start, so ask finds Big Bear Lake and Oak Glen for
+  the Inland Empire, and Boston for New England, though no rally of theirs
+  says so. Made by Willow's place-names (`--regions data/regions.txt --to
+  data/places`, from a box laid of this archive) on a branch not yet in
+  Willow's main; until it is and osier is repinned, `data/places/` is made
+  again by hand when the archive or the list changes. A place the list
+  lacks has no region: adding it is a line in `regions.txt`.
 - **The archive's own search page** (`archives/index.astro`, which asked a
   Willow server): the runtime's `ask`, on the member's own machine. A page
   of sealed answers anyone can search (static-search, Pagefind) isn't

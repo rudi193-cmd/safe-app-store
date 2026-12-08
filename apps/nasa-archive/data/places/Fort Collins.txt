@@ -1,0 +1,3 @@
+Fort Collins, in Colorado, Rocky Mountains, United States, North America: Rally in the Fort - 2003, by “description: Rally in the Fort was a motor scooter rally held in Fort Collins, Colorado.”  (nasa-archive/archive/data/rallies/2003-08-rallyinthefort/meta.json.txt:9)
+
+Fort Collins, in Colorado, Rocky Mountains, United States, North America: Fort Collins  (nasa-archive/site/data/geo.json.txt:836)

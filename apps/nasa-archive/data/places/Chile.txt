@@ -1,0 +1,9 @@
+Chile, in South America: Chile International Vespa Rally  (nasa-archive/archive/data/index.json.txt:4936)
+
+Chile, in South America: Chicureo Rally, Chile  (nasa-archive/archive/data/index.json.txt:8137)
+
+Chile, in South America: Metropolitan Park - Chile  (nasa-archive/archive/data/index.json.txt:8280)
+
+Chile, in South America: The 2005 Chile International Vespa Rally is not fully described, but it appears to be a Vespa scooter rally that took place in Chile. 88 photos.  (nasa-archive/site/data/rallies.json.txt:2093)
+
+Chile, in South America: A scooter rally held in Metropolitan Park, Chile. 31 photos.  (nasa-archive/site/data/rallies.json.txt:4721)

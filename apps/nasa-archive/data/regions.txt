@@ -1,0 +1,192 @@
+# NASA's regions, for place-names --regions: a region a line, each place
+# inside it indented under it, its other names after =. Made 2026-12-08
+# from the places the archive names; California's parts as SweetPea agreed
+# them that day, "good enough". A place not here is still a place; it just
+# has no region until someone adds it.
+
+North America
+  United States = US = USA = United States of America = U.S.
+    West Coast
+      California = CA = Southern California
+        San Diego area
+          San Diego
+        Los Angeles area
+          Los Angeles = LA
+          Long Beach
+          Pasadena
+          Newhall
+        Inland Empire
+          Temecula
+          Oak Glen
+          Big Bear Lake
+          Idyllwild
+        Central Coast
+          Santa Cruz
+          Big Sur
+          San Luis Obispo
+        Bay Area
+          San Francisco
+          Oakland
+        Sacramento and the Central Valley
+          Sacramento
+          Kernville
+        Far North and the Sierra
+          South Lake Tahoe
+          Lake Tahoe
+          Trona
+    Pacific Northwest
+      Washington = WA
+        Seattle
+        Spokane
+        Tacoma
+        Bellingham
+        Lake Easton State Park
+      Oregon = OR
+        Portland
+        Bend
+        Salem
+      Idaho = ID
+        Boise
+        Lava Hot Springs
+      Alaska = AK
+    Southwest
+      Arizona = AZ
+        Tucson
+        Phoenix
+      Nevada = NV
+        Las Vegas
+        Reno
+      New Mexico = NM
+        Jemez Mountains
+        Paliza
+        White Sands
+        Hatch
+    Rocky Mountains
+      Utah = UT
+        Moab
+        Ogden
+        Provo
+        Salt Lake City
+        Garden City
+        Springdale
+      Colorado = CO
+        Denver
+        Pikes Peak
+        Fort Collins
+        Golden
+        Breckenridge
+    South Central
+      Texas = TX = Texan
+        North Texas
+          Dallas
+        Austin
+        Galveston
+      Oklahoma = OK
+        Tulsa
+      Louisiana
+        New Orleans
+      Missouri = MO
+        St. Louis
+        Kansas City
+        Ozark Mountains
+    Midwest
+      Illinois = IL
+        Chicago
+        Galewood
+        Prairie City
+        Centralia
+      Ohio = OH
+        Cleveland
+        Circleville
+        Gambier
+        Millersburg
+        Amish Country
+      Michigan = MI
+        Detroit
+        Motor City
+      Wisconsin = WI
+        Stevens Point
+      Minnesota = MN
+        Duluth
+    Southeast
+      Florida = FL
+        Cocoa Beach
+        Titusville
+      Tennessee = TN
+        Memphis
+        Chattanooga
+      Virginia = VA
+        Virginia Beach
+      West Virginia = WV
+        Summit Point
+    Mid-Atlantic
+      New York = NY
+        New York City
+        Brooklyn
+        Buffalo
+        Syracuse
+        Sleepy Hollow
+        Niagara Falls
+      Pennsylvania = PA
+        Philadelphia
+        Pittsburgh
+        Beaver Run
+      New Jersey = NJ
+        Ridgewood
+      Maryland = MD
+        Baltimore
+        White's Ferry
+      Delaware = DE
+        Lewes
+      District of Columbia = DC
+    New England
+      Massachusetts = MA
+        Boston
+      Rhode Island = RI
+        Narragansett Pier
+      Connecticut = CT
+        Elm City
+    Hawaii = HI
+  Canada
+    Ontario = ON
+      Toronto
+      Guelph
+      Port Burwell
+    British Columbia = BC
+      Vancouver
+      Salt Spring Island = Salt Spring
+    Quebec = QC
+      Montreal
+    Alberta = AB
+      St. Albert
+Caribbean
+  Jamaica
+    Negril
+Europe
+  United Kingdom = UK = England = Britain
+    Isle of Wight
+    Bridlington
+    Whitby
+    Margate
+    London
+    Colchester
+    Essex
+  France
+    Paris
+  Italy
+    Tuscany
+  Belgium
+    Antwerp
+  Netherlands
+  Germany
+  Spain
+    Eibar
+  Sweden
+South America
+  Chile
+    Santiago
+  Argentina
+Asia
+  Philippines
+    Manila
+Australia

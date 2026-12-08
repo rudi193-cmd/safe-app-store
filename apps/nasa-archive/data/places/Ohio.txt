@@ -1,0 +1,15 @@
+Ohio, in Midwest, United States, North America: Clevland Vintage Scooter & Motorcycle Show - 2003, by “state_province: Ohio”  (nasa-archive/archive/data/rallies/2003-06-clevland/meta.json.txt:10)
+
+Ohio, in Midwest, United States, North America: Circleville Race Day - 2003, by “description: A scooter rally held in Circleville, Ohio, in October 2003, with photos available on Scoot.net”  (nasa-archive/archive/data/rallies/2003-10-circleville/meta.json.txt:9)
+
+Ohio, in Midwest, United States, North America: Amish Country Campout - 2004, by “state_province: Ohio”  (nasa-archive/archive/data/rallies/2004-07-amishcountrycampout/meta.json.txt:10)
+
+Ohio, in Midwest, United States, North America: Pride of Cleveland Scooter Shops 5th Birthday party and rally, by “state_province: Ohio”  (nasa-archive/archive/data/rallies/2006-06-poc/meta.json.txt:11)
+
+Ohio, in Midwest, United States, North America: Vespa 60th Aniversay Rally, Cleveland, by “state_province: Ohio”  (nasa-archive/archive/data/rallies/2006-07-vespa60cleveland/meta.json.txt:11)
+
+Ohio, in Midwest, United States, North America: Cleveland College-Fall Colors Ride, by “state_province: Ohio”  (nasa-archive/archive/data/rallies/2006-10-clevelandfallcolors/meta.json.txt:11)
+
+Ohio, in Midwest, United States, North America: Pride of Cleveland Scooter night at Capsule 2002, by “state_province: Ohio”  (nasa-archive/archive/data/rallies/pocnac2002/meta.json.txt:10)
+
+Ohio, in Midwest, United States, North America: Ohio  (nasa-archive/site/data/clubs.json.txt:446)
