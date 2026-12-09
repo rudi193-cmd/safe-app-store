@@ -283,13 +283,18 @@ def test_what_the_keeper_drops_in_becomes_an_elder_s_questions_on_their_seal(kee
 
     got = run(OSIER / "runtime.py", *iv, "--questions", written)
     assert got.returncode == 42, got.stderr
-    assert "5 added from the sealed list" in got.stdout
+    assert "10 added from the sealed list" in got.stdout
     assert written.read_text() == draft.read_text(), "what they sealed, word for word"
     now = (folder / "questions.txt").read_text()
     assert now.startswith(house.rstrip("\n")), "the Squirrel's own list stays as it was"
     assert now.count("every:") == 1
     assert now.split("# added from the list sealed in aunt-fern\n")[1].splitlines() == [
         "Tell me about this photo, dropped/wedding.jpg: who is in it, where, and when?",
+        "What do you remember of Cedar Grove?",
+        "What do you remember of Tamarack County?",
+        "What do you remember of Old Grove?",
+        "What do you remember of Birchbank?",
+        "What do you remember of Maple Hollow?",
         "What do you remember of Millbrook?",
         "What can you tell me about Hazel?",
         "What can you tell me about Otis?",
