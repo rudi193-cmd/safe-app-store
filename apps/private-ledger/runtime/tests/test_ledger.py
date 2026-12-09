@@ -74,6 +74,8 @@ def test_ledger_asks_the_monthly_look(holder, server):
     assert run(kernel, "seal", "--box", box, subj).returncode == 0
     folder = holder["tmp"] / "rui-months"
     folder.mkdir()
+    got = rt("interview", "models", "--box", box, "--to", folder, "--may", "local")
+    assert got.returncode == 0, got.stdout + got.stderr
     got = rt("interview", "ask", "--box", box, "--to", folder)
     assert "What did you want this month's money to do?" in got.stdout, got.stdout
     got = rt("interview", "answer", "--box", box, "--to", folder, "--text", SAID,

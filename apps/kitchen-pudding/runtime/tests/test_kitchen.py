@@ -85,6 +85,8 @@ def test_hob_asks_what_the_cook_s_hands_know(keeper, server):
     assert run(kernel, "seal", "--box", box, subj).returncode == 0
     folder = keeper["tmp"] / "gran-ottley"
     folder.mkdir()
+    got = rt("interview", "models", "--box", box, "--to", folder, "--may", "local")
+    assert got.returncode == 0, got.stdout + got.stderr
     got = rt("interview", "ask", "--box", box, "--to", folder)
     assert "question 1 of 12: Which dish do people ask you" in got.stdout, got.stdout
     got = rt("interview", "answer", "--box", box, "--to", folder, "--text", SAID,

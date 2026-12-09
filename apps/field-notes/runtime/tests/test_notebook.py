@@ -69,6 +69,8 @@ def test_hanz_asks_the_question_for_the_day(writer, server):
     assert run(kernel, "seal", "--box", box, subj).returncode == 0
     folder = writer["tmp"] / "ash-days"
     folder.mkdir()
+    got = rt("interview", "models", "--box", box, "--to", folder, "--may", "local")
+    assert got.returncode == 0, got.stdout + got.stderr
     got = rt("interview", "ask", "--box", box, "--to", folder)
     assert "What did you notice today that nobody else stopped for?" in got.stdout
     got = rt("interview", "answer", "--box", box, "--to", folder, "--text", SAID,
