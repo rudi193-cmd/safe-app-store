@@ -9,5 +9,5 @@
   "maker": "USER",
   "lane": null,
   "state": "building",
-  "notes": "The desk from docs/specs/intake_desk_spec.md. Discipline core only - schema invariants as triggers, injected interviewer profile, fail-closed egress. The router (spec S6) is deliberately not built: assistance second, discipline first."
+  "notes": "The desk from docs/specs/intake_desk_spec.md: schema invariants as triggers, an injected interviewer profile, fail-closed egress, and a router that hands back candidates and gaps but never a verdict. Its runtime is a reader's box over what the desk lets out, and a curator's box that drafts a session's questions with interview-prep, sealed by the curator."
 }

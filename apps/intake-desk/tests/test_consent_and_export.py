@@ -171,3 +171,235 @@ def test_json_export_carries_scope_and_provenance(vault, tmp_path):
     rec = json.loads(dest.read_text())[0]
     assert rec["consent"]["scope"] == "testimony_publication"
     assert rec["ruled_by"] == WITNESS and rec["narrator"] == NARRATOR
+
+
+# ── the taker: a school volunteer is a subject too ───────────────────────────
+
+def test_a_taker_without_credit_is_named_by_role_never_by_name(vault, tmp_path):
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    rec = export.gather(conn, consent_store=store)[0]
+    assert rec["taker"] == consent_mod.TAKER_ROLE and rec["taker_credited"] is False
+    assert TAKER not in json.dumps(rec)
+    md = export.to_markdown(conn, consent_store=store, path=tmp_path / "o.md").read_text()
+    assert f"Interviewed by {consent_mod.TAKER_ROLE}" in md and TAKER not in md
+    js = export.to_json(conn, consent_store=store, path=tmp_path / "o.json").read_text()
+    assert TAKER not in js
+
+
+def test_a_minors_credit_ends_the_day_they_come_of_age(vault, tmp_path):
+    from datetime import date
+
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    today = date(2026, 12, 6)
+    for kw, says in (
+        ({}, "give --of-age"),
+        ({"of_age": "someday"}, "is a date"),
+        ({"of_age": "2026-12-06"}, "they are of age"),
+    ):
+        with pytest.raises(ValueError, match=says):
+            consent_mod.grant_credit(store, TAKER, "parent:jo", minor=True,
+                                     today=today, **kw)
+    with pytest.raises(ValueError, match="for a minor"):
+        consent_mod.grant_credit(store, TAKER, TAKER, of_age="2029-05-01")
+    consent_mod.grant_credit(store, TAKER, "parent:jo", minor=True,
+                             of_age="2029-05-01", today=today)
+    assert consent_mod.may_credit(store, TAKER, today=date(2029, 4, 30))
+    assert not consent_mod.may_credit(store, TAKER, today=date(2029, 5, 1))
+    # of age, their own word names them again; nothing carries over
+    consent_mod.grant_credit(store, TAKER, TAKER)
+    assert consent_mod.may_credit(store, TAKER, today=date(2029, 5, 1))
+
+
+def test_a_minors_credit_is_a_parents_and_names_them_once_given(vault, tmp_path):
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    with pytest.raises(ValueError, match="parent or guardian"):
+        consent_mod.grant_credit(store, TAKER, TAKER, minor=True, of_age="2099-01-01")
+    assert not consent_mod.may_credit(store, TAKER)
+    consent_mod.grant_credit(store, TAKER, "parent:jo penny", minor=True,
+                             of_age="2099-01-01")
+    from subject_consent import read_disclosures
+
+    rec = export.gather(conn, consent_store=store)[0]
+    assert rec["taker"] == TAKER and rec["taker_credited"] is True
+    assert read_disclosures(store, TAKER) == [], "gathering is not disclosing"
+    md = export.to_markdown(conn, consent_store=store, path=tmp_path / "o.md").read_text()
+    assert f"Interviewed by {TAKER}" in md
+    assert [d["action"] for d in read_disclosures(store, TAKER)] == ["credited"]
+    consent_mod.revoke_credit(store, TAKER, "parent:jo penny")
+    assert export.gather(conn, consent_store=store)[0]["taker"] == consent_mod.TAKER_ROLE
+
+
+def test_credit_is_its_own_scope_and_implies_nothing(vault):
+    _, store, _ = vault
+    consent_mod.grant_credit(store, TAKER, TAKER)  # an adult volunteer's own say
+    assert consent_mod.may_credit(store, TAKER)
+    assert not consent_mod.may_publish(store, TAKER)
+    assert not consent_mod.may_keep(store, TAKER)
+    consent_mod.grant_publication(store, OTHER, granted_by="operator")
+    assert not consent_mod.may_credit(store, OTHER), "publishing an account credits no one"
+
+
+def test_the_cli_grants_credit_only_for_a_taker(tmp_path, capsys):
+    import app
+
+    args = ["--db", str(tmp_path / "d.sqlite3"), "consent"]
+    assert app.main([*args, "grant-credit", "--by", "x"]) == 2
+    assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "penny",
+                     "--minor"]) == 2  # fmt: skip
+    assert "parent or guardian" in capsys.readouterr().err
+    assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "jo",
+                     "--minor"]) == 2  # fmt: skip
+    assert "--of-age" in capsys.readouterr().err
+    assert app.main([*args, "grant-credit", "--taker", "penny", "--by", "jo",
+                     "--minor", "--of-age", "2099-01-01"]) == 0  # fmt: skip
+    assert app.main([*args, "grant-keeping", "--by", "x"]) == 2
+
+
+# ── folders: one file a claim, for a box that checks each ────────────────────
+
+def test_folders_writes_a_file_a_claim_in_its_narrator_s_folder(vault, tmp_path):
+    conn, store, _ = vault
+    cid = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    files = sorted(p.relative_to(out).as_posix() for p in out.rglob("*.md"))
+    assert files == [f"{NARRATOR}/{cid}.md"]
+    text = (out / NARRATOR / f"{cid}.md").read_text()
+    assert BODY[0:41] in text and f"— **{NARRATOR}**" in text and "witnessed by" in text
+    from subject_consent import read_disclosures
+
+    assert "exported" in [d["action"] for d in read_disclosures(store, NARRATOR)]
+
+
+def test_folders_is_replaced_whole_so_a_withheld_claim_leaves_it(vault, tmp_path):
+    conn, store, _ = vault
+    keep = _ready_claim(conn, store)
+    gone = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    assert (out / NARRATOR / f"{gone}.md").exists()
+    desk.withhold(conn, claim_id=gone, reason="asked to")
+    export.to_folders(conn, consent_store=store, path=out)
+    assert [p.name for p in (out / NARRATOR).iterdir()] == [f"{keep}.md"]
+    assert not out.with_name("testimony.new").exists()
+
+
+def test_folders_never_replaces_a_folder_it_didnt_write(vault, tmp_path):
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    theirs = tmp_path / "photos"
+    theirs.mkdir()
+    (theirs / "gran.jpg").write_bytes(b"x")
+    with pytest.raises(export.ExportRefused, match="isn't an export of this desk's"):
+        export.to_folders(conn, consent_store=store, path=theirs)
+    assert (theirs / "gran.jpg").read_bytes() == b"x"
+    assert not (theirs / export.STANDING).exists()
+
+
+def test_folders_fails_closed_and_leaves_the_last_export(vault, tmp_path):
+    conn, store, _ = vault
+    _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    before = sorted(p.name for p in out.rglob("*"))
+    consent_mod.grant_keeping(store, OTHER, granted_by="operator")
+    _ready_claim(conn, store, narrator=OTHER)  # keeping only, no publication
+    with pytest.raises(export.ExportRefused, match="no verified publication grant"):
+        export.to_folders(conn, consent_store=store, path=out)
+    assert sorted(p.name for p in out.rglob("*")) == before
+
+
+def _standing(out):
+    return json.loads((out / export.STANDING).read_text())["files"]
+
+
+def test_folders_says_which_files_stand_beside_them(vault, tmp_path):
+    conn, store, _ = vault
+    cid = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    assert _standing(out) == [f"{NARRATOR}/{cid}.md"]
+    assert not (out / (export.STANDING + ".tmp")).exists()
+
+
+def test_a_revocation_the_export_refuses_still_leaves_the_standing_list(vault, tmp_path):
+    """The export refuses whole and writes no claim, as before; but the list
+    beside the last one is asked again, so the narrator who revoked is gone
+    from a reader's box at its next refresh instead of kept by the refusal."""
+    conn, store, _ = vault
+    mine = _ready_claim(conn, store)
+    consent_mod.grant_keeping(store, OTHER, granted_by="operator")
+    theirs = _ready_claim(conn, store, narrator=OTHER)
+    for who in (NARRATOR, OTHER):
+        consent_mod.grant_publication(store, who, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    assert _standing(out) == sorted([f"{NARRATOR}/{mine}.md", f"{OTHER}/{theirs}.md"])
+    before = (out / OTHER / f"{theirs}.md").read_text()
+    consent_mod.revoke_all(store, OTHER, revoked_by=OTHER)
+    with pytest.raises(export.ExportRefused, match="no verified publication grant"):
+        export.to_folders(conn, consent_store=store, path=out)
+    assert _standing(out) == [f"{NARRATOR}/{mine}.md"]
+    assert (out / OTHER / f"{theirs}.md").read_text() == before, "no claim is written"
+
+
+def test_a_claim_whose_docket_names_someone_who_revoked_stops_standing(vault, tmp_path):
+    conn, store, _ = vault
+    consent_mod.grant_keeping(store, OTHER, granted_by="operator")
+    theirs = _ready_claim(conn, store, narrator=OTHER)
+    mine = _ready_claim(conn, store)
+    desk.add_docket_entry(conn, claim_id=mine, relation="contradicts", source_kind="vault",
+                          found_by="router", source_ref=f"claim:{theirs}",
+                          excerpt="the-colonel says five")  # fmt: skip
+    for who in (NARRATOR, OTHER):
+        consent_mod.grant_publication(store, who, granted_by="operator")
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "testimony")
+    consent_mod.revoke_all(store, OTHER, revoked_by=OTHER)
+    with pytest.raises(export.ExportRefused):
+        export.to_folders(conn, consent_store=store, path=out)
+    assert _standing(out) == [], "slappy's claim names the-colonel in its docket"
+
+
+# ── corrections: the narrator's own, beside the claim ─────────────────────────
+
+def test_a_narrator_s_correction_stands_beside_the_claim_in_every_export(vault, tmp_path):
+    conn, store, _ = vault
+    cid = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    desk.correct(conn, claim_id=cid, by="Slappy", text="It was five miles, not four.")
+    md = export.to_markdown(conn, consent_store=store, path=tmp_path / "o.md").read_text()
+    assert BODY[0:41] in md, "what was said stays as it was said"
+    assert "*Corrected by the narrator, " in md and "It was five miles, not four." in md
+    rec = json.loads(export.to_json(conn, consent_store=store,
+                                    path=tmp_path / "o.json").read_text())[0]  # fmt: skip
+    assert [c["text"] for c in rec["corrections"]] == ["It was five miles, not four."]
+    out = export.to_folders(conn, consent_store=store, path=tmp_path / "t")
+    assert "five miles" in (out / NARRATOR / f"{cid}.md").read_text()
+
+
+def test_a_correction_is_the_narrator_s_alone_and_says_something(vault):
+    conn, store, _ = vault
+    cid = _ready_claim(conn, store)
+    with pytest.raises(desk.DeskError, match="goes on the docket"):
+        desk.correct(conn, claim_id=cid, by=WITNESS, text="It was five.")
+    with pytest.raises(desk.DeskError, match="says what is right"):
+        desk.correct(conn, claim_id=cid, by=NARRATOR, text="  ")
+    with pytest.raises(desk.DeskError, match="no such claim"):
+        desk.correct(conn, claim_id="nope", by=NARRATOR, text="x")
+
+
+def test_why_a_claim_was_withheld_never_leaves(vault, tmp_path):
+    conn, store, _ = vault
+    keep = _ready_claim(conn, store)
+    gone = _ready_claim(conn, store)
+    consent_mod.grant_publication(store, NARRATOR, granted_by="operator")
+    desk.withhold(conn, claim_id=gone, reason="her sister asked, privately")
+    desk.correct(conn, claim_id=keep, by=NARRATOR, text="Five miles.")
+    js = export.to_json(conn, consent_store=store, path=tmp_path / "o.json").read_text()
+    assert "privately" not in js and "Five miles." in js

@@ -307,6 +307,35 @@ def withhold(conn: sqlite3.Connection, *, claim_id: str, reason: str = "") -> No
     conn.commit()
 
 
+def correct(conn: sqlite3.Connection, *, claim_id: str, by: str, text: str) -> None:
+    """A narrator's own correction to a claim from their account, beside it.
+
+    The statement stays as it was said (write-once); the correction is added
+    to the claim's log, dated, and every export shows it beside the quote.
+    It is the narrator's right to have their account put right (the GDPR's
+    Art. 16), so it is theirs alone: anyone else's account of the same thing
+    is evidence, and goes on the docket.
+    """
+    who = identity(by, field="by")
+    text = " ".join(str(text or "").split())
+    if not text:
+        raise DeskError("a correction says what is right")
+    row = conn.execute(
+        "SELECT c.corrections, s.narrator_id FROM claims c"
+        " JOIN statements s ON s.id = c.statement_id WHERE c.id=?",
+        (claim_id,),
+    ).fetchone()
+    if row is None:
+        raise DeskError(f"no such claim: {claim_id!r}")
+    if who != row["narrator_id"]:
+        raise DeskError("a correction is the narrator's own word; anyone else's "
+                        "account goes on the docket")
+    log = json.loads(row["corrections"])
+    log.append({"at": _now(), "action": "corrected", "by": who, "text": text})
+    conn.execute("UPDATE claims SET corrections=? WHERE id=?", (json.dumps(log), claim_id))
+    conn.commit()
+
+
 def withhold_narrator(conn: sqlite3.Connection, *, narrator_id: str, reason: str = "") -> int:
     """Withhold everything a narrator gave. What revocation actually does."""
     rows = conn.execute(

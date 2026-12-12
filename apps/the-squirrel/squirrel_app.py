@@ -43,6 +43,7 @@ WELCOME_BLOCK = """# The Squirrel
 - `@squirrel: status`
 - `@squirrel: gaps` — the branches you haven't reconnected yet
 - `@squirrel: receipts` — the tool-call trail (who touched what)
+- `@squirrel: export all` — everything kept, as plain files (tree, stash, journal)
 - `@squirrel: skin 80s`
 
 ---

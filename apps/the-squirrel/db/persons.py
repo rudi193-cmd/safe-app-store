@@ -10,6 +10,8 @@ Reads (search_persons, get_family_tree) are gated on "read" for symmetry.
 init_schema() is DDL — no PII, no gate.
 """
 
+import re
+from datetime import datetime
 from typing import Dict, Any, List
 from db import SCHEMA, clean_params, sanitize
 import sap.core.gate as _gate
@@ -74,6 +76,18 @@ def init_schema(conn):
         # a no-op.
         cur.execute(f"SET search_path = {SCHEMA}, public")
         cur.execute("ALTER TABLE relationships ADD COLUMN parent_kind TEXT")
+        conn.commit()
+
+    # Living mark: 'yes', 'no', or NULL (unmarked: the rule in is_living
+    # decides). Same probe-then-ALTER as parent_kind, for older trees.
+    try:
+        cur.execute("SELECT living FROM persons LIMIT 1")
+        cur.fetchall()
+    except Exception:
+        conn.rollback()
+        cur = conn.cursor()
+        cur.execute(f"SET search_path = {SCHEMA}, public")
+        cur.execute("ALTER TABLE persons ADD COLUMN living TEXT")
         conn.commit()
 
     cur.execute("""
@@ -239,7 +253,40 @@ def get_family_tree(conn, person_id: int) -> Dict[str, Any]:
 
 
 EDITABLE_FIELDS = frozenset({"birth_date", "death_date", "birth_place",
-                             "death_place", "burial_place", "bio"})
+                             "death_place", "burial_place", "bio", "living"})
+
+# What the keeper may type for `living`, and what is kept. An empty mark
+# (unknown, clear) hands the question back to the rule.
+LIVING_WORDS = {"yes": "yes", "living": "yes", "alive": "yes",
+                "no": "no", "deceased": "no", "dead": "no",
+                "unknown": None, "clear": None}
+
+#: born this many years ago or more, with no death recorded, is presumed
+#: deceased: the usual line for sharing a tree (FamilySearch's is 110).
+LIVING_YEARS = 110
+
+_YEAR = re.compile(r"\b(\d{4})\b")
+
+
+def is_living(person: Dict[str, Any], this_year: int = None) -> bool:
+    """Whether a person is treated as living, so their details stay home.
+
+    The keeper's mark wins. Unmarked, a person is deceased when the tree
+    holds a death (date or place) or a burial, or a birth year LIVING_YEARS
+    ago or more ("about 1880" reads as 1880); otherwise living. No dates at
+    all is living: the cautious side, and `edit person ID living no` says
+    otherwise.
+    """
+    mark = person.get("living")
+    if mark in ("yes", "no"):
+        return mark == "yes"
+    if person.get("death_date") or person.get("death_place") or person.get("burial_place"):
+        return False
+    m = _YEAR.search(person.get("birth_date") or "")
+    if m:
+        year = this_year or datetime.now().year
+        return int(m.group(1)) > year - LIVING_YEARS
+    return True
 
 
 def update_person_field(conn, person_id: int, field: str, value: str) -> bool:
@@ -247,6 +294,11 @@ def update_person_field(conn, person_id: int, field: str, value: str) -> bool:
     _gate.authorized("write")
     if field not in EDITABLE_FIELDS:
         raise ValueError(f"Field '{field}' is not editable. Allowed: {sorted(EDITABLE_FIELDS)}")
+    if field == "living":
+        word = (value or "").strip().lower()
+        if word not in LIVING_WORDS:
+            raise ValueError(f"living is one of: {', '.join(LIVING_WORDS)}")
+        value = LIVING_WORDS[word]
     cur = conn.cursor()
     # field is whitelist-checked above; values are parameterized.
     cur.execute(f"UPDATE persons SET {field} = %s, updated_at = CURRENT_TIMESTAMP "

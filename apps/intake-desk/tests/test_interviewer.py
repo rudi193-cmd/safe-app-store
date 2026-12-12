@@ -79,3 +79,21 @@ def test_the_domain_travels_with_the_profile_not_the_desk(tmp_path):
     assert clerk.domain == "municipal records"
     assert "Never speculate about intent." in clerk.brief()
     assert "Names Given Not Chosen" not in clerk.brief()
+
+
+def test_the_brief_carries_the_curator_s_sheet_after_the_rules(tmp_path):
+    sheet = "# Interview prep: Slappy\n\n1. What do you remember of Seward?\n"
+    brief = interviewer.load("riggs").brief(sheet)
+    rules, prep = brief.split(interviewer.PREP_HEAD)
+    assert "YOU DO NOT:" in rules and "Seward" not in rules
+    assert prep.strip() == sheet.strip()
+    assert "never use them to correct" in interviewer.PREP_HEAD
+    assert interviewer.load("riggs").brief("  \n") == interviewer.load("riggs").brief()
+
+    import app
+
+    (tmp_path / "sheet.md").write_text(sheet)
+    assert app.main(["--db", str(tmp_path / "d.db"), "brief", "--prep",
+                     str(tmp_path / "sheet.md")]) == 0  # fmt: skip
+    assert app.main(["--db", str(tmp_path / "d.db"), "brief", "--prep",
+                     str(tmp_path / "missing.md")]) == 2  # fmt: skip

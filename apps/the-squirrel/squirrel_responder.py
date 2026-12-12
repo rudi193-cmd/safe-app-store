@@ -111,6 +111,8 @@ def _dispatch_db(cmd, state, conn) -> str:
     if name == "bind fragment":    return fragment.cmd_bind_fragment(conn, cmd.args)
     if name == "find sources":     return source.cmd_find_sources(conn, cmd.args)
     if name == "export gedcom":    return gedcom.cmd_export_gedcom(conn, cmd.args)
+    if name == "export all":       return gedcom.cmd_export_all(conn, cmd.args)
+    if name == "export known":     return gedcom.cmd_export_known(conn, cmd.args)
     if name == "import gedcom":    return gedcom.cmd_import_gedcom(conn, cmd.args)
     if name == "status":           return control.cmd_status(conn, state)
     if name == "demo":             return demo.cmd_demo(conn, cmd.args)

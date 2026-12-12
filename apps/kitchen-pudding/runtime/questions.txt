@@ -1,0 +1,16 @@
+# Hob's questions for a family's cook, about a dish they make by hand: one a
+# line; a `then:` line is asked only after the question above it is
+# answered. Hob may add more, by the keeper's keep. Cooking is weekly:
+every: 7 days
+Which dish do people ask you to make, and who first made it for you?
+then: How did you learn it: watching, being told, or getting it wrong?
+When a recipe says "until it looks right", what does right look like?
+What do you never measure, and how do you know how much?
+then: What happens if you put in too much?
+What is the one step people get wrong when they try it without you?
+Which dish has changed since you first made it, and who changed it?
+What do you make for someone who is ill, or grieving, or new to the family?
+Is there a recipe nobody has written down? Tell it as you'd cook it.
+Which card or cookbook do you keep, and what is written in its margins?
+What did your kitchen smell like on a holiday when you were small?
+Who should have this recipe after you, and is there anything they must not change?

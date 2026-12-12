@@ -13,6 +13,8 @@ name: store
 #                 is guarded with skipUnless(node), and a skipped test still
 #                 exits 0, so the Python-only app-tests leg passes it by
 #                 skipping. This job runs it under Node and fails if it skipped.
+#   game        — Die-Namic (apps/game) on the willow its pin names, checked
+#                 out at that commit, with tesseract for the end-of-night page
 #   browser-resolver
 #               — marching-arts ships a second implementation of its
 #                 authorization resolver, in TypeScript on SQLite-WASM. This job
@@ -61,6 +63,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: stores/requirements.txt
 
       - name: Catalog gate
         run: python tools/catalog_lint.py --strict
@@ -164,11 +168,22 @@ jobs:
         # real asymmetric signing, so `pip install pytest` alone no longer
         # collects. The Nestor line in that file is commented out, so this
         # resolves to cryptography and nothing else.
+        #
+        # test_readiness_corpus.py / test_readiness_drift.py are the Forge's
+        # readiness seam (stores/readiness_corpus.py, tools/readiness_drift.py):
+        # the panel's coverage measured against an EXTERNAL control corpus, and
+        # the drift guard over the bearing tables. Listed here so the seam's
+        # UNIT tests run on every push — they build tmp corpora and need no
+        # external repo (their live tests skip when no corpus is injected, which
+        # is the default in this job). The seam run against the REAL corpus is a
+        # separate scheduled job (readiness-drift, below), because that one does
+        # need the corpus repo checked out. Neither imports fsrs or Nestor, so
+        # both collect under the cryptography-only install above.
         run: |
           python -m pip install --upgrade pip
           pip install pytest
           pip install -r stores/requirements.txt
-          python -m pytest tests/test_no_raw_soil_reads.py tests/test_no_fstring_schema_sql.py tests/test_no_inline_vault_root.py tests/test_no_unauthenticated_bind.py tests/test_promote_check.py tests/test_promote_check_record.py tests/test_vault_lint_vacuous_scan.py tests/test_tier_vocabulary.py tests/test_p1_keeping_records.py tests/test_p3_generated_catalog_fields.py tests/test_catalog_location.py tests/test_status_vocabulary_migration.py tests/test_catalog_top_level_keys.py tests/test_loose_repos.py tests/test_fleet_decisions.py tests/test_decisions_boot_nestor.py tests/test_sap_gate.py tests/test_seam.py tests/test_session.py tests/test_principal.py tests/test_quota.py -q
+          python -m pytest tests/test_no_raw_soil_reads.py tests/test_no_fstring_schema_sql.py tests/test_no_inline_vault_root.py tests/test_no_unauthenticated_bind.py tests/test_promote_check.py tests/test_promote_check_record.py tests/test_vault_lint_vacuous_scan.py tests/test_tier_vocabulary.py tests/test_p1_keeping_records.py tests/test_p3_generated_catalog_fields.py tests/test_catalog_location.py tests/test_status_vocabulary_migration.py tests/test_catalog_top_level_keys.py tests/test_loose_repos.py tests/test_fleet_decisions.py tests/test_decisions_boot_nestor.py tests/test_sap_gate.py tests/test_seam.py tests/test_session.py tests/test_principal.py tests/test_quota.py tests/test_readiness_corpus.py tests/test_readiness_drift.py -q
 
   app-tests:
     runs-on: ubuntu-latest
@@ -176,7 +191,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [ai-game-master, aristarchus, bureau, civics-check, field-acoustics,
+        app: [ai-game-master, aristarchus, bureau, catgrid, civics-check, field-acoustics,
               homestead-health, intake-desk,
               law-gazelle, marching-arts, playgate, terpsi-chat, the-squirrel,
               utety-chat]
@@ -200,6 +215,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # catgrid's daily board takes its seed from the one script's beacon
+      # (flatten F-14, F-16): the one script is checked out beside the store.
+      # A change that spans repos rides one branch name in each: take
+      # willow-memory/willow-bot's branch of this PR's name when it has one, else main.
+      - name: Which willow-bot
+        id: bot_ref
+        if: matrix.app == 'catgrid'
+        shell: bash
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/willow-memory/willow-bot "$BRANCH" >/dev/null; then
+            echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        if: matrix.app == 'catgrid'
+        with:
+          repository: willow-memory/willow-bot
+          ref: ${{ steps.bot_ref.outputs.ref }}
+          path: willow-bot
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
@@ -210,15 +248,21 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e libs/vault-paths      # shared vault-rooted path resolver (A5)
-          pip install -e libs/pg-sqlite-shim   # shared SQLite->Postgres shim (A5, law-gazelle)
-          pip install -e libs/subject-consent  # third-party consent axis (intake-desk)
+          pip install -e libs/vault-paths          # shared vault-rooted path resolver (A5)
+          pip install -e libs/pg-sqlite-shim       # shared SQLite->Postgres shim (A5, law-gazelle)
+          pip install -e libs/subject-consent      # third-party consent axis (intake-desk)
+          pip install -e libs/lattice-constants    # shared 23-cubed lattice geometry (P3)
+          pip install -e libs/safe-integration     # Protocol-based SAFE session/intake/identity (P0)
+          pip install -e libs/mcp-connect           # shared MCP stdio client (P1)
+          pip install -e libs/storage-backend       # SOIL storage Protocol (P2)
+          pip install -e libs/auth-gate             # AuthGate Protocol + signed headers (P4)
           pip install -r apps/${{ matrix.app }}/requirements.txt
           pip install pytest ${{ matrix.test-deps }}
 
       - name: Run tests
         working-directory: apps/${{ matrix.app }}
         env:
+          ONESCRIPT_HOME: ${{ github.workspace }}/willow-bot/one-script
           # Empty for every leg but playgate's, where it turns the chain
           # tests from "skip if Nestor is absent" into "fail if Nestor is
           # absent" — so this leg cannot go green having verified nothing.
@@ -265,6 +309,108 @@ jobs:
           python -m pytest tests/test_differential.py -q -rs | tee "$RUNNER_TEMP/bureau-diff.txt"
           if grep -qi "skipped" "$RUNNER_TEMP/bureau-diff.txt"; then
             echo "::error::the differential skipped in the job that exists to run it"
+            exit 1
+          fi
+
+  # catgrid's browser port, on bureau-differential's pattern and for its
+  # reason: the matrix leg skips the differential without node and exits 0, so
+  # this job runs it with node and fails if anything skipped.
+  catgrid-differential:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      # A change that spans repos rides one branch name in each: take
+      # willow-memory/willow-bot's branch of this PR's name when it has one, else main.
+      - name: Which willow-bot
+        id: bot_ref
+        shell: bash
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/willow-memory/willow-bot "$BRANCH" >/dev/null; then
+            echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=main" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v7
+        with:
+          repository: willow-memory/willow-bot
+          ref: ${{ steps.bot_ref.outputs.ref }}
+          path: willow-bot
+
+      - name: Differential against the Python core
+        working-directory: apps/catgrid
+        env:
+          ONESCRIPT_HOME: ${{ github.workspace }}/willow-bot/one-script
+        run: |
+          set -eo pipefail
+          node --version
+          python -m pip install --upgrade pip >/dev/null
+          pip install pytest
+          python -m pytest tests/test_differential.py tests/test_web.py -q -rs | tee "$RUNNER_TEMP/catgrid-diff.txt"
+          if grep -qi "skipped" "$RUNNER_TEMP/catgrid-diff.txt"; then
+            echo "::error::the differential skipped in the job that exists to run it"
+            exit 1
+          fi
+
+  # Die-Namic (apps/game) plays willow's add-ons where they live: its tests
+  # need a willow checkout, and only the one apps/game/willow.pin.json names.
+  # So this job reads the pin's commit, checks willow out at it, and runs the
+  # box's and the games' tests on it (box/willow_pin.py refuses a checkout
+  # whose files differ). The end-of-night test reads a handwritten page with
+  # willow's ocr add-on, so tesseract and ocr's requirements are installed
+  # here, and the job fails if they don't import: the reading path runs in CI,
+  # not only the one without it. And, as the differentials do, it fails if
+  # anything skipped.
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Which willow
+        id: pin
+        shell: bash
+        run: |
+          echo "commit=$(python -c 'import json; print(json.load(open("apps/game/willow.pin.json"))["commit"])')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: willow-memory/Willow
+          ref: ${{ steps.pin.outputs.commit }}
+          path: willow
+
+      - name: tesseract and ocr's requirements
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr
+          python -m pip install --upgrade pip >/dev/null
+          pip install pytest -r willow/adapters/deps/ocr/requirements.txt
+          python -c "import PIL, pypdf; print('ocr can read here')"
+
+      - name: The box and the games, on the pinned willow
+        env:
+          WILLOW_ROOT: ${{ github.workspace }}/willow
+        run: |
+          set -eo pipefail
+          python -m pytest apps/game/box apps/game/games -q -rs | tee "$RUNNER_TEMP/game.txt"
+          if grep -qi "skipped" "$RUNNER_TEMP/game.txt"; then
+            echo "::error::a test skipped in the job that exists to run it"
             exit 1
           fi
 
@@ -399,7 +545,15 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: npm ci
 
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ hashFiles('apps/marching-arts/browser/package-lock.json') }}
+
       - name: Install Chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         working-directory: apps/marching-arts/browser
         # Chromium only: the mechanisms under test are Chromium-shaped
         # (opfs-sahpool needs createSyncAccessHandle, which is DedicatedWorker-
@@ -407,6 +561,11 @@ jobs:
         # Firefox and WebKit would need their own expectations, not the same
         # ones run three times.
         run: npx playwright install --with-deps chromium
+
+      - name: Install Chromium system deps (cache hit)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        working-directory: apps/marching-arts/browser
+        run: npx playwright install-deps chromium
 
       - name: Build
         working-directory: apps/marching-arts/browser
@@ -485,8 +644,47 @@ jobs:
             exit 1
           fi
 
+  # Upstream-drift canary for the Forge's readiness seam. The seam pins a
+  # small set of hand-authored bearings to specific control IDs in an EXTERNAL
+  # corpus (rudi193-cmd/production-readiness-checklist) that re-syncs upstream;
+  # if a control is renumbered or retired, a bearing silently points at
+  # nothing. tools/readiness_drift.py catches that — but only against the real
+  # corpus, which lives in a separate repo, so it needs a second checkout.
+  #
+  # Scheduled + manual ONLY (never push/PR): drift is an UPSTREAM event, so
+  # gating a PR on it would let another repo's edit turn this repo's merges
+  # red. Deliberately NOT in the `test` aggregate's `needs` for the same
+  # reason — and because a job that skips on push would skip the aggregate
+  # with it (a skipped required check breaks branch protection). This is a
+  # canary that goes red on the daily run when upstream drifts, not a gate.
+  #
+  # The corpus repo is public (verified), so the default GITHUB_TOKEN checks
+  # it out with no secret. `contents: read` (the workflow default) suffices.
+  # `--strict` is fail-closed: a drifted ID exits non-zero and reddens the run.
+  readiness-drift:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: safe-app-store
+      - uses: actions/checkout@v7
+        with:
+          repository: rudi193-cmd/production-readiness-checklist
+          path: production-readiness-checklist
+      - name: Readiness bearing-drift guard
+        # Stdlib-only (readiness_corpus.py is stdlib at import; the tool
+        # spec-loads it), so no Python setup or pip install is needed.
+        run: |
+          cd safe-app-store
+          python3 tools/readiness_drift.py \
+            --corpus ../production-readiness-checklist --strict
+
   # Aggregate gate: branch protection requires a single check named "test"
   # across the whole fleet. Green only when every gate and app suite is.
+  # readiness-drift is intentionally absent: it is a scheduled canary, not a
+  # merge gate, and it does not run on push/PR at all (see its comment above).
   test:
     needs: [gates, app-tests, forge-tests, browser-resolver, browser-mechanisms]
     runs-on: ubuntu-latest
