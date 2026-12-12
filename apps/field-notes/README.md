@@ -17,3 +17,6 @@ No Willow checkout, Postgres, or network required — the TUI stores notes in
 The launcher creates a local virtualenv, installs requirements, and starts the
 app. The Willow-backed `notes_db.py` backend is optional and only activates
 when a Willow checkout is present (`WILLOW_CORE`).
+
+What it doesn't do yet, as a notebook kept for the future, is in
+[docs/OPEN.md](docs/OPEN.md).

@@ -1,0 +1,57 @@
+{
+ "about": "What a person's notebook box runs: their Field Notes, one markdown file a note by the app's export_notes.py, mirrored in at start and again at refresh; Hanz, the app's own voice, who teaches seeing, asking one small question a day about what they noticed; and what lets a notebook kept for years outlast its writer: a checked backup, a restore drill and three-two-one. Nothing in it leaves the machine.",
+ "base": {
+  "markdown": "Each note as the text it shows, its title a heading, the days it was written and changed beneath it.",
+  "clauses": "A long note one sentence a passage, so an answer lands on the sentence that noticed.",
+  "index-cache": "Keeps the box's index beside it and rebuilds only what moved; start, refresh and ask use it.",
+  "batch-ask": "Narrows which passages the kernel's rank looks at, from the kept index: ask loads it.",
+  "persona-card": "Hanz, the notebook's own voice from the app's personas.py, compiled the same every time: suggest and the daily question speak in it.",
+  "memoir": "One small question a day about what they noticed, the answers kept in their own folder, in their own words.",
+  "on-this-day": "What they noticed on this date in earlier years: a notebook's best reader is its writer, later.",
+  "first-mention": "When a place, a person or a bird first turns up in the notebook, and the line that does.",
+  "people": "Everyone the notes name, and every line each is on.",
+  "place-names": "Every place the notes name, and the lines that name it.",
+  "timeline": "One place, or one person, as a dated line of what was noticed.",
+  "fuzzy-dates": "Dates a note by its month or season when no day is written, never guessing a day.",
+  "what-changed": "What's new, changed or gone in the notebook since the last check.",
+  "why-not": "When the answer is 'not enough to say', which words found nothing, so nothing is made up.",
+  "privacy": "Hides phone numbers, emails, card, bank and ID numbers and keys in what ask and run print: a notebook catches those too.",
+  "seals-waiting": "What waits on the person's seal, read from the record with no row added.",
+  "digest": "One page of what the box needs: seals waiting, answers gone stale.",
+  "box-health": "One line: files the box can't read, and when its record was last checked.",
+  "backup": "The box and its record in one checked zip, never beside the key: a notebook is one file on one machine until it's this.",
+  "restore-drill": "A backup restored into scratch and checked there, so the person knows it restores.",
+  "three-two-one": "How many verified copies of the box exist and where, held to three copies on two kinds of storage, one away from home."
+ },
+ "allow": {
+  "local-model": "A model on this machine suggests an answer in Hanz's voice, and drafts the daily follow-up; nothing leaves.",
+  "in-process": "A model loaded in its own process, no server; needs its weights and a package installed.",
+  "photos": "Photos' dates, places and captions from their own metadata: what was noticed, seen; needs Pillow installed.",
+  "ocr": "A paper notebook's scanned pages as text; needs Tesseract installed, so it is the person's to install.",
+  "notes": "An Obsidian or Logseq vault, links and tags kept.",
+  "jrnl": "A jrnl journal, dated entries.",
+  "places": "KML, GeoJSON and GPX files, a place a passage: where the walk went.",
+  "subtitles": "A voice memo transcribed (.vtt, .srt), cited by timestamp: a note spoken, not written."
+ },
+ "house": {
+  "mirror": {
+   "into": "notebook",
+   "needs": [
+    "notes"
+   ],
+   "steps": [
+    [
+     "markdown",
+     "mirror",
+     "--from",
+     "{archive}/notes",
+     "--to",
+     "{to}"
+    ]
+   ]
+  },
+  "voice": "personas/hanz.md",
+  "interviewer": "You are asking a person about what they noticed, for their own notebook. Ask one short follow-up question about what they just said: the detail, who else was there, what they nearly walked past, how long it took. One line, ending with a question mark. Never interpret it for them, never tell them what it meant, and say nothing but the question.",
+  "questions": "questions.txt"
+ }
+}

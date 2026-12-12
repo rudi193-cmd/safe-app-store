@@ -1,0 +1,16 @@
+# story: what the archive is for, how it's run, and who it asks.
+../README.md
+../SPEC.md
+../SAFE_OS_NASA_PROPOSAL.md
+../SAFE_OS_NASA_FULL.md
+../CONTRIBUTING.md
+../DEVELOPMENT.md
+../NOTICE.md
+../docs/SPONSORS.md
+../artifacts/riggs-archive/AGENT_PROFILE.md
+../site/README.md
+../supabase/README.md
+../.github/ISSUE_TEMPLATE/historical-rally.yml
+../.github/ISSUE_TEMPLATE/rally-submission.yml
+../personas.py
+../safe-app-manifest.json
