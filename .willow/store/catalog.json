@@ -232,9 +232,9 @@
     },
     {
       "id": "game",
-      "name": "SAFE Game",
-      "description": "SAFE framework game app.",
-      "status": "stalled",
+      "name": "Die-Namic",
+      "description": "Where Die-Namic is built: the game box an AI game master keeps a table in, on willow's add-ons pinned by hash. Its first engine, Jane GM, is archived whole inside.",
+      "status": "building",
       "path": "apps/game",
       "tier": "playground",
       "majors": [
@@ -310,9 +310,9 @@
     {
       "id": "ratatosk",
       "name": "Ratatosk",
-      "description": "Sovereign Claude Code replacement. Direct Anthropic API, full tool loop, JSONL sessions, MCP client, Grove-wired. Yours to run. Yours to keep.",
+      "description": "Platform session runtime — sovereign Claude Code replacement. PROMOTED 2026-09-07 to willow-memory/ratatosk (willow-ratatosk 1.2.0 on PyPI). Playground launcher repointed; canonical package owns the runtime.",
       "author": "USER",
-      "status": "building",
+      "status": "gated",
       "path": "apps/ratatosk",
       "tier": "playground",
       "majors": [
@@ -485,6 +485,26 @@
       ]
     },
     {
+      "id": "marching-arts-shell",
+      "name": "Marching Arts Shell (placeholder)",
+      "description": "The P4 browser chassis for marching-arts: shell, storage seam, offline, generated mark. No capability inside it — what goes there is the open question P4 is blocked on.",
+      "status": "building",
+      "version": "0.1.0",
+      "path": "apps/marching-arts-shell",
+      "tier": "playground",
+      "majors": [
+        "node"
+      ],
+      "tags": [
+        "marching",
+        "shell",
+        "pwa",
+        "offline",
+        "local-first",
+        "design"
+      ]
+    },
+    {
       "id": "field-acoustics",
       "name": "Field Acoustics",
       "description": "Design-time acoustic model for marching drill — what the audience actually hears when the form turns in. Python model plus a dependency-free TypeScript kernel, held together by a five-tier differential suite. Nothing else in the category models acoustics.",
@@ -506,7 +526,7 @@
     },
     {
       "id": "jarvis",
-      "name": "Jarvis",
+      "name": "Willow",
       "description": "Voice-first browser assistant with an indexed fact store. Hold to talk, replies read back, facts remembered between sessions: corrections filed beside the record, absence stored as a value, provenance propagated by min(). Bring-your-own-key, and the conversation goes to Anthropic.",
       "status": "gated",
       "version": "0.1.0",
@@ -526,7 +546,7 @@
     {
       "id": "band-camp-arcade",
       "name": "Band Camp Arcade",
-      "description": "Five small, silly, entirely local browser toys for marching band kids: a tuning-drone endurance timer, a pit-crew drag game, a uniform-misery tracker, a shuffled sectional bingo card, and a satirical caption-score roast generator. No accounts, no network calls.",
+      "description": "Six small, silly, entirely local browser toys for marching band kids: a tuning-drone endurance timer, a pit-crew drag game, a uniform-misery tracker, a shuffled sectional bingo card, a satirical caption-score roast generator, and a drum-major-commands memory game. No accounts, no network calls.",
       "status": "gated",
       "version": "0.1.0",
       "path": "apps/band-camp-arcade",
@@ -546,7 +566,7 @@
     {
       "id": "playgate",
       "name": "Nest Playgate",
-      "description": "Kid catalog and parent inbox for approving Waydroid app installs. Loopback host, append-only disposition log with a reason required to grant as well as to refuse, SHA256-verified adb install, and an interruption record on every catalog entry carrying assumed/fitted/measured provenance.",
+      "description": "Kid catalog and parent inbox for approving Waydroid app installs. Loopback host, hash-chained append-only disposition log (verified by Nestor, injected) with a reason required to grant as well as to refuse, SHA256-verified adb install, and an interruption record on every catalog entry carrying assumed/fitted/measured provenance.",
       "status": "building",
       "version": "0.2.0",
       "path": "apps/playgate",
@@ -578,6 +598,231 @@
         "kitchen",
         "provenance",
         "local-first"
+      ]
+    },
+    {
+      "id": "bureau",
+      "name": "Bureau",
+      "description": "A Bureaucracy homage at UTETY. You attended a lecture you did not sign up for; six documents would resolve it and four offices each hand you something that looks like one of them. Every rule is individually reasonable, the requirement graph is closed, and the deadlock is proved by fixpoint rather than asserted.",
+      "status": "gated",
+      "version": "0.1.0",
+      "path": "apps/bureau",
+      "tier": "playground",
+      "majors": [
+        "python",
+        "node"
+      ],
+      "tags": [
+        "game",
+        "text-adventure",
+        "utety",
+        "local-first",
+        "stdlib-only"
+      ]
+    },
+    {
+      "id": "catgrid",
+      "name": "catgrid",
+      "description": "A seeded logic grid: one cat in every row, column and region, no two touching (the Queens / Star Battle family, after Meowdoku, without the ads). Every board comes from a seed and has exactly one answer; hints are free once and earned by Jeles trivia; Gerald's napkin words hide under some boards. Plays on the-table as a GameSession.",
+      "status": "building",
+      "version": "0.1.0",
+      "path": "apps/catgrid",
+      "tier": "playground",
+      "majors": [
+        "python",
+        "node"
+      ],
+      "tags": [
+        "game",
+        "puzzle",
+        "deterministic",
+        "local-first",
+        "stdlib-only"
+      ]
+    },
+    {
+      "id": "terpsi-chat",
+      "name": "Terpsi Chat (schema exploration)",
+      "description": "Schema and gates for messaging between under-18s in a youth-arts org. Adults and minors are separate tables, so a channel's foreign keys decide who may appear in it; a private adult-minor channel has no representable form. A design exploration with working enforcement, superseded in named parts by terpsi-music's lane model — README carries the table saying which parts to take.",
+      "status": "gated",
+      "version": "0.1.0",
+      "path": "apps/terpsi-chat",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "schema",
+        "safeguarding",
+        "minors",
+        "sqlite",
+        "stdlib-only",
+        "exploration"
+      ]
+    },
+    {
+      "id": "the-forge",
+      "name": "The Forge",
+      "description": "SAFE-native, multi-tenant app-building playground. Design-phase scaffold - see docs/design/the-forge.md (D1-D13) for the architecture.",
+      "status": "gated",
+      "version": "0.1.0",
+      "path": "apps/the-forge",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "app-builder",
+        "multi-tenant",
+        "meta",
+        "design-phase"
+      ]
+    },
+    {
+      "id": "aristarchus",
+      "name": "Aristarchus",
+      "description": "Decision memory that keeps the lineage and the rejections - never vs. not-yet as schema. Test-build of Nestor's decision-memory design.",
+      "status": "building",
+      "path": "apps/aristarchus",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "memory",
+        "decisions",
+        "provenance",
+        "nestor"
+      ]
+    },
+    {
+      "id": "intake-desk",
+      "name": "The Intake Desk",
+      "description": "Takes an unverified human account, keeps it whole, breaks out the claims inside it, and refuses to publish anything on the word of the person who filed it. Write-once verbatim statements, claims anchored by span, consent as a hash-chained subject-consent record, and an egress gate that fails closed.",
+      "status": "building",
+      "version": "0.1.0",
+      "path": "apps/intake-desk",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "oral-history",
+        "provenance",
+        "consent",
+        "local-first",
+        "governance"
+      ]
+    },
+    {
+      "id": "homestead-health",
+      "name": "Homestead Health",
+      "description": "Family health records the household holds itself — module three on Homestead · Affairs, pinning homestead.keep. PROMOTED 2026-08-18 into its own repo (rudi193-cmd/homestead-health), the law-gazelle → homestead-law path. All 9 gates green; 139 tests; library-clean; verified_by=sean ≠ author=vishwakarma. Bootstrapped 0.0.1, release-please cuts v0.1.0.",
+      "status": "gated",
+      "version": "0.0.1",
+      "path": "apps/homestead-health",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "health",
+        "records",
+        "homestead",
+        "local-first",
+        "rungs"
+      ]
+    },
+    {
+      "id": "ai-game-master",
+      "name": "AI Game Master",
+      "description": "Blueprint for an AI Game Master's campaign vault — schemas + bootstrap, never a campaign. A yes-and bookkeeper, not a rules referee: the machine proposes and remembers; a named human seals canon. Built from fleet organs (Nestor ledger, terpsi seal, Jeles corpus).",
+      "author": "USER / Claude",
+      "status": "building",
+      "path": "apps/ai-game-master",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "ttrpg",
+        "game-master",
+        "ledger",
+        "canon",
+        "blueprint"
+      ]
+    },
+    {
+      "id": "game-lab",
+      "name": "Game Lab",
+      "description": "Reference companion to AI Game Master: the games that engine can run, each with official cited rules, a stdlib self-play reference simulator, and a measured N=500 null-model baseline. Two findings it exists to show — an identical competent policy reveals turn-order structure random seating hides, and N=500 answers differ from N=100. Every number traces to a real run.",
+      "author": "USER / Claude",
+      "status": "seeded",
+      "path": "apps/game-lab",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "games",
+        "simulation",
+        "baselines",
+        "reference",
+        "provenance"
+      ]
+    },
+    {
+      "id": "the-table",
+      "name": "The Table",
+      "description": "A thin AI Game Master spine: a GameSession protocol (reset/observe/legal_moves/step/is_terminal/result) any game implements, plus a first adapter over bureau's real Session. Walking skeleton — the contract and one working game behind it, nothing more.",
+      "author": "USER / Claude",
+      "status": "building",
+      "path": "apps/the-table",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "games",
+        "game-master",
+        "protocol",
+        "local-first"
+      ]
+    },
+    {
+      "id": "repo-astrology",
+      "name": "Repo Astrology",
+      "description": "An interactive night-sky star map of 29 starred GitHub repos arranged into themed constellations, with a fortune-telling oracle and a ridiculous developer personality profile. Pure display, no storage, no network.",
+      "author": "USER",
+      "status": "seeded",
+      "path": "apps/repo-astrology",
+      "tier": "playground",
+      "majors": [
+        "browser"
+      ],
+      "tags": [
+        "fun",
+        "visualization",
+        "github",
+        "browser"
+      ]
+    },
+    {
+      "id": "pitch-qa",
+      "name": "Pitch QA",
+      "description": "Checks a pitch package against its ready checklist and its sources, using Willow's claim-check, quotes, pair-drift and contradictions. Reads only and reports; the person ratifies. Spec and a first trial on the Franklin pitch; nothing built yet.",
+      "author": "USER",
+      "status": "seeded",
+      "path": "apps/pitch-qa",
+      "tier": "playground",
+      "majors": [
+        "python"
+      ],
+      "tags": [
+        "research",
+        "provenance",
+        "sources",
+        "pitches"
       ]
     }
   ]

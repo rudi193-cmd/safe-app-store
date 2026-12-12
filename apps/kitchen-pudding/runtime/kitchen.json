@@ -1,0 +1,61 @@
+{
+ "about": "What a family's kitchen box runs: the recipes kitchen-pudding keeps, each with its correction log beside it, mirrored in at start and again at refresh; the cook's hands put into words, a question at a time; and what lets the recipes outlast the cook: a checked backup, a printed copy a relative keeps, and sealed answers sent between relatives. Each box is one keeper's, on their own machine.",
+ "base": {
+  "json-paths": "Each recipe as dotted lines, its correction log beside it as its own: the original is never hidden behind what was corrected.",
+  "index-cache": "Keeps the box's index beside it and rebuilds only what moved, so a question at the stove doesn't wait; start, refresh and ask use it.",
+  "batch-ask": "Narrows which passages the kernel's rank looks at, from the kept index: ask loads it.",
+  "persona-card": "Hob, the kitchen's voice, compiled the same every time, its hash on the keeper's record: suggest and the interview speak in it.",
+  "memoir": "Asks the cook a question at a time and keeps their answers in their own folder, in their own words: the recipe as their hands know it.",
+  "people": "Everyone the recipes and the cook's answers name, and every line each is on: whose recipe it was.",
+  "first-mention": "When a recipe or a name first turns up, and the line that does: how far back a dish goes.",
+  "duplicates": "The same recipe kept twice, so two cousins' copies are seen as one dish.",
+  "kept-clash": "Two relatives' versions that disagree, both kept side by side, neither overwritten.",
+  "share": "A sealed answer sent from one relative to another, checkable by both: how a recipe travels, never the box.",
+  "print": "An answer as a printable page with its sources, --large for big type: the copy a relative keeps without any software.",
+  "what-changed": "What's new, corrected or gone in the recipes since the last check, as fingerprint rows.",
+  "why-not": "When the answer is 'not enough to say', which words found nothing, so no quantity is made up.",
+  "seals-waiting": "What waits on the keeper's seal, read from the record with no row added.",
+  "digest": "One page of what the box needs from its keeper: seals waiting, answers gone stale.",
+  "privacy": "Hides phone numbers, emails, card, bank and ID numbers and keys in what ask and run print: a recipe card can carry a phone number in its margin.",
+  "box-health": "One line: files the box can't read, and when its record was last checked.",
+  "fixity": "The recipes hashed again now and then, the hashes on the record, so a file changed with no correction is caught.",
+  "backup": "The box and its record in one checked zip, never beside the key: the recipes outlast the machine.",
+  "restore-drill": "A backup restored into scratch and checked there, so the keeper knows it restores before the day it's needed.",
+  "three-two-one": "How many verified copies of the box exist and where, held to three copies on two kinds of storage, one away from home."
+ },
+ "allow": {
+  "local-model": "A model on this machine suggests an answer in Hob's voice, and drafts the interview's follow-up; nothing leaves.",
+  "in-process": "A model loaded in its own process, no server; needs its weights and a package installed.",
+  "photos": "Photos of the cards and the dishes, their dates, places and captions from their own metadata: the card is the heirloom; needs Pillow installed.",
+  "ocr": "The handwriting on a scanned card as text, beside the scan; needs Tesseract installed, so it is the keeper's to install.",
+  "pdf": "A church or school cookbook scanned to PDF, its text; needs pypdf installed.",
+  "subtitles": "A video of the cook at the stove, transcribed (.vtt, .srt), cited by timestamp.",
+  "markdown": "Recipes and stories the keeper wrote down themselves.",
+  "notes": "An Obsidian or Logseq vault where recipes were kept before this one.",
+  "google-keep": "Google Keep's export: the recipe someone texted themselves a note of.",
+  "mail": "A .eml or .mbox export: the recipe a sister emailed, sender and date kept.",
+  "sms": "Phone texts, from an Android backup or an iPhone's copy: 'how long does the bread go in for?' kept as dated lines.",
+  "food-log": "What was cooked, and when, as dated lines."
+ },
+ "house": {
+  "mirror": {
+   "into": "kitchen",
+   "needs": [
+    "recipes"
+   ],
+   "steps": [
+    [
+     "json-paths",
+     "mirror",
+     "--from",
+     "{archive}/recipes",
+     "--to",
+     "{to}/recipes"
+    ]
+   ]
+  },
+  "voice": "personas/hob.md",
+  "interviewer": "You are interviewing a family's cook about a recipe they make by hand, so it can be made after them. Ask one short follow-up question about what they just said: what it looks, smells, sounds or feels like when it is right, what their hands do, or who taught them. One line, ending with a question mark. Never correct them, never suggest a quantity, and say nothing but the question.",
+  "questions": "questions.txt"
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "app_id": "the-forge",
+  "majors": [
+    "python"
+  ],
+  "relation": null,
+  "anchor": null,
+  "location": "apps/the-forge",
+  "maker": "USER",
+  "lane": null,
+  "state": "gated",
+  "notes": "PROMOTED 2026-09-03 into its own repo, forge-play/Forge (a greenfield home; the extraction's history stayed at rudi193-cmd/Forge on purpose), published on PyPI as forge-play 0.1.0. Per the promoted siblings (homestead-health, homestead-law, homestead-ledger), the apps/the-forge playground copy \u2014 the sandbox/build spine, bite 0 \u2014 stays on disk and this record still points to it; the promotion record is stores/python/promoted/the-forge.json. Gate passed all 9 (promote_check --record): author=vishwakarma, verified_by=rudi193 (verified_by != author, floor tier \u2014 no trust block yet; the Forge's tools/promotion_trust.py produces one and the ratifying half is the verifier's act), host=safe-app-store, semantic_seam=forge.checkpoint_memory:CheckpointMemory, library-clean, inversion clean (the host is injected, never imported), 329 tests green in the extracted repo. HOST REPOINTED 2026-08-18: the 17 store-side copies of the engine are archived in stores/_forge_extracted/ and stores/readiness_corpus.py's `assess` imports forge.measure_panel from the installed package; willow-mcp took forge-play as a dependency on 2026-09-03. Design: the founding docs live with the engine now (forge-play/Forge, docs/design/)."
+}
