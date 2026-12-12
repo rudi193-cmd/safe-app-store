@@ -52,7 +52,12 @@ def _families(relationships):
     return fam, fam_ids, child_to_famc
 
 
-def build_gedcom_lines(persons: List[Dict], relationships: List[Dict]) -> List[str]:
+def build_gedcom_lines(persons: List[Dict], relationships: List[Dict],
+                       withheld=frozenset()) -> List[str]:
+    """The GEDCOM for these persons. A person whose id is in WITHHELD (the
+    living, by default) keeps their name and place in the tree, and nothing
+    else: no birth, death or burial, and `RESN privacy`, GEDCOM's own word
+    for a record whose details are held back."""
     now = datetime.utcnow()
     lines = [
         "0 HEAD", "1 SOUR TheSquirrel", "2 VERS 2.0",
@@ -68,15 +73,17 @@ def build_gedcom_lines(persons: List[Dict], relationships: List[Dict]) -> List[s
         parts = p["full_name"].rsplit(" ", 1)
         if len(parts) == 2:
             lines += [f"2 GIVN {parts[0]}", f"2 SURN {parts[1]}"]
-        if p.get("birth_date") or p.get("birth_place"):
+        if pid in withheld:
+            lines.append("1 RESN privacy")
+        elif p.get("birth_date") or p.get("birth_place"):
             lines.append("1 BIRT")
             if p.get("birth_date"):  lines.append(f"2 DATE {p['birth_date']}")
             if p.get("birth_place"): lines.append(f"2 PLAC {p['birth_place']}")
-        if p.get("death_date") or p.get("death_place"):
+        if pid not in withheld and (p.get("death_date") or p.get("death_place")):
             lines.append("1 DEAT")
             if p.get("death_date"):  lines.append(f"2 DATE {p['death_date']}")
             if p.get("death_place"): lines.append(f"2 PLAC {p['death_place']}")
-        if p.get("burial_place"):
+        if pid not in withheld and p.get("burial_place"):
             lines += ["1 BURI", f"2 PLAC {p['burial_place']}"]
         # FAMC — how this person is a child of each family they belong to.
         for fid, pedi, note in child_to_famc.get(pid, []):
@@ -100,10 +107,19 @@ def build_gedcom_lines(persons: List[Dict], relationships: List[Dict]) -> List[s
     lines.append("0 TRLR")
     return lines
 
-def export(conn, output_path: Path) -> int:
+def living_ids(persons: List[Dict]) -> frozenset:
+    """The ids of the persons treated as living (db.persons.is_living)."""
+    from db.persons import is_living
+    return frozenset(p["id"] for p in persons if is_living(p))
+
+
+def export(conn, output_path: Path, with_living: bool = False) -> int:
+    """Write the tree to OUTPUT_PATH; returns how many persons it holds.
+    The living's details stay home unless WITH_LIVING."""
     import db.persons as persons_db
     persons = persons_db.all_persons(conn)
     rels = persons_db.all_relationships(conn)
-    lines = build_gedcom_lines(persons, rels)
+    withheld = frozenset() if with_living else living_ids(persons)
+    lines = build_gedcom_lines(persons, rels, withheld)
     output_path.write_text("\n".join(lines), encoding="utf-8")
     return len(persons)

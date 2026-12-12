@@ -1,5 +1,44 @@
 # Changelog — The Squirrel
 
+## Unreleased
+
+- **An elder's words kept from machines** (2026-12-05): on osier d357c76,
+  a grant may say `--not-to cloud` or `--not-to assistants`, the elder's
+  own or that of anyone their story names; `suggest` asks no model that
+  would be given those words, and the Provider never serves them.
+- **The tree lists who a story may be about** (2026-12-05): `@squirrel:
+  export known` (gated as an export, so Jeles is denied it) writes every
+  person in the tree with the other names they go by, as Willow's
+  consent-register `known --from` reads them; sealed by the keeper, a
+  story mentioning any of them waits on that person's say. On osier
+  7f6e9aa. The runtime's tests take a story about Hazel from in the box,
+  to held back by the tree's listing, to let in by her sealed death.
+- **A story waits on the people it names** (2026-12-05): on osier
+  d023d23 (Willow main 8d5de2a), each person an elder's answer names holds it back until their
+  own grant, their sealed death, or the keeper's sealed word that it
+  isn't about them. The runtime's tests take a story about cousin Tobias
+  from held back to asked, by his own grant.
+- **An elder's words come in only by their grant** (2026-12-05): on osier
+  dcc482d, a narrator's answers come into the keeper's box only through
+  `bring --as narrators`, and only what their consent-register grant lets
+  out; a grant can wait until after their death, which the keeper seals,
+  and a withdrawal reaches the box at `refresh`. The runtime's tests take
+  Gran Acorn's answer from held back, to waiting on her death, to asked.
+- **Living people stay home** (2026-12-05): a `living` mark on a person
+  (`edit person ID living yes|no|clear`), and unmarked, a rule from the
+  dates (no death or burial, born under 110 years ago, or no dates at all).
+  `export gedcom` and `export all` keep a living person's name and place in
+  the tree and leave out their dates, places, bio, memorial, sources,
+  events, media and stash; the GEDCOM says `RESN privacy`. `with living`
+  (`--with-living`) takes everything. The journal still leaves as written.
+- **`export all`** (2026-12-02): everything the Squirrel keeps, as plain
+  files: the GEDCOM, every family table as JSON Lines (the stash with its
+  confidence, sources, events, media), and the journal. Gated as an export,
+  never written over. `@squirrel: export all`, or `python export_all.py`.
+- **A runtime on osier** (2026-12-02): `runtime/`, the Squirrel as an osier
+  house: the export mirrored into a keeper's Willow box, Jeles's voice, an
+  elder's questions. No runtime code of its own; osier by its pin.
+
 ## 2.1.0 — 2026-07-16 · the front-facing release
 
 The flagship bar, cleared: zero Willow, zero Postgres, zero network.

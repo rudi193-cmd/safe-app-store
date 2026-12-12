@@ -77,6 +77,33 @@ def test_regrant_after_revoke_permits_again(tmp_path):
     assert permitted(tmp_path, "subj-1", "local_only") is True
 
 
+def test_a_grant_that_ends_denies_from_its_day_on(tmp_path):
+    from datetime import date
+
+    grant(tmp_path, "s1", "taker_credit", "parent: jo", ends="2029-05-01")
+    assert permitted(tmp_path, "s1", "taker_credit", today=date(2029, 4, 30))
+    assert not permitted(tmp_path, "s1", "taker_credit", today=date(2029, 5, 1))
+    assert not permitted(tmp_path, "s1", "taker_credit", today=date(2030, 1, 1))
+    # come of age, their own grant stands with no end
+    grant(tmp_path, "s1", "taker_credit", "s1")
+    assert permitted(tmp_path, "s1", "taker_credit", today=date(2030, 1, 1))
+    rows = [json.loads(x) for x in (tmp_path / "consent.jsonl").read_text().splitlines()]
+    assert rows[0]["ends"] == "2029-05-01" and "ends" not in rows[1]
+
+
+def test_a_grant_without_ends_is_written_as_it_always_was(tmp_path):
+    grant(tmp_path, "s1", "local_only", "op")
+    row = json.loads((tmp_path / "consent.jsonl").read_text())
+    assert set(row) == {"subject_id", "scope", "status", "granted_by", "at",
+                        "prev_hash", "hash"}
+
+
+def test_ends_is_a_day(tmp_path):
+    with pytest.raises(SubjectConsentError, match="ends is a day"):
+        grant(tmp_path, "s1", "taker_credit", "parent", ends="when grown")
+    assert not permitted(tmp_path, "s1", "taker_credit")
+
+
 def test_grant_rejects_unknown_scope(tmp_path):
     with pytest.raises(SubjectConsentError):
         grant(tmp_path, "subj-1", "telepathy", OWNER)

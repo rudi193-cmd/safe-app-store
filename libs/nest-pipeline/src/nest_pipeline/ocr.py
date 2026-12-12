@@ -12,15 +12,29 @@ Supported:
 """
 from __future__ import annotations
 
+import logging
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".tiff", ".tif", ".bmp", ".webp"}
 PDF_SUFFIX = ".pdf"
 OFFICE_SUFFIXES = {".docx"}
 # Anything we can read as UTF-8 and hand to the classifier as-is. Source code
 # counts: a .py / .sh / .jsx file is text the LLM can categorise (code, config…).
+#
+# A suffix missing from this set is not "skipped" — it never enters the walk at
+# all, so it lands in no counter: not extracted, not failed, not skipped. That
+# makes an omission here invisible rather than noisy, which is the opposite of
+# how the rest of this module fails.
+#
+# Found in exactly that way: .jsonl was excluded while .json was accepted,
+# though both are plain UTF-8. Nothing reported it — the files simply never
+# entered the walk. Seal ledgers are written as .jsonl, so a Nest could not
+# read its own sibling's records and had no counter saying so.
 TEXT_SUFFIXES = {
-    ".txt", ".md", ".csv", ".rst", ".tex", ".lean", ".json", ".yaml", ".yml",
+    ".txt", ".md", ".csv", ".rst", ".tex", ".lean", ".json", ".jsonl",
+    ".yaml", ".yml",
     ".py", ".sh", ".js", ".jsx", ".ts", ".tsx", ".html", ".xml",
     ".toml", ".ini", ".cfg", ".log", ".sql",
 }
@@ -61,25 +75,37 @@ def _ocr_image(path: Path) -> tuple[str, str]:
 
 
 def _extract_pdf(path: Path) -> tuple[str, str]:
+    """A PDF's text, one page at a time, so memory stays about one page's
+    worth however long the PDF is. Rendering every page of a scanned book
+    at once (300 pages at 200 dpi is over 3 GB) once filled a 14 GB machine
+    and froze it; a page's text layer is freed as soon as it is read."""
     # Try pdfplumber first (native text layer)
     try:
         import pdfplumber
+        pages = []
         with pdfplumber.open(path) as pdf:
-            pages = [p.extract_text() or "" for p in pdf.pages]
+            for page in pdf.pages:
+                pages.append(page.extract_text() or "")
+                page.close()  # its cached objects go with it
         text = "\n\n".join(pages).strip()
         if text:
             return text, "pdfplumber"
     except ImportError:
         pass
     except Exception:
-        pass
+        logger.debug("pdfplumber failed for %s", path, exc_info=True)
 
-    # Fallback: pdf2image + tesseract (scanned PDFs)
+    # Fallback: pdf2image + tesseract (scanned PDFs), a page rendered, read
+    # and let go before the next
     try:
-        from pdf2image import convert_from_path
+        from pdf2image import convert_from_path, pdfinfo_from_path
         import pytesseract
-        images = convert_from_path(str(path), dpi=200)
-        pages = [pytesseract.image_to_string(img) for img in images]
+        count = int(pdfinfo_from_path(str(path))["Pages"])
+        pages = []
+        for n in range(1, count + 1):
+            for img in convert_from_path(str(path), dpi=200, first_page=n, last_page=n):
+                pages.append(pytesseract.image_to_string(img))
+                img.close()
         text = "\n\n".join(pages).strip()
         return text, "pdf2image+tesseract"
     except ImportError:

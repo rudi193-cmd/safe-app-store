@@ -85,6 +85,10 @@ def cmd_edit_person(conn, args: list) -> str:
     value = " ".join(args[2:])
     if field not in persons_db.EDITABLE_FIELDS:
         return result_block("edit person", f"Unknown field `{field}`.")
-    if not persons_db.update_person_field(conn, person_id, field, value):
+    try:
+        found = persons_db.update_person_field(conn, person_id, field, value)
+    except ValueError as e:  # a living mark that isn't one of its words
+        return result_block("edit person", str(e))
+    if not found:
         return result_block("edit person", f"No person with id={person_id}")
     return result_block("edit person", f"✓ person {person_id} → `{field}` = `{value}`")

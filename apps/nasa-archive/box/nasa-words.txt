@@ -1,0 +1,6 @@
+rally = rallies, gallery, rideout, ride, run
+club = clubs, scooter
+where = city, state, country
+photos = photo, photographer
+patch = patches
+story = stories, notable

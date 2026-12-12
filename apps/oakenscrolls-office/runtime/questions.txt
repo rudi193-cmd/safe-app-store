@@ -1,0 +1,16 @@
+# Oakenscroll's review: a person's look back over their own calls. One a
+# line; a `then:` line is asked only after the question above it is
+# answered. The professor may add more, by the person's keep.
+every: 7 days
+Which claim on your ledger are you surest of right now, and what would change your mind?
+then: When did you last look for something that would?
+Name a call you got wrong at 80% or more. What did you know then that you would weigh differently now?
+Name a call you got right at 60% or less. Was it judgment, or luck you would bet on again?
+Which claim did you revise, and what moved you: something new, or the same thing seen again?
+Is there a claim past its due date you have not graded? What is keeping you from it?
+What did you nearly write down this week and didn't?
+then: What confidence would you have given it?
+Where do your misses cluster: a subject, a kind of person, a time of day?
+Which of your 90% calls would you stake something real on, and which would you quietly lower?
+Who, or what source, has moved your numbers most this month? Has it earned that?
+Pick one open claim. If it resolves against you, what will the reason most likely be?

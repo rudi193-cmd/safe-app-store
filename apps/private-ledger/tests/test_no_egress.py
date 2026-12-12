@@ -6,7 +6,7 @@ The AST scan itself now lives in the shared ``safe-app-common`` package
 partition and calls the shared assertions, so every app enforces the invariant
 from one canonical checker instead of a per-app copy.
 
-CORE (no-egress): db.py, schema.py, pl_paths.py, subscriptions.py.
+CORE (no-egress): db.py, schema.py, pl_paths.py, subscriptions.py, statements.py.
 OUTWARD (excluded): web.py, app.py, llm.py, serve.py, willow_bridge.py.
 
 Requires ``safe-app-common`` (see pyproject [project.optional-dependencies].test):
@@ -21,7 +21,7 @@ from safe_app_common.no_egress import (
 )
 
 CORE = Path(__file__).resolve().parent.parent / "src" / "private_ledger"
-NO_EGRESS_MODULES = ("db.py", "schema.py", "pl_paths.py", "subscriptions.py")
+NO_EGRESS_MODULES = ("db.py", "schema.py", "pl_paths.py", "subscriptions.py", "statements.py")
 
 
 def test_core_modules_cannot_egress():
