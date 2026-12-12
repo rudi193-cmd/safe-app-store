@@ -27,6 +27,14 @@ Or from the store root:
 
     make run app=the-nightstand
 
+## In a Willow box
+
+[`runtime/`](runtime/) keeps the nightstand in a Willow box instead, by
+Willow's own `nightstand` add-on on osier, with a checked backup the app
+doesn't have. `python move_to_box.py --box BOX` prints the lines that move
+what is still on this nightstand over; it runs nothing and changes nothing
+here.
+
 ## Keys
 
 | Key | Action |

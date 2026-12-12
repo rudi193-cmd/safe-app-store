@@ -124,6 +124,10 @@ The site is being built in phases:
 
 Right now we're between Phase 1 and Phase 2. The mapper has run. The data structure is built. The images are next.
 
+What's open, what's wrong in the records, and what waits on a decision: [docs/OPEN.md](docs/OPEN.md).
+
+A member's box, laid from the archive with Willow's pieces, and asked: [runtime/](runtime/).
+
 ---
 
 ## Who's Building This

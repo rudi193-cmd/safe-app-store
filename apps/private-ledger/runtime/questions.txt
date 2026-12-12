@@ -1,0 +1,12 @@
+# Ledger's monthly look, for the person's own sake: one a line; a `then:`
+# line is asked only after the question above it is answered. Ledger may add
+# more, by the person's keep. Money moves monthly:
+every: 30 days
+What did you want this month's money to do?
+then: Did it?
+Which line on this month's statement surprised you?
+What do you pay for every month that you'd forgotten you pay for?
+then: Would you sign up for it again today?
+What did you spend on that you're glad of?
+Where did the month go over what you wrote down, and what was happening then?
+What is one thing you could do this week that would move you toward what you said you wanted?

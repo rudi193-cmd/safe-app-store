@@ -34,6 +34,9 @@ Local SQLite out of the box — no database server, no accounts, no cloud.
 Optional: a Willow Postgres backend (`SQUIRREL_BACKEND=postgres`), and a
 local Ollama for the Jeles chat modes.
 
+What it doesn't do yet, kept for a family's future, is in
+[docs/OPEN.md](docs/OPEN.md).
+
 ---
 
 ΔΣ=42

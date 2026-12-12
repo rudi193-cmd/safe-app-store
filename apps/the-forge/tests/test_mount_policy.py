@@ -259,12 +259,18 @@ _PLAN_PAYLOAD = {
 
 def _emit_task(builder_id: str = "alice", app_name: str = "widget") -> BuildTask:
     import shlex
+    import shutil
     import sys
+
+    # The OS's python3, in /usr, which the policy binds; sys.executable on a
+    # GitHub runner is under /opt/hostedtoolcache, outside it (exit 127 under
+    # bwrap). Same choice as test_sandbox_runner.SANDBOX_PYTHON.
+    python = "/usr/bin/python3" if shutil.which("python3", path="/usr/bin") else sys.executable
 
     payload = dict(_PLAN_PAYLOAD, app_name=app_name)
     literal = json.dumps(json.dumps(payload))
     script = f"import sys; sys.stdout.write({literal})"
-    cmd = f"{shlex.quote(sys.executable)} -c {shlex.quote(script)}"
+    cmd = f"{shlex.quote(python)} -c {shlex.quote(script)}"
     return BuildTask(builder_id=builder_id, app_name=app_name, command=cmd, timeout_s=60)
 
 

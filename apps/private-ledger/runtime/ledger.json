@@ -1,0 +1,62 @@
+{
+ "about": "What a person's money box runs: their Private Ledger written out as statements and a budget by the app's own statements.py, mirrored in at start and again at refresh; the months, the budget against them and what renews every month, from Willow's own money add-ons; and Ledger, the app's own voice, for a monthly look at whether the spending matches what they said they wanted. A record of money is a precondition for honest reflection only while it stays private, so nothing in it leaves the machine.",
+ "base": {
+  "bank": "Each account's statement as dated lines, the months added up beneath: spent, received, net.",
+  "markdown": "The budget the ledger keeps, as dated budget lines the budget add-on reads.",
+  "budget": "Each month's spending against the budget written down, by arithmetic only: nothing scolded, nothing advised.",
+  "subscriptions": "What is paid every month, found in the statements, and when each renews.",
+  "amounts": "Every sum in the box with its date and the line it's on.",
+  "index-cache": "Keeps the box's index beside it and rebuilds only what moved; start, refresh and ask use it.",
+  "batch-ask": "Narrows which passages the kernel's rank looks at, from the kept index: ask loads it.",
+  "persona-card": "Ledger, the app's own voice from personas.py, compiled the same every time: suggest and the monthly look speak in it.",
+  "memoir": "The monthly look: a question at a time about what they wanted and what the month did, the answers in their own folder.",
+  "privacy": "Hides card, bank and account numbers, phone numbers, emails and keys in what ask and run print: a statement's lines can carry them.",
+  "what-changed": "What's new or changed in the statements since the last check.",
+  "why-not": "When the answer is 'not enough to say', which words found nothing, so no figure is made up.",
+  "seals-waiting": "What waits on the person's seal, read from the record with no row added.",
+  "digest": "One page of what the box needs: seals waiting, answers gone stale.",
+  "box-health": "One line: files the box can't read, and when its record was last checked.",
+  "backup": "The box and its record in one checked zip, never beside the key.",
+  "restore-drill": "A backup restored into scratch and checked there, so the person knows it restores."
+ },
+ "allow": {
+  "local-model": "A model on this machine suggests an answer in Ledger's voice, and drafts the monthly follow-up; nothing leaves.",
+  "in-process": "A model loaded in its own process, no server; needs its weights and a package installed.",
+  "mail": "A .eml or .mbox export: receipts and renewal notices, sender and date kept.",
+  "pdf": "A bank's PDF statements, their text; needs pypdf installed.",
+  "sms": "Phone texts, from an Android backup or an iPhone's copy: the bank's alerts.",
+  "calendar": "A .ics calendar: what the month held when the spending moved.",
+  "debts": "Who owes whom, from the IOUs in the person's notes and messages, each cited.",
+  "renewals": "What comes up for renewal and when, from the person's own files."
+ },
+ "house": {
+  "mirror": {
+   "into": "ledger",
+   "needs": [
+    "statements",
+    "budget.md"
+   ],
+   "steps": [
+    [
+     "bank",
+     "mirror",
+     "--from",
+     "{archive}/statements",
+     "--to",
+     "{to}/statements"
+    ],
+    [
+     "markdown",
+     "mirror",
+     "--from",
+     "{archive}",
+     "--to",
+     "{to}/budget"
+    ]
+   ]
+  },
+  "voice": "personas/ledger.md",
+  "interviewer": "You are helping a person look at their own month of money, for their own sake. Ask one short follow-up question about what they just said: what they wanted, what surprised them, what a figure was for. One line, ending with a question mark. Never advise, never shame, never tell them what to do with their money, and say nothing but the question.",
+  "questions": "questions.txt"
+ }
+}
