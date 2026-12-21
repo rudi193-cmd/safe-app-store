@@ -1,5 +1,5 @@
 openai>=1.30.0
-anthropic>=2.20.0
+anthropic>=2.22.0
 pydantic>=2.14.4
 streamlit>=1.38
 pillow>=12.3.0
