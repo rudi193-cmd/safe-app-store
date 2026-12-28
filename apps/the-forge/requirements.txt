@@ -6,7 +6,7 @@
 # Imported lazily, so `the-forge status`, the plan schema (plan.py) and the
 # pre-crossing scan (scan.py) all still run with nothing installed —
 # stores/seam.py loads this package straight off sys.path.
-kartikeya>=0.0.7
+kartikeya>=0.5.2
 
 # Nothing else from docs/design/the-forge.md's "Adopted dependencies"
 # (Sigstore, Casbin, vLLM, LiteLLM, py-fsrs, Nestor) is wired in yet. Each
