@@ -1,4 +1,4 @@
-psycopg2-binary==2.9.9
+psycopg2-binary==2.9.13
 watchdog>=6.0.0
 markdown>=3.6
 pytest>=9.1.1
