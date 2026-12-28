@@ -1,7 +1,7 @@
 openai>=1.30.0
 anthropic>=2.22.0
 pydantic>=2.14.4
-streamlit>=1.38
+streamlit>=1.69.0
 pillow>=12.3.0
 pytesseract>=0.3.10
 cryptography>=49.0.0
